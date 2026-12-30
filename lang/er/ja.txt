@@ -1,0 +1,615 @@
+# Prepare to Co-op for Elden Ring, ja. The form of these files: tools/lang_er.py.
+
+> A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+= Steam フレンド専用の世界にはフレンドの一覧が必要ですが、オフになっています (ShowFriends)。\n協力プレイの設定で合言葉を決めてください
+
+> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+= このゲームの steam_api64.dll は Steam クライアントではなく、Steam エミュレーターです。
+
+> Prepare to Co-op plays online through Steam itself,
+= Prepare to Co-op は Steam そのものを通じてオンラインで動作しますが、
+
+> Use the game's own steam_api64.dll to play online.
+= オンラインで遊ぶには、ゲーム本来の steam_api64.dll を使ってください。
+
+> connecting...
+= 接続中
+
+> your world is open: %d of %d players
+= あなたの世界は開いています：%d / %d 人
+
+> in another player's world
+= 他のプレイヤーの世界にいます
+
+> in {}'s world
+= {} の世界にいます
+
+> invading another world
+= 別世界に侵入中
+
+> none: you are alone in your world
+= なし：自分の世界に一人でいます
+
+> A / Enter
+= A / Enter
+
+> invader
+= 侵入者
+
+> Lv: %d
+= Lv: %d
+
+> loading
+= ロード中
+
+> fallen
+= 倒れている
+
+> %d ms
+= %d ms
+
+> Plays the character {}.\s
+= キャラクター：{}。
+
+> Deaths: %d.
+= 死亡 %d 回。
+
+> Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+= 任意です。同じ合言葉のプレイヤー同士が出会えます。合言葉がなければ誰でも参加できます。公開世界かフリープレイかは上の行で決まります。A か Enter を押して入力し、Enter で確定します。# は使わないでください。
+
+> As host; applies at once. A spirit that is there stays
+= 世界の主として。すぐに反映されます。すでにいる霊体は残ります
+
+> Session
+= セッション
+
+> Whether you play together with others now, and in whose world.
+= 今、他のプレイヤーと一緒に遊んでいるか、それは誰の世界か。
+
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= あなたの世界を開きます。参加できる相手 (下の行) は、あなたがどこにいても、いつでも入ってこられます。アイテムは不要です。
+
+> Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+= 入れる世界を探し、自分の体のままそこへ移動します。そこで得たものは全てあなたのものです。
+
+> A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+= ゲストは自分の世界に戻ります。世界の主は自分の世界を閉じ、中にいる全員が元の世界に戻ります。
+
+> Y: Co-op settings
+= Y: 協力プレイの設定
+
+> Prepare to Co-op Settings
+= Prepare to Co-op 設定
+
+> 6 (the game's)
+= 6 (ゲーム本来)
+
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+= フレンド / 合言葉：Steam フレンド、招待したプレイヤー、合言葉 (下の行) を設定した場合はその合言葉を持つプレイヤー。公開世界：誰でも。どちらも通常どおり保存されます。
+
+> Spirit ashes
+= 遺灰
+
+> As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+= 世界の主として：あなたとゲストは、それぞれ還魂碑の周辺で遺灰の霊体を召喚できます。オフ：あなたの世界では誰も召喚できません。ゲストのときは、世界の主の設定に従います。
+
+> Travel light
+= 移動の光
+
+> Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+= ほかのプレイヤーが移動して現れた場所に、召喚の金色の光が見え、その音が聞こえます。去った場所にも短い光が出ます。オフ：どちらも出ません。自分の移動には出ません。
+
+> Applies at once, on your screen only
+= すぐに、自分の画面にだけ反映されます
+
+> Players
+= プレイヤー
+
+> {} has invaded!
+= {} に侵入されました！
+
+> You join when the fight is over
+= 戦いが終わると参加します
+
+> {} travels to {}
+= {} が移動しました：{}
+
+> {} has lit a site of grace
+= {} が祝福を灯しました
+
+> {} has lit a site of grace: {}
+= {} が祝福を灯しました：{}
+
+> {} has lit a site of grace: {}. You can travel there from the map
+= {} が祝福を灯しました：{}。地図からそこへ移動できます
+
+> {} travels to another site of grace
+= {} が別の祝福へ移動しました
+
+> {} travels to {}. Open the map to follow
+= {} が移動しました：{}。地図を開くと後を追えます
+
+> {} is following you to {}
+= {} があなたの後を追っています：{}
+
+> {} is now near {}
+= {} は今この近くにいます：{}
+
+> {} is now somewhere else
+= {} は今、別の場所にいます
+
+> {} is coming to you
+= {} があなたの元へ向かっています
+
+> Looking for a world to join...
+= 参加できる世界を探しています
+
+> Looking for a world to invade...
+= 侵入する世界を探しています
+
+> Invading another world...
+= 別世界に侵入しています
+
+> Invaded another world! Defeat the players near you
+= 別世界に侵入しました！ 近くのプレイヤーを倒してください
+
+> Looking for another player to hunt...
+= 狙う相手を探しています
+
+> There is nobody else to hunt right now
+= 今は、他に狙える相手がいません
+
+> In one minute the host's party may rest at a site of grace to send you home
+= 1分後から、世界の主の一行は祝福での休息であなたを送還できます
+
+> The host's party may now rest at a site of grace to send you home
+= 世界の主の一行は、祝福での休息であなたを送還できるようになりました
+
+> You may now rest at a site of grace, while out of combat, to end the invasion
+= 戦闘中でなければ、祝福での休息で侵入を終わらせられるようになりました
+
+> The rest sends the invaders home
+= 休息により、侵入者を送還しました
+
+> The host's party rested at a site of grace. Returning to your world...
+= 世界の主の一行が祝福で休息しました。元の世界に戻ります
+
+> The Memory of Grace sends the invaders home
+= 祝福の記憶により、侵入者を送還しました
+
+> The Memory of Grace was used in this world. Returning to your world...
+= この世界で祝福の記憶が使われました。元の世界に戻ります
+
+> The players here are in a boss fight. Returning to your world...
+= この世界のプレイヤーはエリアボスと戦っています。元の世界に戻ります
+
+> Close your world for everybody?\nAll other players return to their own worlds.
+= あなたの世界を閉じますか？\n他のプレイヤーは全員、自分の世界に戻ります
+
+> Friendly fire is on in this fight
+= この戦いでは、味方への攻撃も当たります
+
+> {} goes into a fight, and you with them
+= {} が戦いに赴きます。あなたも同行します
+
+> {} goes into a fight, but you are too far away to come along
+= {} が戦いに赴きます。あなたは離れすぎているため、同行できません
+
+> {} goes into a fight, but the game does not let you come along
+= {} が戦いに赴きます。ゲームの都合により、あなたは同行できません
+
+> {} goes into a fight, but you are busy and stay behind
+= {} が戦いに赴きます。あなたは手が離せないため、残ります
+
+> {} is too far away to come along
+= {} は離れすぎているため、同行できません
+
+> The game does not let {} come along
+= ゲームの都合により、{} は同行できません
+
+> {} is busy and stays behind
+= {} は手が離せないため、残ります
+
+> YOUR TEAM DIED
+= YOUR TEAM DIED
+
+> . Download the new version from GitHub:
+= \sです。新しいバージョンは GitHub で入手できます：
+
+> Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+= この MOD で遊ぶ Steam フレンドが下に並びます。選ぶと、世界が開いていれば合言葉なしで参加し、世界にいなければ招待します。
+
+> They see that you play, whether your world is open, how many are in it and your last site of grace.
+= 相手には、プレイ中か、世界の状態と人数、最後の祝福が見えます。
+
+> They see that you play and whether your world is open, nothing more.
+= 相手に見えるのは、プレイ中かと、世界が開いているかだけです。
+
+> %d of %d players
+= %d / %d 人
+
+> invites you
+= あなたを招待しています
+
+> their world is open
+= 世界が開いています
+
+> their world is full
+= 世界は満員です
+
+> This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+= このフレンドがあなたを自分の世界に招待しました。A か Enter で今すぐ、自分の体のまま参加します。合言葉は不要です。
+
+> This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+= このフレンドの世界は開いています。A か Enter で今すぐ、自分の体のまま参加します。合言葉は不要です。
+
+> A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= A か Enter であなたの世界を開き、このフレンドを招待します。相手のゲームにすぐ通知され、相手は自分の協力プレイの設定から合言葉なしで参加します。
+
+> To join this friend, leave the session you are in first.
+= このフレンドの世界に参加するには、先に今のセッションから抜けてください。
+
+> This friend's world holds no more players at the moment.
+= このフレンドの世界は、今はこれ以上プレイヤーが入れません。
+
+> This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+= このフレンドの世界は、合言葉を持つプレイヤーだけを受け入れます。合言葉を聞くか、招待してもらうか、「フレンドは合言葉なしで参加」をオンにしてもらってください。
+
+> This friend is in the world of another player. Only the friends of that world's host come in without its password.
+= このフレンドは他のプレイヤーの世界にいます。合言葉なしで入れるのは、その世界の主のフレンドだけです。
+
+> This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+= このフレンドの Prepare to Co-op は {} で、あなたのものとは一緒に遊べません。両方のゲームに同じバージョンが必要です。
+
+> This friend is playing in their own world.
+= このフレンドは自分の世界でプレイしています。
+
+> Last grace:\s
+= 最後の祝福：
+
+> \srunes left)
+= )
+
+> In a boss fight: you cannot go to them now
+= エリアボスと戦闘中：今はそばへ行けません
+
+> Loading: you cannot go to them now
+= ロード中：今はそばへ行けません
+
+> Fallen: you cannot go to them now
+= 倒れています：今はそばへ行けません
+
+> A boss fight is going on there: you cannot go there now
+= そこではエリアボスとの戦いが続いています：今は行けません
+
+> A summon sign cannot be placed here
+= ここには召喚サインを書けません
+
+> 60 (the game's)
+= 60 (ゲーム本来)
+
+> Your display's fastest
+= 画面の最大値
+
+> 60 Hz (the game's)
+= 60 Hz (ゲーム本来)
+
+> In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+= フルスクリーン時に、画面が1秒間に何回新しい映像を表示するかです。ゲーム本来の動作では、常に 60 Hz に切り替わります。
+
+> Applies when the game next goes to fullscreen
+= 次にフルスクリーンになったときに反映されます
+
+> Vertical sync
+= 垂直同期
+
+> On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+= オン：各フレームが画面を待つので、映像が途中で切れません。オフ：待たないので、画面が表示できる数より多くのフレームを描きます。
+
+> Faster loads
+= ロードの高速化
+
+> On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+= オン：ロード画面が早く終わります。PC が忙しいときでも、ロード画面の裏でゲームが全速で読み込みます。
+
+> Field of view
+= 視野角
+
+> How wide the camera sees, in percent of the game's own.
+= カメラに映る範囲の広さです。ゲーム本来の値に対する割合 (%)。
+
+> Game speed
+= ゲーム速度
+
+> How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+= ゲームの速さ (%) です。一人で遊んでいる間だけ有効で、セッション中は常にゲーム本来の速さになります。
+
+> Hearth Bell
+= 炉辺の鐘
+
+> A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+= 決して冷えきることのない、青銅の鐘\nかつては祝福の傍らに吊るされ、迷い人を\nその温もりへと導いた。火種は今も残る\n\n鳴らすと、協力セッションを作る\n合言葉を同じくする者たちは、その後\nあなたがどこにいても、いつでも\nその世界に入ることができる
+
+> Pilgrim's Lantern
+= 巡礼のランタン
+
+> An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+= 独り歩む巡礼者が携えた、鉄のランタン\n内なる青白い炎は、どれほど遠くとも\n炉辺の鐘の音へと傾く\n\n掲げると、合言葉を同じくする者の\n世界に入る。自らの体のままで渡り\n得たものは全て自分のものとなる
+
+> Vesper Crystal
+= 晩祷の水晶
+
+> A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+= 喪の布に包まれた、暗い水晶\n一日の最後の光が閉じ込められている\n\nゲストや侵入者が使うと、元の世界に戻る\n世界の主が使うと、セッションを解散する\nただし、侵入者が世界に入ってから\n三分が過ぎるまでは解散できない
+
+> The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+= 弔いの鐘は、祝福に見放された者のために鳴る\nそのかすかな音色は、最も焦がれる者との\n安らぎと近さをもたらす\n鐘はあなたの願いに応えたがっているが\n代償なしには叶わない\n\nその音は遠くまで届き、それを聞く耳が\n友のものとは限らない\n\n協力セッションで使用すると\n仲間の元か、仲間の残した召喚サインに自分を召喚する\nだが、こうなるしかなかったのだろうか？
+
+> Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+= 弔いの鐘の紐で縛られ、鐘の尾の\n羽根を下げた、淡い色のろう石\n\n協力セッションで使用すると\n今いる場所にサインを書く\n弔いの鐘を鳴らした仲間は\nあなたの傍らの代わりに、そこに来ることができる\nサインは一つだけ残り\n新しいものが古いものに置き換わる\n\n通夜を守る者は鐘に見つけられる\nだが、サインは応える者を選べない
+
+> Baleful Eye Orb
+= 禍々しい瞳のオーブ
+
+> This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+= 決して閉じたことのない瞳\n覗き見た世界の数だけ、血の涙を流す\n\n使用すると、侵入者を受け入れる\n協力セッションに侵入する\n\n世界の主が使用すれば、一行を率いて\n別世界に侵入し、その後共に帰還する
+
+> A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= 持ち主に根を張り、その身を糧とする\n血のように赤い花\n\n死ぬたびに一輪咲き、持ち主の\n最大HPを奪う\n誰かが祝福で休息するか\n一行が全滅すると枯れる
+
+> A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= 根を張った世界のあらゆる死を\n吸い上げる、血のように赤い花\n\n誰かが死ぬたびに、セッションの全員に\n一輪ずつ咲き、世界の敵が強くなる\n誰かが祝福で休息するか\n一行が全滅すると枯れる
+
+> Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+= Prepare to Co-op では使用しない\n代わりに、炉辺の鐘と巡礼のランタンを使う
+
+> Not used in Prepare to Co-op.
+= Prepare to Co-op では使用しない
+
+> In a session it takes only you, and only when you could travel by the map: not in a fight.
+= セッション中は自分だけを運ぶ\n地図から移動できるときにのみ使え、戦闘中は使用できない
+
+> Cannot be used in a session. Play alone to use it.
+= セッション中は使用できない\n使用するには、一人で遊ぶこと
+
+> No sessions found with your password. It must be the same in both games, letter for letter
+= あなたの合言葉のセッションが見つかりません。合言葉は両方のゲームで一字一句同じでなければなりません
+
+> {}'s world has another password than yours
+= {} の世界の合言葉は、あなたのものと違います
+
+> {}'s game has another version or other mods. To play together, both games need the same
+= {} のゲームは、バージョンか MOD が違います。一緒に遊ぶには、両方のゲームが同じでなければなりません
+
+> {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+= {} には Shadow of the Erdtree がありますが、あなたにはありません。一緒に遊ぶには、両方のゲームが同じでなければなりません
+
+> You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+= あなたには Shadow of the Erdtree がありますが、{} にはありません。一緒に遊ぶには、両方のゲームが同じでなければなりません
+
+> The game is not ready to play together yet. Try again in a moment
+= まだ一緒に遊ぶ準備ができていません。少し待ってからもう一度試してください
+
+> Your level is too high for that world: it takes invaders up to level {}
+= その世界にはレベルが高すぎます。侵入者はレベル {} まで受け入れます
+
+> Your level is too high for the worlds open now: they take invaders up to level {}
+= 今開いている世界にはレベルが高すぎます。侵入者はレベル {} まで受け入れます
+
+# Over the lines shared with the other editions: Elden Ring's own words, or a shorter text.
+
+> \sis in a boss fight
+= \sはエリアボスと戦っています
+
+> That world is in a boss fight. Try again when it is over
+= その世界はエリアボスと戦闘中です。終わってからもう一度試してください
+
+> in a boss fight
+= エリアボスと戦闘中
+
+> 72 Hz
+= 72 Hz
+
+> 80 Hz
+= 80 Hz
+
+> 90 Hz
+= 90 Hz
+
+> What you lost on earlier visits is back in your inventory
+= 以前の訪問で失われたアイテムが、インベントリに戻りました
+
+> Name, level, ping, lerp
+= 名前、レベル、ping、補間
+
+> Names of other players
+= 他のプレイヤーの名前
+
+> What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+= 他のプレイヤーの名前の横に表示するものです。頭上と画面左のリストに出ます。補間：最新の更新からどれだけ遅れてそのキャラクターを描いているか。
+
+> deaths: %d
+= 死亡: %d
+
+> lerp %d ms
+= 補間 %d ms
+
+> 15 a second (the game's)
+= 毎秒15回 (ゲーム本来)
+
+> Your Crimson Blossoms have withered
+= 深紅の花は枯れました
+
+> Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+= セッション中にあなたが死ぬたびに、誰かが祝福で休息するまで最大HPが1割ずつ、最大5回まで下がります。
+
+> For you only; applies at once
+= 自分にだけ、すぐに反映されます
+
+> As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+= 世界の主として：他のプレイヤーがあなたの世界に侵入できます。決めるのはこの設定だけで、合言葉もフレンド専用の世界も侵入を防ぎません。オフ：誰も侵入しません。フリープレイには常に侵入できます。
+
+> No free play world is open. Use it again to open one
+= 開いているフリープレイの世界はありません。もう一度使うと開きます
+
+> The free play world is full. Use it again to open another
+= フリープレイの世界は満員です。もう一度使うと、別の世界を開きます
+
+> Free play: nothing done here is saved. The Vesper Crystal leaves
+= フリープレイ：ここでの行動は一切保存されません。晩祷の水晶で退出します
+
+> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+= フリープレイ：何も保存されません。晩祷の水晶でタイトル画面に戻ります
+
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+= このフレンドは、何も保存されないフリープレイの世界にいます。そこへ行くには、「参加できる相手」をフリープレイにして、巡礼のランタンを使ってください。
+
+> The free play world has room for 64 players. Restart the game once to join it
+= フリープレイの世界の定員は64人です。参加するにはゲームを一度再起動してください
+
+> {} is too far away from this sign
+= {} はこの召喚サインから離れすぎています
+
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+= 今 Prepare to Co-op で遊んでいる人数です。状況ページ (zors.dev/ptc/er) から取得します。人数のみで、名前は含みません。
+
+> The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+= ゲーム上のブラウザで全体を表示します：世界、そのエリアとレベル、侵入。アドレスは zors.dev/ptc/er です。
+
+> Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= 今開いている世界にいるプレイヤー：%d 人。世界：%d%.0s（公開 %d、フリープレイ %d、合言葉あり %d）。侵入者：%d。ボス戦：%d。取得時刻 %02d:%02d。
+
+> Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+= 合言葉のない世界です。誰でも参加でき、進行は保存されます。「参加できる相手」を公開世界にしてから、セッションを作成するか参加してください。
+
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+= 合言葉がなくルールが固定された、64人まで入れる唯一の世界です。誰でも参加でき、そこでの行動は一切保存されません。「参加できる相手」をフリープレイにしてから、セッションに参加してください。
+
+> {} fights elsewhere and will be back
+= {}は別の場所で戦っています。後で戻ります
+
+> {} is back from that fight
+= {}がその戦いから戻りました
+
+> While your world is open to invaders, you and your co-op players have +50 item discovery.
+= あなたの世界が侵入者に開かれている間、あなたと協力プレイヤーの発見力が +50 されます。
+
+> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+= あなたの世界は協力者と侵入者に開かれています。あなたと一行の発見力 +50
+
+> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+= あなたの世界は協力者のみに開かれています。侵入者を許可すると、あなたと一行の発見力 +50
+
+> This world is open to invaders: you have +50 item discovery here
+= この世界は侵入者に開かれています。ここでは発見力 +50
+
+> This world is closed to invaders: no item discovery bonus here
+= この世界は侵入者に閉じられています。発見力のボーナスはありません
+
+> Free play: everyone here has +300 item discovery
+= フリープレイ：全員の発見力 +300
+
+> {} is fighting a boss: {}. Nobody can rest until it is decided
+= {} がエリアボスと戦っています: {}。決着がつくまで誰も休息できません
+
+> {} is fighting a boss: nobody can rest until it is decided
+= {} がエリアボスと戦っています。決着がつくまで誰も休息できません
+
+> Invaders' level
+= 侵入者のレベル
+
+> How far above your world's strongest co-op player an invader's level may be.
+= 侵入者のレベルが、あなたの世界で最も強い協力プレイヤーをどれだけ上回ってよいかです。
+
+> For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+= 侵入者が勝つと、倒した協力プレイヤー一人につきルーンの弧を一つ得ます。あなたと協力プレイヤーは、侵入者が一人倒れるごとにルーンの弧を一つ得ます。各プレイヤーが自分の分を設定します。
+
+> your lost runes halved (
+= 失ったルーンの半減 (残りルーン\s
+
+> Your friend {} has a world open to you
+= フレンドの {} の世界に参加できます
+
+> {} of your friends have worlds open to you
+= フレンド {} 人の世界に参加できます
+
+> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+= 公開世界 (進行は保存)：{} 個、{} 人がプレイ中。巡礼のランタンで参加できます
+
+> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+= 公開世界 (進行は保存)：開いていません。炉辺の鐘で自分の世界を開けます
+
+> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+= フリープレイ：世界に {} 人のプレイヤーがいます。巡礼のランタンで参加できます
+
+> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+= フリープレイ：世界に 1 人のプレイヤーがいます。巡礼のランタンで参加できます
+
+> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+= フリープレイ：開いている世界はありません。巡礼のランタンで開けます
+
+> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+= 合言葉の世界：{} 個、{} 人がプレイ中。「参加できる相手」をフレンド / 合言葉にして参加
+
+> with others. A / Enter: join them
+= 他のプレイヤーと一緒。A / Enter：合流
+
+> This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+= このフレンドは別のプレイヤーの世界にいます。その世界には、そこにいる全員のフレンドが入れます。A または Enter で、今すぐ自分の体のままその世界に参加します。合言葉は不要です。
+
+> A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+= 青白い皮で装丁された、仄かに温かい書\n同じ言葉を見出した読み手は、二人といない\n\n協力セッションの世界の主が頁をめくると\n味方の間の掟が変わる\n互いに傷つけられない、傷つけられる\n世界の主とゲストが戦う、全員が敵となる\n\nフリープレイでは、決闘に応じる手を挙げ\nもう一度使用すると下ろす\n手を挙げた者同士は、互いに傷つけられる
+
+> In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+= Prepare to Co-op では、セッションの世界の主が使用すると侵入者を挑発して誘い込み、もう一度使用すると止める。侵入者はその世界を見つけやすくなり、侵入の直後でもすぐにまた侵入できる。
+
+> The world {} is in lets in only its host's own friends and players with its password
+= {} がいる世界に入れるのは、その世界の主のフレンドと、合言葉を知るプレイヤーだけです
+
+> Beware! A band of {} invaders is breaking into this world!
+= 警告！ 侵入者 {} 人の一団がこの世界に侵入してきます！
+
+> Another invader is in this world. Mind your blows: you can harm each other
+= この世界には他の侵入者もいます。攻撃は互いに当たるので注意してください
+
+> {} other invaders are in this world. Mind your blows: you can harm each other
+= この世界には他に {} 人の侵入者がいます。攻撃は互いに当たるので注意してください
+
+> Rune Arcs from golden-eyed enemies
+= 金色の目の敵から「ルーンの弧」
+
+> On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+= オン：目が金色に光る敵が「ルーンの弧」も落とすことがあります。確率は発見力 100 で 50%、発見力が高いほど上がります。
+
+> Bring your characters along?
+= キャラクターを引き継ぎますか？
+
+> Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+= 協力プレイ用のキャラクターは専用のセーブデータに保存されますが、まだありません。お持ちのセーブデータの一つを、全キャラクターごとコピーして始めることができます。コピー元のセーブデータはそのまま残ります。
+
+> The copy could not be made, and nothing was changed. The log says why.
+= コピーできませんでした。何も変更されていません。理由はログに書かれています。
+
+> Copy my normal characters
+= 通常のキャラクターをコピーする
+
+> No normal save was found.
+= 通常のセーブデータは見つかりませんでした。
+
+> The normal save cannot be used: it is damaged, or another program holds it.
+= 通常のセーブデータは使えません。破損しているか、ほかのプログラムが使用中です。
+
+> Copy my Seamless Co-op characters
+= Seamless Co-opのキャラクターをコピーする
+
+> No Seamless Co-op save was found.
+= Seamless Co-opのセーブデータは見つかりませんでした。
+
+> The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+= Seamless Co-opのセーブデータは使えません。破損しているか、ほかのプログラムが使用中です。
+
+> Start fresh
+= 最初から始める
+
+> This question comes back only when there is no Prepare to Co-op save ({}).
+= この質問は、Prepare to Co-opのセーブデータ ({}) がないときにだけ再び表示されます。

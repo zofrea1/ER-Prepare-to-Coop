@@ -1,0 +1,976 @@
+# Every address in eldenring.exe that the Elden Ring edition uses (BRIEF A2). One line each; order does not matter except
+# that an `at:` rule names a line above it. Do not write RVAs into the code: `addr::kFoo` (src/er/addr.h).
+#   add a line:   python tools/er_addresses.py add kFoo 0x123456 "what it is" [--code N] [--ds3 0x...]
+#   then:         python tools/er_addresses.py gen        (writes versions/*.txt and addresses.inc: commit all three)
+#   a new exe:    python tools/er_addresses.py find EXE EXE-DECRYPTED
+# The FPS Unlock's addresses are in its own table (fps-unlock-er/src/er/addresses.txt), read before this one: one table is made
+# of the two, `at:` rules here may start from a line there, and no name may be in both.
+# The RVAs are version 2.7.2.0's. The fields: name | RVA | bytes a hook or patch expects there (0: none) | rule | meaning
+kFrame | 0xDED8D0 | 17 | sig: 40 55 56 57 48 83 EC 50 48 C7 44 24 28 FE FF FF FF 48 89 9C 24 80 00 00 00 0F 29 74 | the frame: the main loop 0xC91A90 calls it once a frame on the main thread; its first act is SteamAPI_RunCallbacks
+kLoggedIn | 0xA1D720 | 10 | sig: E8 ?? ?? ?? ?? 85 C0 74 63 48 8B 0D ->1 | bool CSServerInterface::logged in (this): dword [this+8] == 1
+kSaveFormatSite | 0xE71F24 | 15 | sig: 48 8D 15 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 33 D2 48 8B 0F | where the save's SLContentFormat gets its prefix ER; rax = the format, its extension's wide string at +D8h (DS3 0x815457)
+kWideAssign | 0x240D930 | 18 | sig: E8 ?? ?? ?? ?? C6 44 24 58 01 C6 47 28 01 ->1 | wide string assign (string*, const wchar_t*, length) (DS3 0x1A719E0)
+kGameDataMan | 0x3D64FB8 | 0 | sig: 48 8B 0D ?? ?? ?? ?? 48 8B 49 30 48 8D 55 5F E8 ->3 | GameDataMan*; the options at [+58h] (DS3 0x47572B8)
+kMapItemMan | 0x3D6EAE0 | 0 | single: CS::MapItemMan | MapItemMan*
+kCSEventFlagMan | 0x3D6F4D8 | 0 | single: CS::CSEventFlagMan | CSEventFlagMan*
+kSessionSend | 0xCB2130 | 19 | sig: 48 8B C4 57 41 54 41 55 41 56 41 57 48 81 EC 80 00 00 00 48 C7 40 90 FE FF FF FF 48 89 58 08 48 89 68 10 48 89 | CSSessionManager: every packet out (this, member*, id, data, size); drops our own entry and, before session state 6, most ids
+kSessionReceive | 0xCB7820 | 15 | sig: 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 80 7C 24 | CSSessionManager: every packet in: int size (this, member*, id, buffer, room, bool); 0: none
+kIsEventFlag | 0x5D2630 | 10 | sig: 48 83 EC 28 8B 12 85 D2 74 0F E8 | bool CSEventFlagMan::IsEventFlag (this, const u32* flag, name)
+kSetEventFlag | 0x5D3410 | 11 | sig: 48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 30 48 8B DA 41 0F B6 F8 8B 12 48 8B F1 85 D2 0F 84 | void CSEventFlagMan::SetEventFlag (this, const u32* flag, bool, name, bool queue it, bool)
+kItemGive | 0x5618B0 | 12 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 48 C7 45 C8 FE FF | void MapItemMan::ItemGive (this, {count, {item, number, durability, gem}..}, from*, kind)
+kLuaWarp | 0x59AF10 | 13 | sig: 48 89 5C 24 10 57 48 83 EC 20 48 8B FA 44 89 41 | void Lua_Warp (this: only +1Ch is written, unused, grace asset entity): the way of the graces' menu
+kSetHp | 0x4388A0 | 11 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 0F 29 74 24 30 0F 28 F3 | void CSChrDataModule::SetHp (this, hp, bool, float 0, float 1, bool true), as the health sync calls it
+kRunsChr | 0x3F4350 | 15 | sig: E8 ?? ?? ?? ?? 84 C0 74 58 48 8D 45 A7 48 89 ->1 | bool (ChrIns*): does this game run the character (always false without a session)
+kGetBlockOwner | 0xCB08F0 | 15 | sig: 40 53 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 8B DA 48 8D 44 24 40 48 89 44 24 48 41 8B | CSSessionManager: (this, u64* steam id out, const u32* block): who owns the block, 0: nobody
+kIsBlockMine | 0xCB0FF0 | 13 | sig: 48 83 EC 38 48 C7 44 24 20 FE FF FF FF 48 8D 44 24 40 48 89 44 24 48 8B 02 89 44 24 40 48 8D 54 24 40 48 8B 49 30 E8 | bool CSSessionManager: (this, const u32* block): is the block mine
+kLoginSwitchAsked | 0xA258A8 | 7 | sig: 80 B9 44 01 00 00 00 74 06 40 0F B6 C7 EB | LoginJob asks its own switch, cmp byte [CSServerInterface+144h],0: 0 = no login. Only checked: it proves the offset
+kLoginSwitchSet | 0x2B604B | 6 | sig: 88 8A 44 01 00 00 48 63 87 B8 00 00 00 0F | the map-move flow writes the login's switch, mov byte [CSServerInterface+144h],cl, just before it calls SetOnline. Only checked
+# The session (agent "sess"; er-port/map-sess.md): create, join, leave, trips, the transport. game.cpp and steam.cpp
+kSessCreate | 0xCB0210 | 18 | sig: 88 54 24 10 57 48 83 EC 30 48 C7 44 24 20 | bool (CSSessionManager*, u8 kind, u32 max, u32[2]* = {0, 2}): the game makes its session and hosts it (DS3 0x7896F0)
+kSessJoin | 0xCB1470 | 18 | sig: 88 54 24 10 57 48 83 EC 40 48 C7 44 24 30 FE FF | bool (CSSessionManager*, u8 kind, byte vector* the invitation, u32 max, u32[2]* = {0, 2}): joins a session (DS3 0x78C600)
+kSessLeave | 0xCB1560 | 16 | sig: 40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B D9 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 8B 48 0C 83 F9 05 77 0A B8 25 00 00 00 0F A3 C8 72 4D 83 7B | void (CSSessionManager*): leaves the session, or ends the one it hosts (DS3 0x78C780)
+kSessAbort | 0xCB69B0 | 14 | sig: E9 ?? ?? ?? ?? C6 43 20 01 48 83 C4 20 5B ->1 | void (CSSessionManager*, bool): drops the session at once, state 0 (DS3 0xDFA2B0)
+kSessInvitation | 0xCB0A90 | 15 | sig: 48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B D9 C7 44 24 30 00 00 00 | void (CSSessionManager*, byte vector* out): the hosted session's invitation, the 8 bytes of its lobby's id (DS3 0xCB1D40)
+kSessKick | 0xCB1500 | 15 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 8B DA 48 8B F9 48 8D 44 24 40 48 89 44 24 48 48 83 C1 | void (CSSessionManager*, const u64* steam id): sends a member away
+kSessLoadTogether | 0xCB2A60 | 20 | sig: 40 53 55 56 57 41 56 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 8B F1 C7 41 10 | void (CSSessionManager*, bool barrier): a load that keeps the session (state 7); a host also kicks who is still arriving, and leaves when it is alone
+kCreateAntiCheat | 0xCB5C2D | 7 | sig: 75 0A B2 01 48 8B CF E8 ?? ?? ?? ?? 48 8B 5C 24 68 48 83 | patch jne -> jmp: a created session goes on without an anti-cheat session (there is none: EAC is off)
+kSamePlayerId | 0xCA52B5 | 7 | sig: 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 39 46 04 74 A0 48 89 5C 24 70 48 +15 | patch je -> two nops: a member's data is refused when their player id on FromSoftware's server is ours; logged out, everybody's is the same (DS3 0x783DC1)
+kLobbyType | 0x2402A3A | 5 | sig: BA 02 00 00 00 48 8B 08 48 8B 01 FF 50 68 | patch mov edx,2 -> mov edx,0: the lobby the game makes for its session is private, not public (DS3 0x19946C8)
+kReload | 0x5F8E70 | 17 | sig: 48 89 5C 24 10 57 48 83 EC 20 B1 01 E8 | bool (): every reload the scripts ask for: map travel, warps, deaths. Leaves the session when in another world and the state is not 7
+kGraceTravel | 0x596470 | 18 | sig: 48 8B C4 55 57 41 56 48 8D 68 A1 48 81 EC 90 00 00 00 48 C7 45 07 FE FF | void (proxy*, const int* grace entity): travel to a grace, by the map, a grace's menu or the memory of a grace; ends in kReload
+kSetTargetMap | 0x67BED0 | 11 | sig: 40 53 48 83 EC 20 8B 02 48 8B D9 89 01 48 8B 0D | int* (int* out, const int* map): the map the next load goes to ([GameMan+14h]); an open tile becomes its current edition
+kSetTargetPlace | 0x67BE20 | 10 | sig: 0F 28 01 48 8B 05 ?? ?? ?? ?? 0F 11 80 90 0C 00 | void (const float[4] place in the block, const float[4] {0, angle, 0, 1}), both 16-aligned: where the next load puts us
+kSetJoinData | 0x6FC820 | 18 | sig: 40 53 48 81 EC 80 00 00 00 48 C7 44 24 28 FE FF FF FF 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 70 48 8B DA 8B 4A | void (SosSignMan*, const join data*, 20h bytes): where a joiner arrives, and as what
+kPlayerOf | 0x5093F0 | 10 | sig: 48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 41 56 48 83 EC 20 48 8D B1 | PlayerIns* (WorldChrMan*, const u64* steam id): another player's character here
+kCSEventMan | 0x3D6F788 | 0 | single: CS::CSEventMan | CSEventMan*; [[+60h]+48h] = SosSignMan
+kCSRegulationManager | 0x3D8DCF8 | 0 | single: CS::CSRegulationManager | CSRegulationManager*; +44h the regulation's version, +5Ch 1 once it is loaded, +5Dh its SHA-256 (over the file as the game got it)
+kNetContext | 0x3C67320 | 0 | sig: 48 8D 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 48 8B 08 48 8B 01 44 8B 47 ->3 | the session library's Steam context: {init function*, counter, ISteamNetworking006*}
+kLeaveLastGuest | 0xCB58A2 | 5 | sig: EB 07 83 E3 FE 89 5C 24 20 48 8B CF E8 ?? ?? ?? ?? C7 47 14 | return address of kSessLeave: the last guest left, and we are in our own world (DS3 0x78D60B)
+kLeaveIdle | 0xCB37B5 | 5 | sig: 41 83 7E 08 00 74 2E 48 8B 0D | return address of kSessLeave: a host alone, ten seconds after its last guest left (DS3 0x78F719)
+kLeaveAfterLoad | 0xAFE2C1 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 0C E8 ?? ?? ?? ?? 33 C9 E8 | return address of kSessLeave: a load ended with fewer than two members (DS3 0x8F7A86)
+kLeaveWorldEnds | 0xB07B5F | 0 | sig: 90 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0D 48 8D | return address of kSessLeave: the world ends (the title, a quit)
+kLeaveLoadAlone | 0xCB2B19 | 0 | sig: 75 08 48 8B CE E8 ?? ?? ?? ?? 48 83 C4 30 41 5E 5F 5E +10 | return address of kSessLeave: kSessLoadTogether as a host with nobody there
+kLeaveHostGone | 0xCB7555 | 0 | sig: 48 8B BE 80 00 00 00 48 8B 5E 78 48 3B DF 74 58 66 66 | return address of kSessLeave: the session's host is gone
+kLeaveNoMemory | 0xCB37EA | 0 | sig: 49 63 46 10 80 3C 30 00 75 65 41 B9 01 00 | return address of kSessLeave: under 64 KB left in the network heap
+kLeaveSentHome | 0xCB3859 | 0 | sig: 41 83 7E 0C 03 0F 85 ?? ?? ?? ?? 48 83 3D | return address of kSessLeave: packet 27, sent home by the host
+kLeaveRefused | 0xCB2EBA | 0 | sig: 90 4C 8D 0D ?? ?? ?? ?? BA D8 00 00 00 41 B8 10 00 00 | return address of kSessLeave: a member refused us, or did not answer in 30 s
+kLeaveNoWorld | 0xCB6123 | 0 | sig: 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 40 48 8B | return address of kSessLeave: a session made with no world loaded
+kLeaveJoinFailed | 0xCB5D39 | 0 | sig: EB 53 48 8B CE E8 ?? ?? ?? ?? 83 FF 02 75 | return address of kSessLeave: the join failed
+kLeaveJoinFailed2 | 0xCB5D43 | 0 | sig: 83 FF 02 75 46 48 8B 0D ?? ?? ?? ?? 48 85 | return address of kSessLeave: the join failed, the other branch
+kLeaveBadWorldData | 0xC9E2E6 | 0 | sig: E8 ?? ?? ?? ?? 0F B6 D0 B9 A1 00 00 00 E8 | return address of kSessLeave: the host's world data was not accepted
+kReloadLeaves | 0x9F9F10 | 0 | at: kReload+0x8E ->0 | void (party record*): leaves the session and clears the party; kReload calls it for a reload in another world
+kLeaveReload | 0x9F9F58 | 0 | at: kReloadLeaves+0x48 | return address of kSessLeave: a reload in another world with no trip of ours: the way home
+# The world's flags and the scripts' question whose world it is (worldflags.cpp, ownworld.cpp; er-port, map-events.md)
+kFlagsVisiting | 0x5D20C0 | 5 | sig: 48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 85 D2 75 09 39 51 | void CSEventFlagMan: (this, int state): whose flags are in use: 0 our own, 1 and 3 the visited world's, 2 a second store; the same state again does nothing (the state is kept at +78h)
+kFlagsJoinCopy | 0x5D3890 | 5 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 8B F0 48 8B DA 48 8B F9 E8 ?? ?? ?? ?? 48 8B CF | bool CSEventFlagMan: (this, data, size): packet 10, the host's global flags at a join: empties the visited world's store first
+kFlagsAddBlocks | 0x5D38E0 | 6 | sig: 40 53 48 83 EC 20 41 8B D8 E8 ?? ?? ?? ?? 3B C3 0F | bool CSEventFlagMan: (this, data, size): packet 43's two flag parts, at a block's load; empties nothing
+kFlagBlockIsOwn | 0x5D5380 | 0 | sig: 48 89 74 24 10 57 48 83 EC 40 83 79 78 00 48 | bool CSEventFlagMan: (this, const u32* flag): the flag's block of 1000 is in our own world's store now
+kFlagBlockToOwn | 0x5D5690 | 0 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B F9 48 8B F2 48 8B | void CSEventFlagMan: (this, const u32* flag): from now on the flag's block is our own world's
+kOwnWorldSetFlag | 0x5D3600 | 10 | sig: E8 ?? ?? ?? ?? 48 8B 5C 24 50 48 8B 74 24 58 48 83 C4 40 5F C3 48 85 DB 75 ->1 | void CSEventFlagMan: (this, const u32* flag, bool, name): sets it in our own world, from inside a visit too; calls SetEventFlag
+kFlagReceived | 0x5D3720 | 5 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? BB 01 00 | void CSEventFlagMan: (this, const u32* flag, bool): takes a flag from packet 1A, by its share class; a guest whose flags are its own world's takes nothing
+kFlagsMakeVisited | 0x5CF270 | 0 | sig: 4C 8B DC 55 56 41 56 49 8D 6B A1 48 81 EC A0 00 00 00 33 F6 4C 8B F1 8B C6 89 45 77 89 45 D7 48 39 81 60 01 00 | void CSEventFlagMan: (this): makes the visited world's store, empty; nothing when there is one
+kCSEmkSystem | 0x3D6EC60 | 0 | single: CS::CSEmkSystem | CSEmkSystem*; +120h the event that runs now (its id at +30h, its map at +7Ch)
+kWorldTestDirect | 0x57F7B0 | 6 | sig: 48 8B C4 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 C7 40 88 FE FF FF FF 48 89 58 08 48 89 68 10 48 89 70 18 4C 8D 35 | bool (event, u8 type): EMEVD 1003[12], [13], [14], skip / go to / end if the player is in their own (0) or another (1) world
+kWorldTestIf | 0x57F9B0 | 5 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 80 79 28 00 48 | void EcTestIsMyWorld: (condition, time, event): EMEVD 3[26]; the type at +28h, the answer in bit 0 of +18h
+kMultiplayState | 0x5806A0 | 6 | sig: 40 57 48 83 EC 30 0F B6 41 28 45 32 C0 C7 | void EcTestMultiplayState: (condition, time, event): EMEVD 3[06] and 1003[05], [06], [105]; the state at +28h (0 host, 1 client, 2 multiplayer, 3 pending, 4 single, 5, 6 invasion), the answer in bit 0 of +18h
+kFlagBlockOfIndex | 0x5D5180 | 0 | sig: 40 53 48 83 EC 20 4C 8B C1 BB FF C9 9A 3B 8B 49 78 | u32 CSEventFlagMan: (this, u32 index): which 1000 flags a block of packet 10 or 43 is, 999999999: none (the packets name a block by its place in the pool)
+kEventScenes | 0x573960 | 5 | sig: 48 89 5C 24 08 57 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 49 8B F8 | u8 (.., float time, event): EMEVD bank 2002, the scenes: a host sends packet 68 and a guest's event waits for it
+kPlayScene | 0x573C60 | 0 | sig: 48 8B C4 4C 89 48 20 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 B9 48 81 | u8 (.., int* scene, float time, event, u32 instruction, args, bool wait): plays a scene in this game
+kEventArgs | 0xCE3A30 | 0 | sig: 48 8B 41 08 48 85 C0 74 11 48 8B 48 78 48 | void* (event's data [event+C8h], [[event+D0h]+10h]): an instruction's arguments, when [event+D8h] is 0
+kWarpPlayer | 0x5F8DD0 | 0 | sig: 48 83 EC 48 48 C7 44 24 28 FE FF FF FF E8 | void (u8 area, u8 block, u8 region, u8 index, const u32* place): asks for a load to that place
+kWarpPlayerCall | 0x56DE04 | 5 | sig: E8 ?? ?? ?? ?? 8B CB E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 | EMEVD 2003[14] Warp Player calls kWarpPlayer
+kSendHomeCall | 0x574DFF | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 83 B8 D8 00 00 00 00 75 10 48 8B 50 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 48 08 48 85 C9 0F 84 ?? ?? ?? ?? 45 33 C9 | EMEVD 2009[11] Send All Phantoms Home calls kLuaEvent (1011h)
+kLuaEvent | 0x592E90 | 0 | sig: 48 83 EC 38 44 89 4C 24 20 45 8B C8 44 8B | void (CSLuaEventProxy*, u32 event, .., ..): one of the engine's own script events
+kCountInRegion | 0x5E2930 | 0 | sig: E8 ?? ?? ?? ?? EB 05 E8 ?? ?? ?? ?? 66 0F 6E C0 0F 5B ->1 | int (const u32* entity, const u32* region): how many of the entity's characters stand in it, 0 when either is not loaded
+kCountNear | 0x5E3480 | 0 | sig: 45 33 C9 E9 ?? ?? ?? ?? A9 15 47 40 01 00 | int (const u32* entity, const u32* other, float metres): how many of the entity's characters are that near
+kTakeLot | 0x562080 | 0 | sig: 89 54 24 10 53 56 57 48 83 EC 40 41 0F B6 | void MapItemMan: (this, u32 item, bool with its flag): what lay there was taken
+kTakeLotForAll | 0x561566 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 3D 08 01 00 00 0F 85 ?? ?? ?? ?? 48 83 3D ?? ?? ?? ?? 00 75 27 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 83 78 0C 03 0F 85 | packet 2C, 2: a guest hears that the host took a shared thing: calls kTakeLot
+kTakeLotOwn1 | 0x5620D6 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 4B 20 E8 ?? ?? ?? ?? 83 E8 01 74 60 83 | kTakeLot asks kOwnWorld before it marks the lot (a chest's part)
+kTakeLotOwn2 | 0x5621A2 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 4B 20 E8 ?? ?? ?? ?? 83 E8 01 0F 84 | kTakeLot asks kOwnWorld before it sets the lot's flag
+kOwnWorld | 0x67B290 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 80 B8 CA 0B 00 00 00 0F 94 C0 | bool (): the player is in their own world
+kWarpPlayerName | 0x56DE0B | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 0F B6 08 E8 | EMEVD 2003[14] Warp Player calls kNextPlaceName
+kNextPlaceName | 0x67BCE0 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 89 88 60 0C 00 00 C3 | void (int message): the name of the place that the next load shows (GameMan+C60h)
+kOwnWorldGetFlag | 0x5D2660 | 10 | sig: E8 ?? ?? ?? ?? 48 8B 5C 24 40 48 83 C4 30 5F C3 48 85 DB 75 2E 48 ->1 | bool CSEventFlagMan: (this, const u32* flag): the flag in our own world, on a visit too (maps the block, reads, maps it back)
+kLotTakenAsk1 | 0x556E39 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 44 8B 7C 24 34 | the roll of an item lot (556A90) asks kIsEventFlag whether it was taken
+kLotTakenAsk2 | 0x556386 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 1D 8B D3 48 8D 4C | the same in the roll's twin (555FE0)
+kTakeLotMark | 0x56223A | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 66 85 6B 50 74 7B 48 8B | kTakeLot sets the lot's flag with kSetEventFlag (treasure, an enemy's lot)
+kRewardMark | 0x564483 | 5 | sig: E8 ?? ?? ?? ?? 33 DB 48 8D 45 D0 48 89 44 | a script's reward (564170) sets the lot's flag with kSetEventFlag
+kChrTypeTest | 0x57A420 | 5 | sig: 48 89 5C 24 08 57 48 83 EC 20 0F BE 51 2C 48 8B D9 48 83 C1 | void EcTestChrType: (condition, time, event): EMEVD 4[03], is this character a white phantom, an invader ...; the answer in bit 0 of +18h
+kRespawnPointCall | 0x56DE7A | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B B8 D8 00 00 00 48 85 FF 75 1A 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 48 8B F8 44 8B 77 04 8B | EMEVD 2003[23] Set Player Respawn Point calls kRespawnPoint
+kRespawnPoint | 0x5F6EE0 | 0 | sig: B2 01 E9 ?? ?? ?? ?? C6 41 18 00 E9 | void (const u32* place): the place where our player rises next (GameMan+B60h, and B5Fh = 1)
+# ui: what the player sees (map-ui.md)
+kMapScreen | 0x9D0610 | 16 | sig: 40 55 56 57 41 56 41 57 48 8D AC 24 40 FF FF FF 48 81 EC C0 01 00 00 48 C7 44 24 58 FE FF | the world map's screen, CS::WorldMapDialog's constructor: screen* (screen*, .., 5th: WorldMapViewModel*, .., 7 in all); +A48h the view model, +2DB0h the cursor, +3ECCh the grace the list opens on
+kMapGoToPin | 0x9C3AD0 | 0 | sig: 48 85 D2 0F 84 ?? ?? ?? ?? 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 02 48 | void (screen*, pin*, u8 layers): to this pin, with its layer, as the list's cursor does
+kMapGoToPlace | 0x9C7420 | 0 | sig: 48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 8B 99 88 0A | void (screen*, float2*, u8 layers): to this place, with its layer
+kMapCursorPut | 0x9BEB20 | 0 | sig: 48 8B 02 48 89 81 FC 00 00 00 48 8B 02 48 | void (screen+2DB0h, float2*): the cursor stands there at once
+kMapCursorPin | 0x9BEB70 | 0 | sig: 48 85 D2 74 35 48 39 91 40 01 00 00 74 2C | void (screen+2DB0h, pin*, u8 1): the cursor rests on this pin
+kMapRows | 0x88BB60 | 10 | sig: 44 89 4C 24 20 4C 89 44 24 18 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 F1 48 81 | fills the list Sites of grace with one tab: void (list*, pins*, marked*, int tab, int layers, u8); rows at list+10h, end +18h, 38h each
+kMapRowDraw | 0x88AD00 | 11 | sig: 48 8B C4 55 57 41 56 48 8D 68 A1 48 81 EC 00 01 00 00 48 C7 45 CF FE FF FF FF 48 89 58 18 48 89 70 20 48 8B 05 | CS::WorldMapWarpData[1], draws a row: row* (row*, SceneObjProxy*, destroyed by it)
+kMapListStart | 0x9BA8D0 | 10 | sig: E8 ?? ?? ?? ?? 4C 89 65 F8 48 8D 45 C0 48 ->1 | a list with new rows: void (grid*, list*, int first, u8): the cursor on the first row that can be chosen from there
+kMapRowMake | 0x88B6A0 | 0 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 48 48 89 6C 24 50 48 89 74 24 58 41 8B F1 41 0F B6 | row* (row*, pin*, u8 marked, int order)
+kMapRowAdd | 0x88CAF0 | 0 | sig: E8 ?? ?? ?? ?? 48 8B 1B 48 3B DF 75 EC 48 8B 7D B7 48 ->1 | void (list+8, row*): a copy at the list's end
+kGraceMarked | 0x817DF0 | 0 | sig: 4C 8B DC 57 48 81 EC 90 00 00 00 49 C7 43 88 FE FF FF FF 49 89 5B 10 49 89 73 20 48 8B | (marked*, int BonfireWarpParam row): not 0 when the player has marked this grace
+kGraceByEntity | 0xD283E0 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B F9 48 8B EA 48 8B | BonfireWarpParam's row of a grace: {int id, row*}* (out*, int* entity); no row: -1, 0
+kGraceLayers | 0xD283B0 | 0 | sig: 48 8B 41 08 48 85 C0 74 17 0F B6 48 1E 0F B6 | u8 ({id, row*}*): the map layers it is on, 1 above ground, 2 underground, 4 the DLC's map
+kGraceName | 0x88AB80 | 0 | sig: 48 89 54 24 10 53 48 83 EC 30 48 C7 44 24 28 FE FF FF FF 48 8B DA C7 44 24 20 00 00 00 00 4C 8B 49 08 4D 85 | game string* ({id, row*}*, out, 0): the grace's name
+kSceneCopy | 0x74BA60 | 0 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 48 48 8B DA 48 8B F9 E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 07 48 8B 43 | SceneObjProxy* (out*, SceneObjProxy*): a second hold on a menu's object (58h bytes)
+kSceneChild | 0x74B5F0 | 0 | sig: 4C 89 44 24 18 4C 89 4C 24 20 55 53 56 57 41 56 41 57 48 8D 6C | SceneObjProxy* (parent*, out*, char* path)
+kSceneText | 0x74B300 | 0 | sig: 40 53 48 83 EC 20 48 8B 09 48 8B DA 48 8B 01 FF 50 08 8B 48 | void (object+8, wchar_t*): a text field's text, with HTML's signs
+kSceneFree | 0xD82CF0 | 0 | sig: 48 89 4C 24 08 53 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8D 59 08 8B 43 18 | void (object+28h): lets go of a SceneObjProxy
+kMultiplayMarks | 0x661276 | 12 | sig: 48 8B 8F 78 01 00 00 BA AE 10 00 00 84 C0 | in CS::PlayerIns[25] (661030): rbx's low byte 1 gives effect 4271, cannot travel in multiplayer
+kTalkMultiplayer | 0x9FA750 | 13 | sig: 40 53 48 83 EC 20 48 8B 15 ?? ?? ?? ?? 48 8B D9 48 85 D2 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 8B 42 0C 83 | bool (CSEzStateTalkEnv's part*): the talk scripts' IsMultiplayerInProgress; its only caller is their dispatcher
+kPartyOrGuests | 0x9FA7E0 | 0 | sig: 40 53 48 83 EC 20 48 8B 15 ?? ?? ?? ?? 48 8B D9 48 85 D2 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 48 8B 82 80 00 00 00 48 2B 42 78 48 C1 F8 08 85 C0 7F 0E 83 7B 14 02 7D | bool (GameMan+D90h, the party): the session has a member, or the party counts two or more; the menus' 'multiplayer in progress'
+kQuitGrey | 0x963F90 | 9 | sig: 4C 8D 3D ?? ?? ?? ?? 4C 89 7D D8 48 8D 45 D0 ->3 | bool (): both items of the tab Quit Game are grey: kPartyOrGuests
+kQuitGameCan | 0x963120 | 9 | vt: .?AV?$_Func_impl@V<lambda_b01a703118a591af799fb2c683f602c2>@@V?$allocator@H@std@@_N$$V@std@@ #2 | bool (): System > Quit Game can be confirmed: not kPartyOrGuests
+kQuitDesktopCan | 0x962900 | 9 | vt: .?AV?$_Func_impl@V<lambda_2c43229a349f52a8941714a30be0b001>@@V?$allocator@H@std@@_N$$V@std@@ #2 | bool (): System > Return to Desktop can be confirmed: not kPartyOrGuests
+kQuitGamePress | 0x962C30 | 0 | vt: .?AV?$_Func_impl@V<lambda_6698ebbb806978117d73b56bb1844379>@@V?$allocator@H@std@@X$$V@std@@ #2 | Quit Game pressed: jumps to kQuitGameDo
+kQuitDesktopPress | 0x962710 | 0 | vt: .?AV?$_Func_impl@V<lambda_0b66f6d9711b542b9e92f4d6a18a4402>@@V?$allocator@H@std@@X$$V@std@@ #2 | Return to Desktop pressed: jumps to kQuitDesktopDo
+kQuitGameDo | 0x94FF50 | 0 | at: kQuitGamePress+4 ->1 | void (window**): the question 110000, unless kPartyOrGuests
+kQuitDesktopDo | 0x94EF50 | 0 | at: kQuitDesktopPress+4 ->1 | void (window**): the question of Return to Desktop, unless kPartyOrGuests
+kQuitGameGo | 0x94FF6F | 5 | at: kQuitGameDo+0x1F | in kQuitGameDo: call kPartyOrGuests
+kQuitDesktopGo | 0x94EF6F | 5 | at: kQuitDesktopDo+0x1F | in kQuitDesktopDo: call kPartyOrGuests
+kCSFade | 0x3D793D0 | 0 | single: CS::CSFade | CSFade*
+kFadeDone | 0xB3EEE0 | 0 | sig: 48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B C8 48 83 C4 28 E9 ?? ?? ?? ?? B8 01 00 | int (CSFade*, int channel 2): 0 while a load's fade stands
+kNoticeText | 0x58C850 | 0 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 8B F9 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8D 59 08 48 89 5C 24 48 48 8B CB E8 ?? ?? ?? ?? 48 C7 43 | game string* (out, 38h bytes): an empty text for a notice: +0 wchar_t* used when not null, +8 the string itself
+kNoticeShow | 0x812290 | 0 | sig: 4C 8B C9 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 2A 0F B6 | bool (game string*, u8 look 0): a line into the notice queue (CSFeMan+62B0h), priority 99; false: dropped (a load, a more important one)
+kNoticeHidden | 0x5F9180 | 9 | sig: 48 83 EC 28 80 FA 0E 75 6C BA 0E 01 00 00 | bool (u16 NetworkMsgParam row, u8 character type): this network notice is not shown; asked by all three that show one
+kNoticeRow | 0x5F80A0 | 0 | sig: 48 8B C4 57 48 81 EC 80 00 00 00 48 C7 40 A8 FE FF FF FF 48 89 58 18 48 89 70 20 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 78 41 0F | void (u16 NetworkMsgParam row, u8 character type, u8 1: the text behind it): shows a network notice without names
+kMessageGet | 0x2671370 | 5 | sig: 3B 51 10 73 29 44 3B 41 14 73 23 48 8B 41 | wchar_t* (MsgRepository*, u32 0, u32 category, int id): a text; 0: none
+kRealMultiplayer | 0xEA7B20 | 0 | sig: 8B 41 0C 83 F8 05 77 20 BA 25 00 00 00 0F | bool (CSSessionManager*): the talk scripts' GetIsRealMultiplayer: the session is up, or has another member
+kMonumentAsk | 0xEA766E | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 40 32 F6 45 33 C0 48 8B D3 48 8B CF E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? E8 | the monuments' script (t000002000) asks kRealMultiplayer: yes means no spirit ashes
+kMonumentFlag | 0xEA6C69 | 5 | sig: BE FF FF FF FF 3B C6 41 0F 44 C4 E9 | GetBuddyStoneSummonedEventFlag: rax is the flag of the monument, -1 none
+kSpiritFlagSet | 0x4BC96D | 7 | sig: 48 8D 8D 10 01 00 00 E8 ?? ?? ?? ?? 4C 8B C8 C6 44 | a spirit was called: [rbp-7Ch] is the flag of the monument, about to be set
+kAiTarget | 0x2C2650 | 6 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 40 48 89 74 24 48 8B F2 48 8B D9 33 FF 48 | target* (AI*, u32 kind): 52h the session's host (alone the own player), 15h the own player
+kSpiritMaster1 | 0x4C2A81 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 6D 45 33 F6 45 8B | a spirit's way to its master (4C29B0) asks kPartyOrGuests: yes means the host is the master
+kSpiritMaster2 | 0x4C37ED | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 44 24 48 48 89 44 24 50 48 8B | the same (4C3790)
+kSpiritMaster3 | 0x4C397D | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 44 24 28 48 89 44 24 20 48 8B | the same (4C38B0)
+kSpiritMaster4 | 0x4C3B27 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 44 24 20 48 89 44 24 30 | the same (4C3AB0)
+kSpiritsDismiss | 0x4B8240 | 0 | sig: 40 55 56 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 68 48 8B E9 C7 41 3C | void (spirits' manager, WorldChrMan+1E538h): sends the own player's spirits away
+kSpiritsNet | 0x4B77F0 | 0 | sig: 40 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 40 32 FF | bool (): the colosseum with spirits: own character type 0Dh and a rule set that has them; asked in 14 places
+kSpiritDeadMaster | 0x4B9694 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 1B 48 8B 85 90 01 | asks kSpiritsNet: yes and our player dead: our spirits leave
+kSpiritGoneAsk | 0x4BBBF5 | 5 | sig: E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8B 0D +5 | a spirit is taken out: asks kSpiritsNet whether to tell the others
+kSpiritKnownAsk | 0x4BC5AD | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 55 84 48 8B | a spirit was made: asks kSpiritsNet whether its position and health are to be sent
+kSpiritTellAsk | 0x4BC6B4 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 8D C0 00 00 | a spirit was made: asks kSpiritsNet whether to tell the others
+kSpiritFollowAsk | 0x4BBA05 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 11 48 8B 57 08 49 | in the making of a spirit: asks kSpiritsNet, no: it is brought back to our player when far away
+kSpiritTell | 0xCA1030 | 0 | sig: 40 57 48 83 EC 50 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 60 48 8B DA 48 8B F9 E8 ?? ?? ?? ?? 48 89 44 | void (out*, record*): packet 4E, a spirit's record of 48h bytes
+kSpiritTellCall | 0x4BC77B | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 44 8B 85 90 00 | a spirit was made: call kSpiritTell
+kSpiritGone | 0xCA1110 | 0 | sig: 48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 8B 02 48 89 44 24 38 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 41 B9 08 00 00 00 4C 8D 44 24 38 41 8D 51 47 E8 | void (out*, const u64* handle): packet 4F
+kSpiritGoneCall | 0x4BBC82 | 5 | sig: E8 ?? ?? ?? ?? C7 86 88 00 00 00 02 00 00 | our spirit is taken out: call kSpiritGone
+kSpiritAway | 0xCA0000 | 0 | sig: 48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 8B 02 48 89 44 24 38 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 41 B9 08 00 00 00 4C 8D 44 24 38 41 8D 51 48 E8 | void (out*, const u64* handle): packet 50, a spirit is sent away
+kSpiritAwayCall | 0x4B8332 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 84 C0 74 4F 48 8B 06 | in kSpiritsDismiss: call kSpiritAway
+kSpiritAwayIn | 0xC9B180 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 48 8B FA 48 85 DB 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 41 B9 08 00 00 00 4C 8B C7 48 8B CB 41 8D 51 48 E8 | bool (out*, u64* handle): takes a packet 50
+kSpiritAwayIn1 | 0x4B7F42 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 90 83 7C 24 58 | the receiver of packet 50 (4B7F20): call kSpiritAwayIn
+kSpiritAwayIn2 | 0x4B8015 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 48 83 C4 30 5B | the same, for the next one
+kOwnNumber | 0xCB0870 | 0 | sig: 48 8B 81 80 00 00 00 48 2B 41 78 48 C1 F8 08 85 C0 7E 06 83 79 | u8 (CSSessionManager*): our player number, 0 as host or alone; only the making of a spirit asks it
+kOwnNumberCall | 0x4BB580 | 5 | sig: E8 ?? ?? ?? ?? 3C 06 0F 83 ?? ?? ?? ?? 45 8B 8F BC 00 | in the making of a spirit: our group of ten slots: call kOwnNumber
+kSpiritMake | 0x4B7D80 | 0 | sig: 4C 8B DC 53 55 56 57 41 54 41 56 41 57 48 81 EC C0 00 00 00 49 C7 43 | void (spirits' manager, record*): makes the copy of another player's spirit
+kSpiritRemove | 0x4B7080 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B D3 E8 ?? ?? ?? ?? 48 8B D8 48 85 | void (spirits' manager, const u64* handle): takes a copy out
+kSpiritsReceive | 0x50E410 | 8 | sig: 40 55 56 57 48 83 EC 50 48 C7 44 24 28 FE FF FF FF 48 89 5C 24 70 48 8B | u64 (WorldChrMan*): each frame: takes packets 4E and 4F, in the colosseum
+kSpiritRow | 0xD29700 | 0 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 6C 24 58 48 89 74 24 60 8B FA 48 8B F1 33 DB 85 D2 0F 88 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 45 33 C0 BA 80 00 00 | void ({u32 id, row*}*, int id): BuddyParam's row
+kNetKnown | 0x4DF6A0 | 0 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 74 24 58 41 0F B6 F0 48 8B | void (CSNetChrSync*, u32 handle[2] [ChrIns+70h], u8 1): this character is sent to the others
+kNetWhole | 0x4DEBA0 | 0 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 40 48 89 74 24 48 41 8B D8 48 8B FA 48 8B F1 48 8B 05 | void (CSNetChrSync*, u32 handle[2], u32 mask): the whole of its state once more
+kHandleSet | 0x62FAF0 | 0 | sig: 48 8B 11 4C 8D 0D ?? ?? ?? ?? 4C 8B C2 4C | int (const u64* handle [ChrIns+8]): the number of its character set
+kHandleSlot | 0x62FA80 | 0 | sig: 48 8B 11 48 8B C2 48 C1 E8 1C 83 E0 0F 48 | int (const u64* handle [ChrIns+8]): its slot in the set
+kOwnUserId | 0x256000 | 13 | sig: 40 53 48 83 EC 20 48 83 C1 78 48 8B DA E8 | void (CSNetworkUserManager*, u64* out): our own Steam id, from the first library; 0 while that one is not signed in
+kBlockRes | 0x66B0F0 | 0 | sig: 48 63 41 28 85 C0 7E 23 44 0F B6 52 03 4C | void* ([CSFieldArea+18h], const u32* block): the block's resources, null: not in this world now; its byte at +B8h: loaded (the game asks both, 4DF450)
+kMonumentRow | 0xD29A10 | 0 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 6C 24 58 48 89 74 24 60 8B FA 48 8B F1 33 DB 85 D2 0F 88 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 45 33 C0 BA 86 00 00 | void ({id, row*}* out, int id): a row of BuddyStoneParam
+kMapUnderground | 0x9C8670 | 5 | sig: 48 89 5C 24 20 56 48 83 EC 40 0F B6 35 | bool (screen*, int map: 0 the Lands Between, 10 the DLC's): the underground layer may be shown: the player's flag 82001
+kMapMark | 0x9E7330 | 8 | sig: 48 8B C4 55 48 8D 68 A1 48 81 EC A0 00 00 00 48 C7 45 FF FE FF FF FF 48 89 58 10 48 89 70 18 48 89 78 20 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 4F 48 8B F9 48 81 C1 | void (list dialog*): the chosen row's grace is marked (Y); the marked set is at +A50h, the rows at +1360h
+kMapUnmark | 0x9E74F0 | 5 | sig: 48 89 74 24 10 57 48 83 EC 40 48 8B F9 48 81 C1 88 | void (list dialog*): takes the mark of the chosen row's grace away
+kTextEffect | 0x595F50 | 0 | sig: E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8D 54 24 70 C7 44 24 70 10 27 00 00 48 8B CB E8 ?? ?? ?? ?? 3C 01 0F 85 ->1 | void (proxy*, int type): shows a banner in the middle of the screen, a row of FeTextEffectParam (5 YOU DIED)
+kDeathBanner | 0x5A01E9 | 5 | sig: E8 ?? ?? ?? ?? 44 0F B6 75 A1 45 84 F6 75 | the call of kTextEffect in kDeathEvent: our own death's banner
+kGracePinVtable | 0x2ADD398 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ | CS::WorldMapWarpPinData's vtable, a grace on the map; slot 6 is a line of its label shown, 7 the line's text, 12 the icon
+kGracePinLineShown | 0x88D150 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #6 | bool (pin*, int line)
+kGracePinLine | 0x88D050 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #7 | text* (pin*, int line): made anew in the pin
+kGracePinIcon | 0x88D000 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #12 | int* (pin*): the icon's number first, 1 a grace, +100 with the portrait
+kPartyAway | 0x9FA6D0 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B F9 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 8B 58 0C | bool (party*): we are away from home: a guest in another world ([CSSessionManager+0Ch] == 6), or [party+178h]
+kSeverOpen | 0x7C3F07 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 16 48 8D 4C 24 38 E8 | the Finger Severer (goods 103, opmeMenuType 4) is chosen: call kPartyAway; no: the menu Send selected player back home, yes: the item's question
+kSeverWait | 0x7C3928 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 38 E8 ?? ?? ?? ?? 0F B6 C8 84 | each frame while that menu or question is open: call kPartyAway
+kSeverUsed | 0x65C12E | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8B 06 48 8B CE FF 90 68 05 00 00 | the item's effect in the player's update: call kPartyAway; yes: OnLeaveMagic
+kHasLeaveEffect | 0x4FB0C0 | 0 | sig: 48 8B 41 08 48 85 C0 74 32 8B 48 60 F7 C1 03 00 0C 80 75 1E F6 C1 04 74 19 48 8B 08 48 85 C9 74 11 0F B6 89 61 01 00 00 C1 E9 06 83 E1 | bool (effects*, [ChrIns+178h]): the Finger Severer's effect (7) is on this character
+kSendHomeList | 0x865A30 | 12 | sig: 40 53 55 56 41 55 41 57 48 83 EC 50 33 ED | bool (handle[n]*, int n): the party's co-operators for the menu Send selected player back home, players and summoned characters
+kSendHome | 0x9FB6D0 | 5 | sig: 48 89 54 24 10 53 55 56 57 41 54 41 56 41 57 48 81 EC C0 00 00 | void (party*, handle, int by_menu): sends one of the party home: a player ([entry+8] == 1) by event 4044, a summoned character (2) by itself
+kOnKickOut | 0x59DF10 | 7 | sig: 48 8B C4 55 57 41 56 48 8D 68 A1 48 81 EC D0 00 00 00 48 C7 45 F7 FE FF FF FF 48 89 58 08 48 89 70 20 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 37 48 8B FA 41 8B 58 | void (script*, proxy*, data*): event 4044, a player ([data+14h]) is sent home
+kGoodsRow | 0xD3CCA0 | 15 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 6C 24 58 48 89 74 24 60 8B FA 48 8B F1 33 DB 85 D2 0F 88 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 45 33 C0 41 8D 50 03 E8 | void (out {int id, u32, row*}, int id): the goods row of an item in EquipParamGoods; the only lookup by id; any thread
+kItemSlot | 0x24C560 | 0 | sig: 40 56 48 83 EC 20 83 CE FF 83 3A FF 74 59 | int (EquipInventoryData*, item*): the place of an item in the bag ([PlayerGameData+408h]) or the box ([+8D0h]*); below 0: none
+kItemNumber | 0x24CA90 | 0 | sig: E8 ?? ?? ?? ?? 42 8D 0C 38 3B CB 0F 4C D9 ->1 | int (EquipInventoryData*, int place): how many
+kItemTake | 0x5EBC80 | 0 | sig: 40 56 57 41 56 48 83 EC 50 48 C7 44 24 30 FE FF FF FF 48 89 5C 24 70 48 89 6C 24 78 | void (item kind, id, n): the scripts' own (EMEVD 2003, talk command): n below 0 takes that many out of the bag and the quick slots
+kItemRoom | 0x24C620 | 0 | sig: 41 B8 9F 86 01 00 E9 ?? ?? ?? ?? 90 48 83 | int (an inventory*, u32* item): how many more of this item it takes (its number per place, and whether a place is free)
+kTpfRepository | 0x3D7B048 | 0 | single: CS::TpfRepository | CS::TpfRepository*: the loaded texture files, by name
+kTexRepository | 0x3D7AEE8 | 0 | single: CS::TexRepository | CS::TexRepository*: the loaded textures, by name
+kMenuTexRepository | 0x3D895A0 | 0 | single: CS::ScaleformTexRepository | CS::ScaleformTexRepository*: the menus' pictures; at +98h the map of the sheets' cells (its head +A0h, how many +A8h)
+kTpfFromMemory | 0xB85260 | 0 | sig: 48 8B C4 56 57 41 56 48 83 EC 50 48 C7 40 C8 FE FF FF FF 48 89 58 18 48 89 68 20 49 8B E9 4D 8B | file* (TpfRepository*, wchar_t* name, void* tpf, u64 size, u8 0, int 0): each texture of a TPF in memory goes into the TexRepository under its own name; a name known already: the file that is there
+kTextureByName | 0xB82580 | 0 | sig: 40 57 48 83 EC 50 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 60 48 89 74 24 68 48 8B DA 48 8B F9 48 8D B1 A0 00 | TexResCap* (TexRepository*, wchar_t* name): the texture at +78h; 0: none
+kGoodsUsable | 0x68F310 | 15 | sig: 44 89 4C 24 20 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 E8 FE FF FF 48 81 EC 18 02 00 00 48 C7 85 88 00 | u8 (int goods, chr*, its effects*, int team, int weapon right, int left, u8): may this character use this item now; asked for the quick bar (3F0030), at the moment of the effect (3F4BA0) and by the menus (68F1E0)
+kGoodsUsableOwn | 0x68F1E0 | 0 | sig: 40 55 41 56 41 57 48 83 EC 50 48 8B 05 | u8 (int goods, u8): kGoodsUsable for our own character, as the menus ask it
+kGoodsEffect | 0x3C35F0 | 0 | sig: 44 88 4C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 20 01 00 | u8 (chr** of, int goods, event*, u8, u8 first frame, float): the effect of a used item with refCategory 1 or 2 (a bullet, an effect); yes: the game ends the use (chr vtable +2C8). Two calls, both in 42CAD0, the animation's event 65
+kGoodsEffectCall | 0x42CE42 | 5 | sig: E8 ?? ?? ?? ?? 0F B6 D8 48 8D 4D 30 E8 | event 65, any item but the flask of Wondrous Physick: call kGoodsEffect
+kRoleColour | 0xD4BC80 | 0 | sig: 48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 10 4C 8B 41 08 4D 85 C0 75 15 83 C8 FF 48 8B 4C 24 10 48 33 CC E8 ?? ?? ?? ?? 48 83 C4 28 C3 41 8B 40 04 89 04 | int (role {int id, row*}*, u32 covenant rank): the phantom colour of a character's role, RoleParam's phantomParamId (rank 1 to 3: its vowRank fields); -1 none. Asked every frame by CS::ChrIns vtable +4D0h (3F0C20), after an effect's colour and an NPC's own
+kRoleColourCall | 0x3F0D34 | 5 | sig: 41 8B D6 E8 ?? ?? ?? ?? 48 8B 74 24 70 +3 | in 3F0C20, for enemies and players alike: call kRoleColour
+kRoleTitle | 0xD4B9D0 | 0 | sig: 40 55 56 57 41 56 41 57 48 8D 6C 24 C9 48 81 EC D0 00 00 00 48 C7 45 8F FE FF FF FF 48 89 9C 24 10 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 27 48 8B F2 48 8B | string* (string* out, chr*): the title over a name, GR_MenuText [row+44h] by the character's role (331100 Host of Fingers, 331101 Furled Finger); no character: an empty string
+kRoleTitleHead | 0x778B82 | 5 | sig: E8 ?? ?? ?? ?? 90 48 8B 10 48 85 D2 75 0E 48 8D 50 10 48 83 7A 18 08 72 03 48 8B 12 66 83 3A 00 75 08 45 33 F6 45 8B C6 EB 12 49 83 C8 FF 49 FF C0 66 42 83 3C 42 00 75 F5 45 33 F6 48 8D 8D A0 00 00 00 E8 ?? ?? ?? ?? 90 48 8D 85 08 01 00 | the tags of the other players (7786B0): call kRoleTitle
+kRoleTitleBar | 0x772D4C | 5 | sig: E8 ?? ?? ?? ?? 90 48 8B 08 49 89 4E 30 48 | the eight health bars over characters (7729A0): call kRoleTitle
+kAwayFromHome | 0x509C30 | 0 | sig: E8 ?? ?? ?? ?? 84 C0 74 4E 49 8B 46 68 8B ->1 | bool (WorldChrMan*, unused): kPartyAway of our own party record: we are in another player's world. Asked only where a character of the map is made (the two calls below)
+kPersonMade | 0x4CF2E1 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 57 4C 8B B7 98 05 | in the constructor of CS::EnemyIns (4CEF50): call kAwayFromHome; yes: whoever has a WanderGhostPhantomId (NpcParam +240h: merchants, the story's people, spirits; 543 rows) becomes character type 4, a ghost: drawn as one, struck by nobody, of no side
+kPersonMadeHuman | 0x404DC3 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 4E 49 8B 46 68 8B | the same for a character of the map that is built like a player (404CA0)
+kCharacterName | 0x760A50 | 0 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 28 FE FF FF FF 48 89 5C 24 48 48 89 74 24 50 41 0F B6 F0 48 8B FA | string* (string* out, chr*, u8 how): the name shown for a character: a player's own, else its NpcParam's. The string: +0 a text of the game's files or null, then +8 a DLString of UTF-16
+kNameHead | 0x778C1E | 5 | sig: E8 ?? ?? ?? ?? 90 48 8B 10 48 85 D2 75 0E 48 8D 50 10 48 83 7A 18 08 72 03 48 8B 12 66 83 3A 00 75 05 4D 8B C6 EB 16 49 83 | the tags of the other players, over the head and in the list at the left (7786B0): call kCharacterName
+kNameBar | 0x772B98 | 5 | sig: E8 ?? ?? ?? ?? 48 8B D0 83 CF 02 89 7C 24 | the eight health bars over characters (7729A0): call kCharacterName (not asked for a friendly person of the world, team 26: no name)
+kStringAssign | 0x11E360 | 0 | sig: E8 ?? ?? ?? ?? 90 E9 ?? ?? ?? ?? CC 33 D2 EB 90 90 7B ->1 | DLString* (DLString*, const wchar_t* text, u64 length): the string's text is a copy of this one, in the string's own memory
+kPacketWalkVtable | 0x2A301C8 | 0 | sig: 48 8D 05 ?? ?? ?? ?? 48 89 03 33 FF 48 89 BB C0 00 00 ->3 | CS::NetworkManipulator's vtable: walks another player's character ([PlayerIns+588h]) by packet 1. +C8h its reader, +8 there the newest packet's number (u16); +148h seconds since it, float. A new place at distance d is walked to at d / (1.05 * those seconds) (3D62B0)
+kPlaceWalkVtable | 0x2A2F868 | 0 | sig: 48 8D 05 ?? ?? ?? ?? 48 89 01 48 81 C1 E0 01 00 ->3 | CS::NetAIManipulator's vtable: walks an enemy or a horse that another game moves ([EnemyIns+588h]) by packet 4. +104h seconds since the newest place, float; the share is 1.1 (3D4730)
+kCSSfx | 0x3D8AA48 | 0 | single: CS::CSSfx | CSSfxImp*: the game's visual effects
+kSfxGroup | 0x3B45808 | 0 | sig: 48 8B 3D ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 3D ->3 | a pointer to the effects' group; the group of a summon sign's stands at +30h of it (60BD96)
+kSfxMake | 0xD92D60 | 0 | sig: 48 89 54 24 10 53 48 83 EC 30 48 C7 44 24 28 FE FF FF FF 49 8B C0 48 8B DA C7 44 24 20 00 00 00 00 4D 8B C1 | uint64* (CSSfxImp*, uint64* out, const int* effect, group): a new effect, counted once for the caller; out: its handle, 0 none
+kSfxPlace | 0xD8C660 | 0 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 48 48 8B FA 48 8B D9 48 83 39 00 74 43 4C 8B | void (uint64* effect, const float m[16]): where it is: three rows of its axes, then its place in the world
+kSfxAlive | 0xD8C880 | 0 | sig: E8 ?? ?? ?? ?? 90 85 C0 74 09 48 8B CE E8 ->1 | bool (uint64* effect): there is one, and it is not over
+kSfxEnd | 0xD8C890 | 0 | sig: E8 ?? ?? ?? ?? F6 43 5A 10 74 12 48 8D 4B ->1 | void (uint64* effect): it fades out and ends
+kSfxLetGo | 0x2A7E00 | 0 | sig: E8 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 84 24 80 00 00 00 BA 10 00 00 00 B9 B0 00 00 ->1 | void (uint64* effect): the caller's count goes back, the handle becomes 0
+kAskCameraAt | 0x3B848E | 5 | sig: E8 ?? ?? ?? ?? 48 8B D0 48 8D 4C 24 40 E8 ?? ?? ?? ?? 0F 28 3D | in the following camera's aim (3B8440): call kChrMatrix for the character it follows
+kChrMatrix | 0x3F1190 | 0 | sig: 40 53 48 83 EC 20 48 8B 89 90 01 00 00 48 | float* (ChrIns*, float m[16]): how it is turned, and in the last row where it stands in the world
+kAskCameraPoint | 0x3B84DE | 5 | sig: E8 ?? ?? ?? ?? F3 0F 10 18 F3 0F 5C 9B 90 01 | ... a moment later: call kChrDummy, for the height it looks at
+kChrDummy | 0x3E97A0 | 0 | sig: 40 53 48 83 EC 50 48 C7 44 24 28 FE FF FF FF 48 8B DA 48 8D | float* (ChrIns*, float at[4], const int* dummy point): the place of a point of its model in the world
+kTileNow | 0x6797B0 | 0 | sig: 40 53 56 57 41 56 48 83 EC 58 8B 02 4C 8B | u32* (u32* out, const u32* block, bool by_flags): the number an open tile has now: its second edition (+10h) once the change of the world that belongs to it is in force; false: by GameMan's list of those (+BD0h), true: by the flags
+kFieldArea | 0x3D70268 | 0 | sig: 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 90 48 8B 0D ?? ?? ?? ?? 48 8B 49 18 48 8D 54 24 30 48 89 ->3 | CS::FieldArea*; the blocks' resources at +18h
+kAskOwnBanner | 0x5983D0 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB 3C 01 74 0C E8 ?? ?? ?? ?? 48 8B CB | boss end, banner step (BlockClear2): call 'is my character type 0' (593D40)
+kAskOwnSteps | 0x598938 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 74 2F 48 8B CB E8 | boss end, second step, nobody else here: call 'type 0'
+kAskOwnSteps2 | 0x5989E8 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB 3C 01 75 25 E8 ?? ?? ?? ?? F3 0F 10 1D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C6 44 24 30 01 33 C0 C7 44 24 28 06 00 00 00 EB 5C E8 | boss end, second step: call 'type 0'
+kAskOwnDone | 0x598B86 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 74 0C 48 8B CB E8 ?? ?? ?? ?? 3C 01 75 07 83 A3 | boss end, last step: call 'type 0' (yes: nobody goes home)
+kAskOwnBonus | 0x59A348 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 74 37 48 8B CB E8 | boss end, the runes: call 'type 0', with others here
+kAskOwnBonus2 | 0x59A367 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 74 18 48 8B CB E8 | boss end, the runes: call 'type 0', with nobody else here
+kAskOwnField | 0x59B046 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB 3C 01 74 24 E8 | a field boss's end: call 'type 0'
+kAskOwnDeath | 0x5A0016 | 5 | sig: E8 ?? ?? ?? ?? 88 45 A1 48 8B CB E8 | our own death: call 'type 0'
+kAskOwnTold | 0x5A3820 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 8B 57 18 48 8B | another player died, the message: call 'type 0'
+kAskOwnRunes | 0x5A8CF1 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 32 48 8B CB E8 ?? ?? ?? ?? 84 C0 75 26 48 8B CB E8 ?? ?? ?? ?? 84 C0 74 22 48 8B | our respawn, the lost runes: call 'type 0'
+kAskGuestLeave | 0x598582 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 75 58 48 8B CB E8 | boss end, banner step: call 'am I a white phantom' (593B50); yes: the leaving motion
+kAskGuestSteps | 0x598A4A | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB 3C 01 75 3D E8 | boss end, second step: call 'white phantom'
+kAskGuestTell | 0x598ABB | 5 | sig: E8 ?? ?? ?? ?? 3C 01 75 1B 48 8B CB E8 | boss end, third step: call 'white phantom'; yes: event 4063, I leave
+kAskGuestDone | 0x598BA5 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 75 36 48 8B CB E8 | boss end, last step: call 'white phantom'; yes: the reload home
+kAskGuestMotion | 0x598F84 | 5 | sig: E8 ?? ?? ?? ?? 3C 01 74 0C 48 8B CB E8 ?? ?? ?? ?? 3C 01 75 32 48 8B | boss end, the leaving motion: call 'white phantom'
+kAskGuestDeath | 0x5A002C | 5 | sig: E8 ?? ?? ?? ?? 88 45 A3 48 8B CB E8 | our own death: call 'white phantom'
+kAskPartyDeath | 0x5A005A | 5 | sig: E8 ?? ?? ?? ?? 88 45 A0 45 32 FF 48 8B CB | our own death: call 'a party of two or more' (593230); yes: event 4000, everybody goes home
+kAskOwn | 0x593D40 | 0 | sig: 48 83 EC 28 48 8D 4C 24 38 E8 ?? ?? ?? ?? 83 38 00 0F 94 | bool (proxy*): is my character of type 0, a player in their own world
+kAskGuest | 0x593B50 | 0 | sig: E8 ?? ?? ?? ?? 48 8B 5C 24 48 84 C0 75 18 ->1 | bool (proxy*): is my character a white phantom
+kAskParty | 0x593230 | 0 | sig: 48 83 EC 28 E8 ?? ?? ?? ?? 83 78 1C 01 0F | bool (proxy*): the party has two players or more
+kScriptLeave | 0x5F2740 | 9 | sig: E9 ?? ?? ?? ?? 90 A0 43 25 77 ED 2B 89 AA ->1 | void (): the scripts' leave: after a boss, out of the boss's area, an item; to 9F9F10 and the session's leave
+kHostDead | 0x59A430 | 11 | sig: 48 8B C4 57 48 81 EC C0 00 00 00 48 C7 40 88 FE FF | void (script*, proxy*, data*): event 4000, the host died (HostDead)
+kHostLeaveArea | 0x59F290 | 11 | sig: 48 8B C4 57 48 81 EC D0 00 00 00 48 C7 44 24 48 FE FF FF FF 48 89 58 08 48 89 70 | void (script*, proxy*, data*): event 4113, a player left the boss's area (ReportHostLeaveArea)
+kClearedBossArea | 0x59EF60 | 6 | sig: 40 55 56 57 41 56 41 57 48 81 EC D0 00 00 00 48 C7 44 24 50 FE FF FF FF 48 89 9C 24 18 01 00 | void (script*, proxy*, data*): event 4112, a boss's area is cleared (ReportClearedBossArea)
+kOnLeaveMagic | 0x59E290 | 5 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F1 49 8B F8 48 8B CA 48 8B DA E8 ?? ?? ?? ?? 84 C0 74 | void (script*, proxy*, data*): the item that leaves a session (OnLeaveMagic)
+kOnReviveMagic | 0x59E940 | 9 | sig: 40 57 48 81 EC 90 00 00 00 48 C7 44 24 40 FE FF FF FF 48 89 9C 24 A0 00 00 | void (script*, proxy*): the item that takes one to the last grace (OnReviveMagic)
+kReviveMagicEnd | 0x59EA60 | 0 | sig: 40 53 48 83 EC 20 48 8B DA B2 01 48 8B CB | void (script*, proxy*): its second step, the reload at the last grace (OnReviveMagic_1)
+kDeathEvent | 0x59FB20 | 8 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC D0 00 00 00 48 C7 45 C7 FE FF | void (death*, proxy*, data*): our own character died; everything of a death starts here (CSDeathRestartEvent::Start)
+kRespawnGo | 0x5A89A0 | 10 | sig: 48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B 3D | void (death*, proxy*): the death's last step, the reload (_SoloPlayDeath_WarpNextStageKick)
+kForgetWorld | 0x592DA0 | 6 | sig: 48 83 EC 28 33 C9 E8 ?? ?? ?? ?? 33 C9 E8 ?? ?? ?? ?? 48 83 C4 | void (proxy*): a death's reload starts the world over: drops GameMan's lists of the dead and the broken
+kKeepWorld | 0x5F4040 | 15 | sig: 48 8B C4 56 57 41 54 41 56 41 57 48 83 EC 40 48 C7 40 C0 FE FF FF FF 48 89 58 18 48 89 | void (bool): GameMan takes the world's dead, broken objects, dungeons, time and weather along; the next load puts them back
+kShowStain | 0x595320 | 12 | sig: 48 83 EC 28 48 83 3D ?? ?? ?? ?? 00 0F 84 ?? ?? ?? ?? 48 8B 05 | bool (proxy*): at a load: shows our own lost runes, only for type 0
+kPlaceStain | 0x5FD3C0 | 0 | sig: 48 85 D2 0F 84 ?? ?? ?? ?? 56 57 41 54 41 55 | void (stain man*, PlayerIns*, bool new): writes (true) and shows the place of the lost runes
+kAskStainWorld | 0x5FD444 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 22 BE 01 00 00 00 | the lost runes' place: call 'our own world' (67B290); no: the place where we were before the visit
+kAskStakeWorld | 0x6094BC | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 68 48 8B 7F 08 | a death near a Stake of Marika: call 'our own world'; no: no stake is offered
+kAskStakeSign | 0x60994E | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 21 48 8B 7E 08 48 | the sign of a Stake of Marika: call 'our own world'
+kIsOwnWorld | 0x67B290 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 80 B8 CA 0B 00 00 00 0F 94 C0 | bool (): GameMan+BCAh is 0: we are in our own world
+kWorldReset | 0x5F48C0 | 11 | sig: 46 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E ->2 | void (): a rest's reset of the world: enemies, objects, flags (three callers)
+kTalkMultiplay | 0xEA57A1 | 8 | sig: 41 C7 46 08 02 00 00 00 0F B6 C0 41 89 06 E9 ?? ?? ?? ?? 48 8D 4C 24 58 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 41 C7 46 | a talk script's question 52, IsMultiplayerInProgress, answered: al; rdi the talk's environment, +10h its number
+kTalkIsClient | 0xEA45C9 | 8 | sig: 44 38 67 21 41 0F 95 C4 E9 ?? ?? ?? ?? 48 | a talk script's question 19, IsClientPlayer: cmp byte [rdi+21h],r12b; setne r12b
+kDropDead | 0x514D90 | 0 | sig: 80 B9 18 03 00 00 00 0F 85 ?? ?? ?? ?? C3 | void (ChrNonActiveBlockManager*): forgets the dead of the blocks that are not loaded
+kDropFlags | 0x5FC380 | 0 | sig: 80 B9 98 00 00 00 00 0F 85 ?? ?? ?? ?? C3 | void (EventNonActiveBlockManager*): forgets the flags' list of the blocks that are not loaded
+kChrNonActiveBlockManager | 0x3D6D2E8 | 0 | single: CS::ChrNonActiveBlockManager | ChrNonActiveBlockManager*
+kGeomNonActiveBlockManager | 0x3D70E28 | 0 | single: CS::GeomNonActiveBlockManager | GeomNonActiveBlockManager*
+kEventNonActiveBlockManager | 0x3D6F8C8 | 0 | single: CS::EventNonActiveBlockManager | EventNonActiveBlockManager*
+kCSFeMan | 0x3D72910 | 0 | single: CS::CSFeMan | CSFeMan*; +5BF0h three boss bars of 20h: +0 the name's text id (-1 none), +8 the boss's handle
+kDropBroken | 0x6EBA60 | 0 | at: kWorldReset+0x7D ->1 | void (GeomNonActiveBlockManager*): forgets the broken objects of the blocks that are not loaded
+kAskReviveTell | 0x59E995 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? BA BD 2E 31 01 | the item back to the grace: call 'tell the others' (592E90) with event 4063, I leave
+kScriptTell | 0x592E90 | 0 | sig: 48 83 EC 38 44 89 4C 24 20 45 8B C8 44 8B | bool (proxy*, event, value, value): sends an event of the scripts to the other players
+kReceiveEach | 0xCB1F3B | 5 | sig: E8 ?? ?? ?? ?? 85 C0 75 0E 48 81 C3 00 01 | a packet from anyone: the call of kSessionReceive for one member (rdx)
+kAskBlockAgain | 0xCB1A70 | 0 | sig: 4C 8B DC 48 83 EC 38 49 C7 43 E8 FE FF FF FF 49 8D 43 10 49 89 43 18 49 8D | void CSSessionManager: (this, const u64* steam id, const u32* block): the block has this owner now: asks again for its state (packet 42) while the first answer is still missing
+kWriteUntilRest | 0xCA4EF0 | 0 | sig: E8 ?? ?? ?? ?? 48 03 D8 4C 8B C3 48 8B D7 48 8B CD E8 ?? ?? ?? ?? 48 03 D8 4C 8B 0D ->1 | i64 (void* not read, const u32* block, u32* to): writes the block's flags that last until a rest, as packet 43 has them: their size, then they; how much it wrote
+kDropFlagsOf | 0x5FC100 | 0 | sig: 40 56 57 41 56 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 58 4C 8B C2 80 B9 | void (EventNonActiveBlockManager*, const u32* block): forgets a stored block's flags
+kClearVolatileOf | 0x5D2F40 | 0 | sig: 40 53 41 56 48 83 EC 48 80 79 7C 00 48 8B | void (CSEventFlagMan*, const u32* block): clears a block's flags that last until a rest
+kChrOfHandle | 0x508CD0 | 0 | sig: 48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 08 48 8B 00 | ChrIns* (WorldChrMan*, const u64* handle): null when it is not loaded here
+kSitBegin | 0xEA967D | 9 | sig: 48 8B 03 48 8B CB FF 50 18 83 F8 07 0F 8C | a talk script's command 42, StartBonfireAnimLoop: the player sits down at a grace
+kSitEnd | 0xEA989A | 9 | sig: 48 8B 03 48 8B CB FF 50 18 83 F8 02 0F 8C ?? ?? ?? ?? 48 8B 03 BA 01 00 00 00 48 8B CB FF 50 20 8B 48 08 83 F9 02 75 04 8B 38 EB 09 83 F9 01 75 04 F3 0F 2C 38 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 8B D7 E8 ?? ?? ?? ?? 48 8B | a talk script's command 43, EndBonfireKindleAnimLoop: the player gets up
+kFullRecover | 0x67BF40 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 88 88 5A 0B 00 00 C3 | void (bool): the next load's end recovers our character (GameMan+B5Ah)
+kVolatileAtLoad | 0x5D2E90 | 6 | sig: 40 53 48 83 EC 20 BA 05 00 00 00 48 8B D9 E8 ?? ?? ?? ?? 80 7B 7D | void (CSEventFlagMan*): a load clears the flags that last until a rest, but not a visitor's (+7Ch)
+kResetAtTime | 0x60FA16 | 0 | sig: E8 ?? ?? ?? ?? 80 BB C5 00 00 00 00 74 05 E8 | the call of kWorldReset after time has passed at a grace (its return address tells it from a rest)
+kResetByScene | 0x601EE3 | 0 | sig: E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? C6 80 F4 00 00 00 01 80 BB C1 00 00 | the call of kWorldReset by a step of a scripted scene
+kWriteCharacter | 0x67EF00 | 17 | sig: 40 55 53 56 57 48 8D 6C 24 A8 48 81 EC 58 01 00 00 48 C7 45 | bool (GameMan*, void* to, int room, uint32_t* written): writes our character for a save; the only one
+kChrPosition | 0x3F0E20 | 0 | sig: E8 ?? ?? ?? ?? 90 E9 ?? ?? ?? ?? E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 5B 28 83 ->1 | float* (ChrIns*, float to[4]): where it is, for distances between characters
+kFadeCall | 0x56A862 | 5 | sig: E8 ?? ?? ?? ?? 44 0F 28 84 24 80 00 00 00 41 B5 01 | EMEVD 2004[77] Fade to Black calls kFade
+kFade | 0x60ABE0 | 0 | sig: 48 8B C4 55 56 57 48 81 EC B0 00 00 00 48 C7 40 80 FE FF FF FF 48 89 58 18 0F 29 | void (.., float how dark, float seconds, bool hold the player, float after seconds): the script's fade
+kDialogCall | 0x5719E7 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 49 08 E8 ?? ?? ?? ?? 48 8B 0D | EMEVD 2007[01] Display Generic Dialog calls kDialog
+kDialog | 0x594ED0 | 0 | sig: 48 89 6C 24 18 56 41 56 41 57 48 83 EC 60 48 83 3D | void (CSLuaEventProxy*, u32 1018h, const void*, int message, int kind, int buttons, const u32* entity, float metres, bool): the script's box
+kAnimationCall | 0x56D07C | 5 | sig: E8 ?? ?? ?? ?? 84 DB 74 3F 45 84 E4 75 3A | EMEVD 2003[18] Force Animation Playback calls kAnimation
+kAnimation | 0x5E3360 | 0 | sig: E8 ?? ?? ?? ?? 84 DB 74 3F 45 84 E4 75 3A ->1 | void (const u32* entity, int animation, bool loop, bool): 10000 our player, 20000 all of them
+kApplyCorrection | 0x3FAF60 | 15 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 42 08 48 8B F2 48 8B | void (ChrIns*, const {u32 id, row*}*): puts the game's co-op correction on an enemy, or takes it off: at its spawn, when the number of players changes, when a boss fight starts
+kCorrectionRow | 0x3F0690 | 9 | sig: 40 53 48 83 EC 20 48 8B 01 48 8B DA FF 90 78 01 00 00 48 85 C0 74 | {u32 id, row*}* (ChrIns*, out*): the enemy's row of MultiPlayCorrectionParam (NpcParam+1D8h), null without one; asked at those three moments only
+kAddEffect | 0x3E8DC0 | 0 | sig: 48 8B C4 48 89 58 08 48 89 70 10 57 48 81 EC C0 00 00 00 0F 28 05 | void (ChrIns*, int effect, bool here): gives a special effect; here: on this machine only, nothing is sent
+kEndEffectsOf | 0x4F7580 | 0 | sig: 48 89 5C 24 08 44 0F B7 D2 4C 8B D9 33 DB 48 B8 89 88 88 88 88 88 88 88 66 45 85 D2 45 8B C2 0F 95 C1 49 F7 E2 48 C1 EA 03 48 6B C2 0F BA 0F 00 00 00 4C 2B C0 41 02 C8 C0 E1 02 48 D3 E2 49 85 53 28 74 31 49 8B | void (SpecialEffect*, u16 state): every effect with that stateInfo ends
+kCountEffects | 0x400090 | 0 | sig: 40 53 48 83 EC 50 C7 44 24 60 00 00 00 00 | void (ChrIns*, float seconds): works the character's effects through at once: a new one is in force, its sums follow
+kCountHealth | 0x439540 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 8B 81 38 01 00 | void (CSChrDataModule*, bool grow): works the most health out again from the effects; grow: the health rises by the difference
+kHealthSlot | 0x4DF810 | 0 | sig: E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 0F 84 ?? ?? ?? ?? 45 32 FF C7 ->1 | u64* (CSNetChrSync* [WorldChrMan+1E5E0h], const u64* handle): the health last reported for an enemy (packet 70), null when none is kept
+kRunesFor | 0x653C80 | 7 | sig: E8 ?? ?? ?? ?? 66 0F 6E F0 0F 5B F6 48 8B ->1 | int (PlayerIns*, float runes, bool boss): what a player gets of an enemy's or a boss's runes: with others in the session a host 0.75 and a guest 0.25 of a boss's (GameSystemCommonParam)
+kIsMyAuthority | 0x509950 | 12 | sig: 48 89 54 24 10 55 56 57 48 83 EC 40 48 C7 44 24 28 FE FF FF FF 48 89 5C 24 60 48 8B FA | bool WorldChrMan: (this, u32 handle[2] = chr+70h, lost afterwards): this game decides the character's health and death: the block's owner, for a player's own helpers the one who called them; without a session yes
+kReportHealth | 0x4DF8C0 | 0 | sig: 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 48 8B CA E8 ?? ?? ?? ?? 85 C0 78 56 3B 47 08 7D 51 48 98 48 8B 4C C7 10 48 85 C9 74 45 48 8B D6 E8 ?? ?? ?? ?? 48 85 C0 74 38 66 83 08 20 48 8D | void NetChrSync: (this, const u32 handle[2]): its health slot goes out with the next packet 70
+kHealthOut | 0x50DE10 | 16 | sig: 4C 89 44 24 18 55 56 57 41 56 41 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 68 49 8B F8 4C 8B | void WorldChrMan: (this, ChrIns*, u32 handle[2]): each frame for a character we decide: health, flags and the damage number into its slot (8 bytes of packet 70)
+kHealthIn | 0x50DCF0 | 23 | sig: 4C 89 44 24 18 57 41 56 41 57 48 83 EC 40 48 C7 44 | void WorldChrMan: (this, ChrIns*, u32 handle[2]): each frame for a character another game decides: takes a slot that has come
+kBlockToWorld | 0x61F420 | 0 | sig: 48 89 5C 24 10 48 89 74 24 20 55 57 41 56 48 8B EC 48 83 EC | bool (float to[3], const float in_block[3], const u32* block): the place in this game's world now; open tiles also when they are not loaded, others only while they are
+kTeamRelations | 0x3B2B3F0 | 0 | sig: 48 8D 0D ?? ?? ?? ?? 48 03 D0 44 0F B6 C3 48 8B 0C D1 48 8D 54 24 58 48 8B ->3 | CSTeamTypeRelation*[79][79]: what the second team is to the first (friend, foe, ...: by the class). A character's own team is the byte at +6Ch
+kCameraFollows | 0x3B126A | 6 | sig: 0F B6 D3 48 8B CF E8 ?? ?? ?? ?? E8 | in the camera's update (3B11D0: rdi the camera, rsi our character, r14 whom it follows: ours, or our mount): r14 is settled
+kAskCameraFall | 0x3B14DA | 5 | sig: E8 ?? ?? ?? ?? 48 8B CE 0F B6 D8 E8 ?? ?? ?? ?? 84 C0 75 11 | in the camera's update: call kFellAway for the character it follows; yes: the camera stops for good and only looks after it (+7Ch = 7, the character kept at +1128h)
+kFellAway | 0x3F3A50 | 0 | sig: 0F B6 81 C8 01 00 00 C0 E8 02 24 01 C3 | bool (ChrIns*): it falls to its death (chr+1C8h bit 2)
+kAskLightOf | 0xB021C0 | 5 | sig: E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 57 | each frame: call kCameraCharacter for the floor whose light and fog are drawn
+kCameraCharacter | 0x509040 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 30 33 DB 48 8B F9 48 8B 0D ?? ?? ?? ?? 89 5C 24 20 48 85 C9 74 12 B8 | ChrIns* (WorldChrMan*): our character, or the one the game's debug menu chose
+kLibraryOwnId | 0x23F5850 | 0 | sig: E8 ?? ?? ?? ?? 48 8B 5F 78 48 8B BF 80 00 ->1 | void (session library**, u64* out): the Steam id this library signed in with, 0: it did not
+kTalkIsFlag | 0xEA4312 | 6 | sig: 84 C0 41 0F 95 C4 45 89 26 41 C7 46 08 02 | a talk script's question 15, GetEventFlag, answered: al; rdi the talk's environment, +10h its number; [rsp+58h] the flag
+kEndingAsked | 0xAFBA8A | 10 | sig: 83 79 08 00 0F 85 ?? ?? ?? ?? 80 7D 48 00 | InGameStep_CheckEndingRequest (AFB7E0), its question whether there is a session: rcx CSSessionManager, dword +8; the flags as just read: 20 [rbp+48h], 21 r13b, 22 r12b, 23 r15b, 24 r14b, 30 dil; with a session it only clears them
+kWarpInPlace | 0x3FA660 | 0 | sig: 40 53 48 83 EC 20 48 8B D9 48 8B 49 58 E8 ?? ?? ?? ?? 48 8B 03 | void (ChrIns*, const float place[4] in the world, const float angles[4] {0, angle, 0, 1}), both 16-aligned: puts a character there without a load (EMEVD 2004[41], packet 67)
+kRay | 0xC72230 | 0 | sig: 4C 8B DC 53 57 48 81 EC 88 00 00 00 41 0F 28 01 4D 8D 4B A8 41 0F 28 08 4D 8D 43 B8 48 8B 84 24 D0 00 00 | bool ([CSHavokMan+98h], u32 filter, const float from[4], const float way[4], float hit[4], float normal[4] or null, void* null): the first thing in the way; CSGoalToTargetWarp asks with filter 16h, from 2 above the place 4 down, before it warps
+kInCombat | 0xDAA5E0 | 0 | sig: 48 8B 89 28 03 00 00 48 85 C9 0F 85 ?? ?? ?? ?? 32 C0 C3 | bool (CSSound*): battle or boss music, or event flag 280: the map's own lock
+kMountOf | 0x474B90 | 0 | sig: 48 8B 49 10 E9 ?? ?? ?? ?? 6A 18 E9 ?? ?? ?? ?? 48 89 54 24 | ChrIns* ([[ChrIns+190h]+E8h]): whom the character rides, or who rides it; null: nobody
+kCSSound | 0x3D8AD68 | 0 | single: CS::CSSound | CSSound*
+kCSHavokMan | 0x3D7D0F0 | 0 | single: CS::CSHavokMan | CSHavokMan*; +98h what kRay asks
+kSpiritsStep | 0x4B87B0 | 0 | sig: 48 8B C4 55 41 54 41 55 41 56 41 57 48 8D 68 C8 48 81 EC 10 01 00 00 48 C7 44 24 48 FE FF | void (spirits' manager, float seconds): each frame: calls spirits, keeps our list (by our player number) and the monument's range
+kSpiritsStepCall | 0x5123B6 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 8B ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B 8B ?? ?? ?? ?? 48 85 C9 74 08 48 8B | each frame: call kSpiritsStep
+kSpiritsEnds | 0x4B9390 | 0 | sig: 48 89 5C 24 18 48 89 6C 24 20 56 57 41 57 48 83 EC 40 48 8B 41 | void (spirits' manager, float seconds): each frame: takes spirits out, at once those whose caller's player number nobody has
+kSpiritsEndsCall | 0x512039 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? F3 0F 10 77 08 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 0F 28 CE E8 ?? ?? ?? ?? 48 8B 0D | each frame: call kSpiritsEnds
+kSpiritsGroup | 0x4BD4C0 | 0 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 60 48 C7 45 D0 FE FF FF FF 48 89 9C 24 B0 00 00 | void (spirits' manager, const int* player number): makes the AI group of that player's spirits anew from the list
+kAiGroupOf | 0x37C150 | 0 | sig: 4C 8B DC 49 89 53 10 57 48 83 EC 40 49 C7 43 D8 FE FF FF FF 49 89 5B 08 49 89 73 20 48 8B | void* (CSWorldAiManager*, u32[2] {-1, 30000 + player number}): the AI group, or null; +7E8h: u32, the monument's enemies
+kAiGroupFoes | 0x353C80 | 0 | sig: 8B 02 89 81 E8 07 00 00 48 81 C1 E0 07 00 | void (AI group*, const u32*): sets its +7E8h
+kCSWorldAiManager | 0x3D69568 | 0 | single: CS::CSWorldAiManager | CSWorldAiManager*
+kPlayerDamageVtable | 0x2A3C3E0 | 0 | vt: .?AVCSPlayerDamageModule@CS@@ | CS::CSPlayerDamageModule's vtable; slot 7: a hit
+kPlayerHit | 0x44D130 | 0 | vt: .?AVCSPlayerDamageModule@CS@@ #7 | CSPlayerDamageModule[7]: void (module*: +8 the player's character, ChrIns* attacker or null, void* hit): works a hit out; hit+228h afterwards: int, the health it takes
+kInvadePoint | 0xA0C940 | 0 | sig: E9 ?? ?? ?? ?? 48 8B C7 48 8B 5C 24 48 48 83 C4 30 48 8B 3C 24 48 8D 64 24 08 48 8D 64 24 08 FF 64 24 F8 E8 | bool ([CSNetMan+A8h]+70h, {u32 block, float pos[3], float angle, i32 -1}* out, const u8* kind (row of 3B18230: 1 the Bloody Finger), the same* default, void* null): where an invader appears near our own character, in its play region; false: no point, or its bosses are dead
+kInvadePointsOf | 0xA6AB80 | 0 | sig: 48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 30 8B 1A 48 8B | {i32 count, pad, {float pos[3], float angle}*}* ([CSAutoInvadePoint], const u32* block): the block's points in its own coordinates; null: none
+kRegionInvaded | 0xA61E40 | 0 | sig: E8 ?? ?? ?? ?? 84 C0 74 12 48 8B 43 08 49 ->1 | bool (const u32* play region): the region knows invasions and its multiplayer has begun (PlayRegionParam); whether its bosses live is not asked
+kRegionVolume | 0xA62A30 | 0 | sig: 48 89 5C 24 20 55 57 41 57 48 83 EC 20 48 8B | void* ([CSPlayRegionPointMan], const float world[4]): the region's volume at this place, null: none
+kRegionOfVolume | 0xA621E0 | 0 | sig: E8 ?? ?? ?? ?? 48 8B CB 8B 30 E8 ?? ?? ?? ?? 44 0F B7 E0 83 FE ->1 | i32* (kRegionVolume's, i32* out): its play region, -1 none
+kRegionAt | 0x61F7E0 | 0 | sig: 40 55 53 56 57 41 56 41 57 48 8D 6C 24 D9 48 81 EC A8 00 00 | u32* ([CSFieldArea], u32* out, const float world[4], const u32* block, i32 the volume's region or -1): the play region of a place
+kSendHeld | 0xCA0FD0 | 0 | sig: 88 54 24 10 48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 41 B9 01 00 00 00 4C 8D 44 24 38 41 8D 51 64 E8 | void (void*, u8 on): packet 65 to all, our character is held and hidden in their games; the rise after the load sends the 0 by itself
+kCSNetMan | 0x3D61EE0 | 0 | single: CS::CSNetMan | CS::CSNetMan*; +A8h what looks for an invader's place
+kCSAutoInvadePoint | 0x3D755D8 | 0 | single: CS::CSAutoInvadePoint | CS::CSAutoInvadePoint*: the invaders' points of the loaded maps
+kCSPlayRegionPointMan | 0x3D75418 | 0 | single: CS::CSPlayRegionPointMan | CS::CSPlayRegionPointMan*: the play regions' volumes; null until the game needs them
+kTypeAtLoad | 0xAFE540 | 6 | sig: 40 53 48 83 EC 30 48 8B 05 ?? ?? ?? ?? BB 01 00 | void (MoveMapStep*): a load begins (kMapStart, AF4BC1): our own record's character type; a join and a party's trip: by the join type; else the noted one (GameDataMan+98h), when there is one
+kNoteTypeAtLoad | 0x258800 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 89 88 98 00 00 00 C3 | void (int): the character type the next load gives us (GameDataMan+98h, -1: as it is)
+kWaitReleased | 0x584FA0 | 10 | sig: 48 89 5C 24 10 57 48 83 EC 20 F6 41 3C 02 49 | void CSEventIns[4]: (event*, member*, packet 31): another game has passed the main wait at this line of the same event: ours goes on too, whether or not its condition holds here (event+3Ch bit 1: takes part)
+kAwardLot | 0x55DC70 | 0 | sig: E9 ?? ?? ?? ?? CC 47 48 8B 42 08 49 89 40 | void MapItemMan: (this, u32 lot, int, int): rolls the lot and puts what it draws into the player's inventory; sets the lot's flag
+kAwardLotCall | 0x56DFE8 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 8B 78 04 8B | EMEVD 2003[4] and [36], Award Item Lot and Award Items (Including Clients), call kAwardLot
+kUnlockTrophy | 0xE75460 | 0 | sig: 48 8B 49 08 48 85 C9 74 07 48 8B 01 48 FF 60 28 C3 | void CSTrophy: (this, const int* achievement): unlocks it on Steam
+kUnlockTrophyCall | 0x56F0A8 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 0F B6 38 0F B6 | EMEVD 2003[28] Award Achievement calls kUnlockTrophy
+kHorseShow | 0x65ACB0 | 9 | sig: 40 56 57 41 56 48 83 EC 40 48 C7 44 24 28 FE FF FF FF 48 89 5C 24 68 48 89 | void (PlayerIns* rider, const float place[4], const float angles[4] {0, angle, 0, 0}, u8 seat the rider at once, u8 the horse asks to be mounted): switches the rider's horse on at the place; both 16-aligned. A dead one: with a flask out of the rider's bag, else nothing
+kRidePending | 0x3F76A0 | 0 | sig: 4C 8B 51 18 33 C0 48 85 D2 74 06 4C 8B 4A | void (ChrIns* rider, ChrIns* horse, u8): the rider is seated as soon as both are active; 0: not any more
+kRideOff | 0x4758A0 | 0 | sig: 48 89 6C 24 18 57 48 83 EC 20 48 8B F9 0F B6 EA | void ([[ChrIns+190h]+E8h], u8 tell the others): the rider is off at once, in our game
+kChrTurn | 0x3EEB80 | 0 | sig: E8 ?? ?? ?? ?? 0F 28 35 ?? ?? ?? ?? 0F 28 D6 0F 59 D6 ->1 | float* (ChrIns*, float to[4]): its angles {0, angle, 0, 1}, 16-aligned
+kAskTarget | 0xAEE257 | 5 | sig: E8 ?? ?? ?? ?? EB 0F 83 CE 08 89 75 C0 48 | the in-game step, when a world has ended: call kTargetMap for the next one (not asked for a join or a party's move)
+kTargetMap | 0x67A640 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 8B 50 14 48 8B C1 89 | int* (int* out): the map the next load goes to ([GameMan+14h])
+kMarkWayHome | 0x67D040 | 0 | sig: 0F B6 D1 84 C9 74 13 83 FA 01 75 1C 48 8B | void (u8 kind): the next load takes a visitor (0) or an NPC's guest (1) back to the place they came from (GameMan+B28h, +B58h); the game's own ways home begin with it
+kTypeBefore | 0xA61BB0 | 0 | sig: 0F B6 D1 84 C9 74 13 83 FA 01 74 03 33 C0 | int (u8 kind): the character type we had before the visit
+kIsOnLadder | 0x4525D0 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B D9 40 32 FF E8 ?? ?? ?? ?? 48 8B C8 48 | bool ([[ChrIns+190h]+78h]): the character is on a ladder, or gets on or off one (the action scripts' question 283)
+kIsFalling | 0x44E420 | 0 | sig: 40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B 90 90 01 00 00 48 8B 42 68 80 B8 | bool ([[ChrIns+190h]+70h]): the character falls (the action scripts' question 200)
+kIsMounting | 0x475100 | 0 | sig: 40 53 48 83 EC 20 48 8B 49 10 32 DB E8 ?? ?? ?? ?? FF C8 0F | bool ([[ChrIns+190h]+E8h]): Torrent is called and the character is on the way into the saddle (the action scripts' question 504)
+kTakeWeather | 0x64BBF0 | 5 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 33 F6 89 | void (WorldAreaWeather*): a guest takes the host's weather, packet 52, each frame: the next one at +0h (area, weather, seconds, byte +8h: at once), or at +Ch while a change runs (+18h)
+kLoadLastWait | 0xAFAE50 | 6 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 C7 44 24 30 FE FF FF FF 48 89 9C 24 A0 00 00 | void (MoveMapStep*, FD4Time*): TexStabilizeWait, the load's last wait: the world's parts are loaded, the weather's change is over; FieldArea at +F0h
+kWorldLoaded | 0x622270 | 6 | sig: 40 53 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 0F B6 DA 48 | bool (FieldArea*, bool not the weather): the map, its hits, the characters, the objects and the weather are ready
+kWorldAreaWeather | 0x3D70410 | 0 | single: CS::WorldAreaWeather | WorldAreaWeather*: +0h the next weather, +Ch the one after it, +18h a change runs, +2Ah the weather, +5Ah the one before, +A0h seconds since, +F8h one was put in; made new at each load
+kWaitPassed | 0x585050 | 6 | sig: 40 53 48 83 EC 40 F6 41 3C 02 48 8B D9 0F | void (event*): our game has passed this event's main wait by itself, and +78h is our own player now: packet 31 to all, if the event takes part (+3Ch bit 1)
+kRandomSecondsCall | 0x576E8D | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 0F 0F B6 47 3C D0 E8 A8 01 74 05 45 32 C0 EB 03 41 B0 01 0F 28 CF | EMEVD: a main wait for a random time (event +3Ch bit 1: in step with the others) asks kPartyAway; yes: it never passes by itself, only by packet 31
+kRandomFramesCall | 0x576F04 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 0F 0F B6 47 3C D0 E8 A8 01 74 05 45 32 C0 EB 03 41 B0 01 8B D5 8B CE E8 ?? ?? ?? ?? 4C 8B C0 0F B6 D3 48 8B CF E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 49 8B 88 C8 00 00 00 48 8B 52 10 E8 ?? ?? ?? ?? 0F B6 18 | EMEVD: a main wait for a random time (event +3Ch bit 1: in step with the others) asks kPartyAway; yes: it never passes by itself, only by packet 31
+kRandomRealFramesCall | 0x576F6F | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 0F 0F B6 47 3C D0 E8 A8 01 74 05 45 32 C0 EB 03 41 B0 01 8B D5 8B CE E8 ?? ?? ?? ?? 4C 8B C0 0F B6 D3 48 8B CF E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 49 8B 88 C8 00 00 00 48 8B 52 10 E8 ?? ?? ?? ?? 44 0F B6 | EMEVD: a main wait for a random time (event +3Ch bit 1: in step with the others) asks kPartyAway; yes: it never passes by itself, only by packet 31
+kFindRegion | 0x5EA820 | 0 | sig: 4C 8B 49 10 4D 8B C1 49 8B 41 08 80 78 19 00 75 17 39 50 20 73 06 | CSEventRegion* (CSEventRegionMan*, u32 entity): 0 when it is not loaded; its virtual function 2: bool (this, const float place[4])
+kEntityPosition | 0x5EF9A0 | 0 | sig: 48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 30 48 8B F2 48 8B | bool (float to[4], const u32* entity): where a character, a thing or a region is, in this game's world now
+kRegionSideTest | 0x582390 | 6 | vt: .?AVEcTestRegionSide@CS@@ #1 | void EcTestRegionSide: (condition, time, event): EMEVD 3[02], is this character in that region: +28h how it is asked (0: now), +29h 0 outside, 1 inside, +2Ch entity, +30h region, +34h how many (float); the answer in bit 0 of +18h
+kDistanceTest | 0x57B770 | 6 | vt: .?AVEcTestDistance@CS@@ #1 | void EcTestDistance: (condition, time, event): EMEVD 3[03]: +28h, +29h as kRegionSideTest, +2Ch entity, +30h the other, +34h metres (float), +38h how many; the answer in bit 0 of +18h
+kCSEventRegionMan | 0x3D6F830 | 0 | single: CS::CSEventRegionMan | CSEventRegionMan*: the regions of the loaded maps, a tree by entity at +10h
+kFloorWarp | 0x6017E0 | 0 | sig: 48 89 5C 24 08 44 89 4C 24 20 89 54 24 10 57 48 83 | void (obj*, entity, u8 kind, goal, int, floor, bool, bool): EMEVD 2004[74], notes a warp of a character with a fade and its floor
+kFloorWarpCall | 0x56AA6C | 5 | sig: E8 ?? ?? ?? ?? 83 FB FF 48 8D 55 77 49 8B CF 41 0F 44 DC 89 5D 77 E8 ?? ?? ?? ?? 83 FF FF 41 0F B6 | EMEVD 2004[74] Warp Character and Copy Floor calls kFloorWarp
+kMoveStainAsksWorld | 0x5FCFA7 | 5 | sig: 48 8B F9 E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 0F +16 | EMEVD 2003[35] Move Bloodstain (5FCF70): call 'our own world' (67B290); no: the lost runes are not moved
+kTalkSetsLastGrace | 0xEAA417 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 03 48 8B CB | CSEzStateTalkEvent's command 101, UpdatePlayerRespawnPoint: its call of kSetLastGrace; the grace's talk does it when the player has touched the grace and when they sit down
+kSetLastGrace | 0x5F58A0 | 0 | at: kTalkSetsLastGrace+0 ->1 | void (const u32* mark): GameMan+B6Ch, the last grace: its entity and 1000
+kTypeIsLive | 0x4C86A0 | 0 | sig: 48 63 01 83 F8 16 77 11 48 8D 0C 80 48 8D 05 ?? ?? ?? ?? 0F B6 44 88 07 C3 | bool (const int* character type): the living player (types 0 and 8), whose Great Rune works
+kAskRuneLit | 0x4A73EA | 5 | sig: E8 ?? ?? ?? ?? 49 8B CC 84 C0 49 8B 04 24 0F 84 ?? ?? ?? ?? FF 90 68 01 00 00 4C 8B F0 | a lit Great Rune on a character: call kTypeIsLive; no: it gives nothing
+kAskRuneLost | 0x68F0A8 | 5 | sig: E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 84 C0 0F 95 C0 48 83 +8 | a character dies with a lit Great Rune: call kTypeIsLive; yes: it goes out at the next load (PlayerGameData+100h)
+kEndRuneArc | 0x25E1C0 | 0 | sig: 80 B9 00 01 00 00 00 74 09 66 C7 81 FF 00 | void (PlayerGameData*): a Great Rune that a death has marked (+100h) is out (+FFh)
+kLotForAsk1 | 0x556C5C | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 55 C8 48 8D | the roll of an item lot (556A90) asks kLotFor whether this kind of character may have it
+kLotForAsk2 | 0x5561AC | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8D 55 D0 48 8D 4C 24 40 E8 | the same in the roll's twin (555FE0)
+kLotFor | 0xD3F660 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B CA E8 ?? ?? ?? ?? 84 C0 74 1D 48 | bool (lot, const int* type): the row's canExecByFriendlyGhost / canExecByHostileGhost (+95h) for a phantom, yes for a player in their own world
+kScriptMan | 0x3D6EED8 | 0 | single: CS::CSLuaEventMan | CSLuaEventMan*: [+0] the scripts' observer, its conditions a list at +10h; [+8] CSLuaEventProxy
+kBackAsBefore | 0x67C150 | 12 | sig: 44 0F B6 C1 84 C9 74 14 41 83 F8 01 75 1B 48 8B 05 ?? ?? ?? ?? 88 90 59 | void (u8 kind, bool): the end of the load home gives a visitor (0) or an NPC's guest (1) back the health and the flasks they had before (GameMan+B29h, +B59h, cleared there)
+kSceneMan | 0x3D75AE8 | 0 | single: CS::CSRemo | CSRemo*: the cutscenes
+kScenePlays | 0xA9E4C0 | 13 | sig: E8 ?? ?? ?? ?? 84 C0 74 19 C7 45 9B B1 FF ->1 | bool (CSRemo*): a cutscene plays; the scripts, and all that they wait for, stand still meanwhile
+kBossBeaten | 0x598600 | 5 | sig: 40 53 55 56 57 41 56 48 81 EC D0 00 00 00 48 C7 44 24 50 FE FF | void (script*, proxy*, data*): event 4050, a boss is beaten (BlockClear2Start): a black phantom has failed and goes home, everybody else gets the fight's end
+kBossAreaFailed | 0x5996C0 | 6 | sig: 40 55 56 57 41 56 41 57 48 81 EC D0 00 00 00 48 C7 44 24 50 FE FF FF FF 48 89 9C 24 00 01 00 | void (script*, proxy*, data*, int which line): a boss's fight has begun in the host's world (events 4110, 4111): the black phantom has failed and goes home (Failed_BossAreaMission)
+kChrHit | 0x445650 | 6 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 10 FE FF FF | CSChrDamageModule[7]: void (module*: +8 the one who is hit, ChrIns* attacker or null, void* hit): works a hit out, for players and all others; the attacker's game decides what a player's weapon does
+kPlayerHitCode | 0x44D130 | 5 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 0F B6 80 15 01 | kPlayerHit's code: a hit with bit 2 of +115h goes past kChrHit: each game works it out for its own player
+kSetBlockOwner | 0xC978F0 | 0 | sig: 40 55 56 57 48 8B EC 48 83 EC 50 48 C7 45 D0 FE FF FF FF 48 89 5C 24 70 49 8B | void ([CSSessionManager+30h], const u64* steam id, const u32* block, ..): the host makes a member of the session a block's owner and tells everybody (packet 36)
+kBossMusic | 0x5F2950 | 0 | sig: 48 83 EC 38 33 C0 44 8B C9 48 8B 0D ?? ?? ?? ?? 89 44 24 20 48 85 C9 74 12 48 8B 89 28 03 00 00 B8 01 00 00 00 89 44 24 20 EB 03 48 8B C8 A8 01 74 07 83 E0 FE 89 44 24 20 48 85 C9 74 0F 44 8B | void (int music's number, int state): a script's order for a boss's music: 0 start, 1 and 2 its later parts, -1 and -2 the end
+kOrderBossMusic | 0x57581B | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 49 8B 88 C8 00 00 00 48 8B 52 10 E8 ?? ?? ?? ?? 8B 50 04 8B 08 E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 49 8B 88 C8 00 00 00 48 8B 52 10 E8 ?? ?? ?? ?? F3 0F 10 | the scripts' instruction 2010[10]: call kBossMusic
+kClearBossBars | 0x76EAE0 | 0 | sig: 48 81 C1 F0 5B 00 00 48 8D 51 60 48 3B CA | void (CSFeMan*): takes the three boss bars down, as the end of a boss fight does (592D90)
+kEventAnim | 0x43B020 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B DA 48 8B F9 E8 ?? ?? ?? ?? 48 8B C8 BA 05 00 | void (CSChrEventModule*, const int* animation, bool): the character's next event animation, as EMEVD asks for it; the others see it by the sync of the behavior states
+kBehaviorOf | 0x41B4B0 | 0 | sig: 40 53 48 83 EC 20 48 8B 49 10 48 8B DA 48 85 C9 75 10 48 C7 | uintptr_t* (CSChrBehaviorModule*, uintptr_t out[1]): the behavior graph's character, 0: none
+kFireByName | 0xC15F70 | 0 | sig: 40 53 48 83 EC 40 48 83 39 00 48 8B D9 74 3B 48 | void (uintptr_t* of kBehaviorOf, const wchar_t* event): an event into the behavior graph, as the scripts' hkbFireEvent
+kPlaySound | 0x60C7C0 | 0 | sig: 48 8B C4 55 57 41 56 48 8D 68 D8 48 81 EC 10 01 00 00 48 C7 44 24 48 FE FF FF FF 48 89 58 08 48 89 70 18 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 00 45 8B F1 | bool (not read, const u32* entity, u32 type, u32 id): EMEVD 2010[02] Play SE, heard here only
+kGlowOf | 0x4A8D20 | 0 | sig: 48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 30 8B 3A 48 8B | int* (int request[7], const int* values of TAE event 120, chr*): which effect an arrival has on this character; request[1]
+kAskGlow | 0x429DFC | 5 | sig: E8 ?? ?? ?? ?? 48 8B D0 48 8D 8F 08 03 00 00 E8 ?? ?? ?? ?? 48 8B 5C 24 58 48 8B 74 24 | TAE event 120: call kGlowOf
+kLoadStepEnds | 0xAFB570 | 6 | sig: E8 ?? ?? ?? ?? C6 47 50 01 48 8B 4D 4F 48 33 ->1 | void (MoveMapStep*): a step of a load is done, +4Ch counts on to the next one; the one that ran at +48h (0 BeginInit .. 16 TexStabilizeWait, 17 HorseWait, 18 MoveMap, 19 Cleanup, 20 Finish)
+kObjectSetsFlag | 0x5BBC07 | 5 | sig: 48 8B D0 E8 ?? ?? ?? ?? B0 01 48 83 C4 38 C3 32 +3 | an object (door, lever, chest) sets its flag: its call of kSetEventFlag
+kTalkSetsNumber | 0xEABF19 | 5 | sig: 45 8B C7 48 8D 55 58 E8 ?? ?? ?? ?? E9 ?? ?? +7 | CSEzStateTalkEvent's command 147, SetEventFlagValue: its call of kSetFlagNumber
+kSetFlagNumber | 0x5D3530 | 0 | sig: 8B 12 C7 44 24 28 00 00 00 00 E9 | void CSEventFlagMan (this, const u32* first flag, bits, value, name): a number over up to 32 flags, not through kSetEventFlag; nobody else hears of it
+kTalkDoes | 0xEA87F0 | 12 | sig: 48 8B C4 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 B8 48 81 EC 10 01 00 00 48 C7 45 98 FE FF | CSEzStateTalkEvent's second virtual (this, command): one command of a talk; +8 its owner, there +20 the script's number
+kSwitchOff | 0x3F6590 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B 41 10 0F B6 FA | void (ChrIns*, u8 off): switches a character off (1: not drawn, not solid, does nothing) or on, as the scripts' Change Character Enable State does
+kTalkLotCall | 0xEAA684 | 5 | sig: 8B D7 E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 03 48 8B CB FF 50 18 83 F8 01 0F 8C ?? ?? ?? ?? 49 8B 4E 10 48 +2 | a talk command 104 (Award Item Lot) calls kAwardLot
+kAwardGesture | 0x5EB9F0 | 0 | sig: 40 55 56 57 48 83 EC 70 48 C7 44 24 50 FE FF | void (int gesture): gives the gesture (GestureParam row) and shows its box; its event flag is the caller's to set
+kTalkGestureCall | 0xEAB46F | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 03 48 8B CB FF 50 18 83 F8 02 0F 8C ?? ?? ?? ?? 48 8B 03 BA 01 00 00 00 48 8B CB FF 50 20 8B 48 08 83 F9 02 75 09 66 0F 6E 30 0F 5B | a talk command 131 (Acquire Gesture) calls kAwardGesture
+kScriptGestureCall | 0x56EB03 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 8B 08 E8 | EMEVD 2003[71], Award Gesture, calls kAwardGesture
+kCutscenePlays | 0x5F2520 | 0 | sig: E8 ?? ?? ?? ?? 84 C0 40 0F 94 C7 EB 17 48 8B ->1 | bool (): a cutscene plays (CSRemo+8, there +14Ch bit 0)
+kLotRow | 0x5585C0 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 20 56 57 41 56 48 83 EC 30 45 33 F6 | void* (out {u32 id, u8, row*}, u32 lot, u8 1: ItemLotParam_map, int lap or -1: the player's own): the row of a lot as this journey has it, null when there is none; +60h eight marks of its entries (unused in the data), +80h the lot's mark
+kBossRunes | 0x595A50 | 5 | sig: 48 89 5C 24 18 56 48 83 EC 40 48 8D 4C 24 | void (void*, const u32* area): a boss has fallen: puts its runes (GameAreaParam, the boss's own, the journey's rate, kRunesFor) aside in PlayerGameData +94h, for GetBlockClearBonus (5EBB90) to pay
+kBossEnd | 0x598260 | 0 | sig: 48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 50 41 8B 40 | CSLuaEventScriptImitation::BlockClear2 (script*, proxy*, data*): the end of a boss fight
+kBossLocksSession | 0x5982AD | 5 | at: kBossEnd+0x4D | boss end (BlockClear2): call kLockSession
+kLockSession | 0x594130 | 0 | at: kBossLocksSession ->1 | void (proxy*): to CSSessionManager's lock (CB16C0): byte +18h = 1, and every member still arriving is kicked; only making (CB4DA0) or ending (CB69B0) a session opens it again
+kAskRideMultiplayer | 0x412025 | 5 | sig: E8 ?? ?? ?? ?? 0F B6 F8 E9 ?? ?? ?? ?? 48 8B 0E 48 8B 01 FF 90 00 01 00 | Hks_Env, env 365 IsMultiplayer: call kIsMultiplayer; the player's script (c0000.hks, RideReActionFunction, every frame in the saddle) asks it in this one place and gets off the horse at yes
+kIsMultiplayer | 0x9FA850 | 0 | at: kAskRideMultiplayer ->1 | bool (party record*): the session has a member (we count ourselves) or the record's +1Ch is 2 or more
+kSoloParamRepository | 0x3D88F78 | 0 | single: CS::SoloParamRepository | SoloParamRepository*: the param tables; 0 in the first moments of a start, and the game's functions that need it panic then
+kMsgRepository | 0x3D84588 | 0 | sig: 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 27 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? BA AA 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 90 48 8B 0D ?? ?? ?? ?? 48 8B 83 98 00 ->3 | MsgRepository*: the game's texts; 0 in the first moments of a start
+kTakePlace | 0x3D4549 | 7 | sig: 4C 8B DC 49 89 5B 18 49 89 7B 20 55 49 8D 6B A1 48 81 | void (NetAIManipulator*, const float way[]): a character that another game moves takes its place out of packet 4: way + ChrIns+80h; behind the entry's test for a null way (3D4540), as a function of its own
+kHoldBack | 0x3F6640 | 0 | sig: 80 A1 CA 01 00 00 FE 80 E2 01 08 91 CA 01 | void (ChrIns*, u8): ChrIns+1CAh bit 0: held back, not shown, while it waits to be seated or for its rider (4752F0)
+kAskTypesSaid | 0xAFB44C | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 3E 48 8D 4C 24 50 E8 | step 8 of a load into or out of a person's world (WaitChrTypeSyncReady), the host: call kTypesSaid; no: the load stands still
+kTypesSaid | 0xC9A980 | 0 | at: kAskTypesSaid ->1 | bool (list*): packet 75 has come from every member of the session (+8h, +10h their ids), or its 30 s are over
+kAskTypesGo | 0xAFB48A | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 1B 48 8B 5C 24 40 | the same step, a guest: call kTypesGo; no: the load stands still
+kTypesGo | 0xC9EC70 | 0 | at: kAskTypesGo ->1 | bool (float* seconds left, time*): the host's packet 76 has come, or the 30 s are over
+kAskForFight | 0x9FC780 | 0 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 C7 44 24 40 FE FF FF FF 48 89 9C 24 90 00 00 00 4D 8B F8 | bool (party record*, request*, int 0): asks for the fight of a sign (30h bytes: signfight.cpp); yes: the way into that person's world begins
+kTakeHelpersAlong | 0xCA11D0 | 10 | sig: 48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 60 8B 42 18 33 | void (this, request*): the host's packet 74, to the first two members, wherever they are
+kBackFromFight | 0x5A5E30 | 0 | sig: 40 53 48 83 EC 20 48 8B 01 48 8B DA 80 78 45 00 74 | void (data**, proxy*): the last step of a guest's way back from a person's world into the host's (data +45h: 1)
+kTellFallenHelper | 0x5A773C | 5 | sig: E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8D 44 24 50 48 89 44 24 20 48 C7 84 24 88 00 00 00 00 00 00 00 48 8D 05 ?? ?? ?? ?? 48 89 44 24 30 48 89 7C 24 40 48 8D 54 24 30 48 8D 4C 24 50 E8 ?? ?? ?? ?? 90 4C 8D 4C 24 50 | a fallen helper in a person's world: call kScriptTell with event 4063, 'I leave'
+kCSWorldTalkMan | 0x4592C28 | 0 | single: CS::CSWorldTalkMan | CSWorldTalkMan*: [+92D0h] whom our player talks to, low half -1: nobody
+kFoeNearGrace | 0x5084BB | 6 | sig: 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 48 8B CF | in 508400, whether a foe is within a grace's distance (RegisterBonfire's; a grace with one is dark): rax the character that is looked at now, 0 passes it over
+kChrLoadStep | 0x3F8800 | 6 | sig: 40 55 56 57 41 56 41 57 48 83 EC 50 48 C7 44 24 28 FE FF | void (ChrIns*, float seconds, limit*): one frame of a character's load, for every character, on the main thread: [ChrIns+10h]+8 the step (0 out of memory, 1 and 3 on the way, 2 loaded, 4 in the world, 5 going), +9 the wanted one (0, 2, 4)
+kSignAsks | 0x5F2C80 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 63 0F B6 44 24 48 | the sign's request (5F2C40): call kAskForFight; after a yes with the request's byte 0 on, kTakeHelpersAlong
+kHoldAsks | 0x5965BD | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8D 55 E3 48 8B CF E8 | kGraceTravel to the Roundtable Hold while Ensha waits there (flag 1035429211): call kAskForFight instead of the travel, whatever it answers
+kEnshaWaits | 0x596564 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 5A 44 88 75 0F C7 | ... the question before it: call kIsEventFlag
+kFightEndsAs | 0x59997A | 5 | sig: E8 ?? ?? ?? ?? 83 C0 1E 83 F8 06 77 5D 48 | FinishDmyMulti (599950): call kOwnJoinType; its way out goes by it (-30 to -24)
+kOwnJoinType | 0x593170 | 0 | at: kFightEndsAs+0 ->1 | int (proxy*): the join type that we came into this world with, [CSEventMan+60h]+50h
+kAskMultiUse | 0x68F884 | 5 | sig: 83 E0 01 84 C0 75 2C 44 8B 6C 24 58 41 81 | in kGoodsUsable, among others: the row's enable_multi (al, bit 0): may these goods ([rsp+58h]) be used with others in the world
+kRoleMayUse | 0xD3D090 | 0 | sig: 89 54 24 10 53 48 83 EC 20 48 83 79 08 00 | bool (goods ref {int id, -, row*}, int character type): the row's enable_live, _gray, _white or _black for this type
+kAskRoleUse | 0x69002D | 5 | sig: E8 ?? ?? ?? ?? 0F B6 CB 84 C0 B8 00 00 00 | in kGoodsUsable: call kRoleMayUse
+kWayBack | 0x58E530 | 0 | sig: 48 89 5C 24 20 56 48 83 EC 20 48 8B D9 8B F2 48 | void (CSLuaEventMan*, int kind): an item's effect takes the player back; 1: the Memory of Grace (stateInfo 16), to the last grace
+kAskWayBack | 0x65C29B | 5 | sig: E8 ?? ?? ?? ?? BA 11 00 00 00 48 8B 8E 78 01 | PlayerIns[64], once a frame, own character: such an effect is on: call kWayBack
+kBagAsksGoods | 0x785A05 | 5 | sig: E8 ?? ?? ?? ?? 0F B6 F8 48 8B 05 ?? ?? ?? ?? 48 85 C0 | the bag: may this be used: call kGoodsUsableOwn
+kStanceTakesUse | 0x7879D0 | 0 | sig: E8 ?? ?? ?? ?? 40 84 FF 48 8B 7C 24 30 74 10 ->1 | bool (): the own character can use something out of the bag: not in the air, not on a ladder
+kBagAsksStance | 0x785A4F | 5 | sig: E8 ?? ?? ?? ?? 40 84 FF 48 8B 7C 24 30 74 10 | the bag, right behind kBagAsksGoods: call kStanceTakesUse
+kBagHands | 0x769080 | 0 | sig: 48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 80 79 08 02 41 | bool ([CSMenuMan+8]+70h, bag line*, int number): something is chosen in the bag: +8 is 1 until the character's next motion takes it or lets it go
+kBagChooses | 0x78788F | 5 | sig: E8 ?? ?? ?? ?? 48 8D 54 24 30 48 8B CB E8 ?? ?? ?? ?? 8B 08 8B C1 | the bag: Use: call kBagHands
+kLayRunes | 0x5961D0 | 0 | sig: 48 83 EC 28 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B 05 | void (proxy*): a death: the runes go out of the pocket and lie where the player fell
+kAskLayRunes | 0x5A9398 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 40 0F B6 D6 48 8B CF E8 ?? ?? ?? ?? 40 0F B6 | a death in another's world (5A9330): call kLayRunes, for an invader too
+kAskLayRunesOwn | 0x5A8D2F | 5 | sig: E8 ?? ?? ?? ?? B1 01 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 49 10 BA 01 00 | a death's reload (kRespawnGo): call kLayRunes
+kPlayerMenuVtable | 0x2AB27F8 | 0 | vt: .?AVCSPlayerMenuCtrl@CS@@ | CS::CSPlayerMenuCtrl's vtable, [PlayerIns+6A0h], an item's question: +8 the item's handle, +10h 1 asked, 2 open, 3 yes; slot 2 asks (handle*), 3 takes it back, 17 forgets it
+kMayHit | 0x51BCB0 | 5 | sig: 48 89 6C 24 18 56 57 41 56 48 83 EC 30 41 8B E9 | int (ChrIns* who strikes, ChrIns* who is struck, int foes, int friends, int self): may this hit, or this effect of a hit, touch that character? The three numbers say for whom it is meant (AtkParam +81h, SpEffectParam +16Ch), the answer goes by the two teams, in a table of its own (3B1F0E0)
+kSomebodyRuns | 0x509D10 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 04 32 DB EB 6D 48 8D ->1 | bool (WorldChrMan*, u32 handle[2], lost afterwards): somebody runs this character, by the last sharing-out (NetChrSync, bit 0 of its word; [WorldChrMan+1E5E0h]); until then 3F8800 keeps a map's enemy and a horse out of the world
+kWeRun | 0x509BC0 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 95 C0 EB 02 B0 01 48 ->1 | bool (WorldChrMan*, u32 handle[2], lost afterwards): this game runs the character, by the last sharing-out (bit 1 of the same word)
+kTakeClothes | 0x2617A0 | 5 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B FA 48 8B D9 48 85 D2 74 6B 8B 42 | u8 (PlayerGameData*, const u8 packet[C0h]): packet C, what another player wears, is taken into the data we have of them; +B4h bits 14 and 15 (their horse's look, 0 to 3) are not
+kHorseLook | 0x50D91D | 7 | sig: 0F B6 91 60 09 00 00 0F 28 05 | inside 50D8C0, which makes a player's horse: movzx edx, [rcx+960h], the look out of our own PlayerGameData (rcx) for everybody
+kTellClothes | 0xCA38D0 | 0 | sig: 40 53 48 81 EC 00 01 00 00 48 C7 44 24 20 | u8 (void*, unused): sends packet C, what we wear and our horse's look, to everybody in the session
+kMakePlayer | 0xB091A0 | 8 | sig: 40 55 56 57 41 56 41 57 48 8D 6C 24 C9 48 81 EC E0 00 00 00 48 C7 45 AF FE FF FF FF 48 89 9C 24 28 01 00 | void (step*, PlayerGameData* theirs, DLNR3DMember*): makes another player's character, and their horse (508030)
+kPacketArrives | 0x204305D | 8 | sig: 44 88 6B 15 80 7F 59 00 0F 84 | the library puts a packet that has come into its member's queues (rdi: the connection, its queues at +90h; rbx: the packet; r13b: its number), under their lock, on the library's own thread
+kChrPut | 0x3F7640 | 0 | sig: 40 53 48 83 EC 20 48 8B D9 48 8B 49 58 E8 ?? ?? ?? ?? C7 83 50 | void (ChrIns*, const float place[4]): the character is there at once (the game's own way at a horse's whistle, 65ACB0, and for characters that a script moves)
+kAskFellAllowed | 0xB08F6D | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 9A E8 ?? ?? ?? ?? 48 8D 55 00 | packet 6C, a guest's (B08780): call kFellAllowed; yes: kSummonedFell
+kSummonedJoins | 0xB08E26 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8D 4D E0 E8 ?? ?? ?? ?? 44 89 7D | packet 32, a guest's (B08780): one of the game's own characters is summoned into this world: call kPartyAdd
+kOwnSummoned | 0xCA1DAF | 5 | sig: E8 ?? ?? ?? ?? C6 87 EF 00 00 00 01 48 8B | CSSession_SendOwnData, the host: call kTellSummoned for the member that asks
+kScriptSendsHome | 0x5F2735 | 5 | sig: 48 8B C8 45 33 C0 E8 ?? ?? ?? ?? 48 83 C4 28 +6 | EMEVD 2003[79], SendNPCSummonHome (5F2700): call kSendHome
+kFellAllowed | 0x9FAD80 | 0 | sig: E8 ?? ?? ?? ?? 84 C0 74 9A E8 ?? ?? ?? ?? 48 8D 55 00 ->1 | bool (packet 6C {handle, int level, u8 pays}*): the handle is one of the set that belongs to no map; false for every character of a map
+kSummonedFell | 0x9FC6B0 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 4C 8B F2 | void (party record*, packet 6C*): a summoned character has fallen whose entry waits for its character (state 1): the notice, the banner, what it is worth, and the entry goes
+kSummonedLeft | 0x9FBAA0 | 0 | sig: 48 89 54 24 10 55 53 56 57 41 54 41 57 48 8D 6C 24 D9 | void (party record*, u64 handle, int reason, u32 name, u8 type): a summoned character goes home: at once, or after 2 s when it is here; reason -1: no notice
+kPartyAdd | 0x9FB060 | 0 | sig: 44 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 55 41 56 48 8D 6C | bool (party record*, u64 handle, int type, int kind, int*, int*, int, int, u8, u8): a new entry; false: it is in the list, or the list is full
+kTellSummoned | 0x9FCF70 | 0 | sig: 48 8B C4 55 41 54 41 55 41 56 41 57 48 8D 68 A1 48 81 EC E0 00 00 00 48 C7 45 A7 FE FF | void (party record*, const u64* steam id): packet 32 for every summoned character of the list; reads each one's ChrIns without asking whether it is there
+kHealthGone | 0x3EE730 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 30 F3 0F 10 05 ?? ?? ?? ?? 48 8B D9 48 8B | void (ChrIns*, u8 by a blow): health 0, and the death begins: what the game does when another game's word takes the last of it (NetChrSync_HealthIn)
+kTypeInvades | 0x4C8780 | 0 | sig: 48 63 01 83 F8 16 77 11 48 8D 0C 80 48 8D 05 ?? ?? ?? ?? 0F B6 44 88 0A C3 | bool (const int* character type): an invader's (black)
+kCountHp | 0x5E2340 | 0 | sig: E8 ?? ?? ?? ?? 80 7B 3C 00 66 0F 6E C8 0F 5B C9 74 0C 48 8D 4B 28 E8 ?? ?? ?? ?? 0F 28 C8 F3 0F 10 53 38 0F B6 4B 34 ->1 | int (const u32* entity or group of them, int how, int health): how many of the loaded characters have such a health; how: 4 at least, 5 at most (EMEVD 4[14])
+kPartyDrop | 0x9FBD00 | 0 | sig: 48 89 54 24 10 55 57 41 54 41 55 41 56 41 57 48 | u64 (party record*, u64 handle, int reason): the entry goes at once, and its character is switched off
+kPacketHandle | 0x9F92A0 | 0 | sig: 48 89 74 24 18 57 48 83 EC 20 48 8B 01 48 8B FA 4C 8B C0 | u64* (const packet 32, 33 or 6C*, u64* handle): the character's handle in this game out of the packet's first 8 bytes
+kHasFallen | 0x437B10 | 0 | sig: 40 53 48 83 EC 20 8B 81 38 01 00 00 85 C0 | bool (CSChrDataModule*): no health left, and no effect that holds the death up
+kAskLostByFall | 0x9FDC71 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 42 83 7C EE 30 02 0F 85 ?? ?? ?? ?? 8B 9E 78 | the list of the summoned (9FD460), an entry that stands: call kHasFallen for our own character; then the person whose world we are in (record +178h) pays nothing at their end (state 9)
+kTalkTakesCall | 0xEA9CF0 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 03 48 8B CB FF 50 18 83 F8 02 0F 8C ?? ?? ?? ?? 48 8B 03 BA 01 00 00 00 48 8B CB FF 50 20 8B 48 08 83 F9 02 75 04 8B 38 EB 09 83 F9 01 75 04 F3 0F 2C 38 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 | a talk command 52 (Player Equipment Quantity Change) calls kItemTake: ecx the kind as 0x40000000, edx the id, r8d how many, less than 0 is taken
+kTalkCounts | 0xEA544D | 9 | sig: 44 8B C6 41 8B D5 41 8B CC E8 | a talk script's question 47, ComparePlayerInventoryNumber: r12d how many the player has of [rsp+58h], kind << 28 / id; ebx 0: in the bag, else in the chest; rdi+10h no longer the talk
+kFlaskShare | 0xAFDB94 | 5 | sig: E8 ?? ?? ?? ?? 8B 4D 6F 84 C0 0F 84 | a load's set-up of the player (AFD940), the share of the flasks: call kPartyAway; yes: a visitor has PlayerCommonParam's estusFlaskAllocateRate of them, 0.5
+kFlaskCharges | 0xD3A810 | 0 | sig: 4C 89 4C 24 20 48 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 50 48 C7 45 | void (int* red, int* blue, int row, const int* character type, const u8* its kind, const int* join type, bool, bool): the flask charges of HPEstusFlaskRecoveryParam and MPEstusFlaskRecoveryParam for this player
+kChargesOfOne | 0x3FD9D3 | 5 | sig: E8 ?? ?? ?? ?? 4C 8D 45 6F 40 88 7D 67 48 | an enemy has died (3FD880), its own charges: call kFlaskCharges
+kChargesOfGroup | 0x3FDC65 | 5 | sig: E8 ?? ?? ?? ?? 4C 8B 35 ?? ?? ?? ?? 4D 85 F6 0F 84 | an enemy has died (3FD880), the last of its group: call kFlaskCharges
+kKillPayRow | 0xD426A0 | 9 | sig: 41 83 C8 FF 0F B6 C1 FF C8 83 F8 1E 0F 87 | int (u8 kind, bool host): the row of MultiSoulBonusRateParam, MultiHPEstusFlaskBonusParam and MultiMPEstusFlaskBonusParam for a player of this kind who has defeated another (1000 a white phantom, 0 the host)
+kRoomGone | 0x5A0FF0 | 9 | sig: 40 57 48 81 EC C0 00 00 00 48 C7 44 24 48 FE FF FF FF 48 89 9C 24 D0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 B0 00 00 00 48 8B DA 48 8B F9 F6 82 88 | void (script*, proxy*): OnRoomDisappeared: the session is over in another player's world. Begins the way home (5 s, event 4046), unless the scripts' bit 1 is set
+kAwardRollCall | 0x564249 | 5 | sig: E8 ?? ?? ?? ?? 90 C7 44 24 20 FF FF FF FF 45 33 C9 41 B0 01 8B D3 48 8D 4C 24 48 E8 | in the reward (564170, behind kAwardLot): starts the roll with kLotRoll, r8b = 1 always: ItemLotParam_map
+kLotRoll | 0x558090 | 0 | sig: 0F B6 44 24 28 88 41 0C 33 C0 89 41 10 48 | void* (out {u32 lot, u8 table, u32, u8 ..}, u32 lot, u8 1: ItemLotParam_map 0: _enemy, float item discovery (xmm3), u8): a roll of a lot, not rolled yet
+kAwardRowCall | 0x5643E6 | 5 | sig: E8 ?? ?? ?? ?? 8B 44 24 70 89 85 80 00 00 | in the reward (564170): looks up the lot's row with kLotRow, r8b = 1 always
+kTalkerTurn | 0xEA2B10 | 11 | sig: F3 0F 11 4C 24 10 57 48 83 EC 20 48 8B F9 48 8B | void (talker*, float seconds): a person's turn, every frame: the talk script and the line; +28h the line, +38h on. Only while alive and nearer than the line's +84h or the manager's +92E4h (17 m)
+kLineStart | 0xE9CE20 | 11 | sig: 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 54 41 56 48 83 EC 50 48 8B F9 C7 40 | void (line*, int TalkParam row, int seconds, int, u8 leaves the player free, u8 caption): begins it, or goes on with a paused one. +0 talk, +4 first row, +8 page, +14h to pause, +18h why, +1Ch paused (10h), +2Dh is said, +40h the person's handle
+kLineTurn | 0xE9D110 | 10 | sig: 48 89 5C 24 10 56 48 83 EC 30 80 79 2D 00 | void (line*, const float* seconds): a line's turn: its next page, its end, its text
+kLineStop | 0xE9D380 | 0 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 71 2F 48 8B | void (line*): the voice, the text and the motion end
+kLineSpeaks | 0xE9D2D0 | 10 | sig: 40 53 48 83 EC 20 80 79 2D 00 48 8B D9 0F | void (line*): the line's person becomes the one who speaks to our player ([kCSWorldTalkMan]+92C8h to +92E3h), in every frame of it
+kLineGone | 0xE9CC70 | 10 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 48 48 8B D9 BF FF FF | void (line*): the end of the object: the map is put away
+kLineText | 0xE9DE70 | 7 | sig: 40 55 48 8D 6C 24 B1 48 81 EC A0 00 00 00 | void (int text, u8 body, u8 leaves the player free, u8 also without subtitles, u8 caption): a line's text for this frame
+kTalkTextOpen | 0x76F3E0 | 10 | sig: 48 89 5C 24 18 57 48 83 EC 20 48 8B 79 18 48 8B | bool (CSFeMan*): the text of a talk is up; the talk scripts wait for it to go
+kTalkRow | 0xD54380 | 15 | sig: 41 56 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 6C 24 58 48 89 74 24 60 48 89 7C 24 68 41 0F B6 E8 8B FA 48 8B F1 | void (row* out, int TalkParam row, u8 body): out +0 the row, +0Ch u16 its version, +0Eh the body type whose words count
+kTalkGesture | 0x43F700 | 10 | sig: 48 89 5C 24 10 57 48 83 EC 30 48 8B F9 83 CB FF | int (talk module of a character, its +8): TalkParam talkAnimationId of what the one who speaks to our player says, -1 none; for the behaviour script, any thread
+kTalkMenuOpen | 0x80EB40 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 18 48 8B 88 80 00 00 | bool (): any menu is open: a list, a shop, a box of a talk or of a grace, but also the start menu and the map
+kChrInPlay | 0x3F4DD0 | 0 | sig: 48 8B 81 90 01 00 00 48 8B 08 48 83 C1 10 E9 | bool (ChrIns*): it is there in this kind of game (alone, together)
+kKillPays | 0x3FE030 | 6 | sig: 40 53 48 83 EC 40 48 8B 01 48 8B D9 0F 29 74 | float (ChrIns*): a dead character pays our player its runes (3EDA70), once (+1C6h bit 1), and not while our player lies dead; what it returns goes out as the runes of packet 45
+kRunesOf | 0x3E9C10 | 0 | sig: 40 57 48 83 EC 20 48 8B 01 48 8B F9 FF 90 78 01 00 | float (ChrIns*): the runes that this character is worth: NpcParam's, with its effects, five times with golden eyes
+kLayDrop | 0x3FEEA0 | 0 | sig: 40 53 41 57 48 83 EC 48 48 8B 01 44 0F B6 | void (ChrIns*, bool shown): rolls what the dead character leaves for our player, unless +1C6h bit 0 is set
+kDeadAtLoad | 0x3F5200 | 0 | sig: 4C 8B DC 53 48 81 EC A0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 80 00 00 | void (ChrIns*, bool drop, bool runes): the character is dead without having died here
+kDeadAtLoadCall | 0x51620C | 5 | sig: B2 01 48 8B CB E8 ?? ?? ?? ?? 48 8B 5C 24 30 48 83 +5 | a block's state (packet 43, or our own store) says that this character is dead: call kDeadAtLoad (drop, no runes)
+kPayRunes | 0x652BB0 | 0 | sig: 40 53 55 56 57 41 56 48 83 EC 70 48 C7 44 24 28 FE FF FF FF 0F 29 74 | void (PlayerIns*, float runes, ChrIns* or 0, bool golden, bool by boss): a kill's runes for our player
+kPayRunesFar | 0x50B3F1 | 5 | sig: E8 ?? ?? ?? ?? 48 83 3D ?? ?? ?? ?? 00 75 27 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 33 DB 48 8D 55 F0 | packet 45 about a block that is not loaded here, but kept: call kPayRunes with the packet's runes
+kTellDeath | 0x4E8730 | 0 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 74 24 60 41 8B F0 | void (u32* block, ChrIns*, u32 runes): sends packet 45, the death of this character, to everybody
+kKeysOwn | 0x247780 | 0 | sig: 48 83 EC 28 48 81 C1 58 01 00 00 33 D2 E8 | bool (EquipGameData* = PlayerGameData+2B0h): the player's own list of key things counts (a new load at home, 5F2BB0 the end of a visit). The bag (+158h, its lists from +8 on) has two: the own one at +18h, all that a save holds, and one for a visit at +28h; +48h is the one that counts
+kKeysForVisit | 0x248280 | 0 | sig: 48 83 EC 28 84 D2 74 11 48 81 C1 58 01 00 | bool (EquipGameData*, bool): yes: the list for a visit is emptied, gets a copy of the own great runes, crystal tears and pots (goods types 15, 10, 11; not 1, the key items) and counts (714A30): what is got then is in that list alone, and in no save
+kAskKeysForVisit | 0xAF4843 | 5 | sig: E8 ?? ?? ?? ?? 40 84 FF 0F 85 ?? ?? ?? ?? 48 8B 0D | the first load into another's world, or a person's (AF40A0): call kKeysForVisit(own bag, 1); its answer is not read
+kReadBid | 0x4E2FF0 | 6 | sig: 40 57 48 83 EC 60 48 C7 44 24 30 FE FF FF FF 48 89 5C 24 70 48 8B D9 48 8B 0D | bool (CSNetChrSync*): reads one bid for enemies (packet 16) and keeps it by its sender; false: no more there. Next in the same frame the owner of a block may share out (4E1BA0)
+kAskArrivesPlain | 0x597D6B | 5 | sig: E8 ?? ?? ?? ?? 88 43 16 33 C9 89 7B 18 C7 | in the making of the scripts of a world (597D00), once in each load: call kArrivesPlain; the answer goes to +16h, which InGameStart and SummonMotion_wait ask before they have us rise
+kArrivesPlain | 0x67AFD0 | 0 | sig: 48 8B 05 ?? ?? ?? ?? 0F B6 80 F4 0B 00 00 | bool (): GameMan+BF4h: the load that runs ends without a motion (the game's own script warps set it, 5F3B90)
+kAnswersBlocks | 0x3D778D4 | 0 | sig: C6 05 ?? ?? ?? ?? 01 E8 ?? ?? ?? ?? C6 43 50 01 48 8B ->2/1 | u8: this game answers the others about blocks (packets 35 and 42; C94380, C97A40): 1 from a load's step 2 on (AFAD58), 0 as the old world is left (AFC73B)
+kRunThisFrame | 0xAF9F60 | 23 | sig: 80 BB 49 03 00 00 00 74 0E C6 83 49 03 00 | in the world's frame (AF94C0): the byte MoveMapStep+349h lets the world run in this one frame although it stands still; read and cleared here only
+kLeavingStep | 0xAFCC3C | 7 | sig: C6 87 2A 01 00 00 07 C6 05 ?? ?? ?? ?? 00 | the world is left (AFBEB0): its step, MoveMapStep+12Ah, goes to 7 (the save)
+kRunnerStays | 0x3D6A1E0 | 0 | sig: 03 1D ?? ?? ?? ?? 89 5C 24 30 F6 87 C9 01 ->2 | u32: what ChrIns_BidScore (3F0700) adds to our bid for an enemy that we run already; 0 in the game. A bid is level * 256 + 255 * (1 - distance / 64 m), so 4 is a metre. Its only reader is 3F0851
+kChrWanted | 0x3F2FF0 | 0 | sig: 48 8B C4 56 57 41 56 48 81 EC 80 00 00 00 48 C7 40 98 FE FF FF FF 48 89 58 10 48 89 68 18 0F 29 70 D8 48 8B 05 | bool (ChrIns*): the character may get the mark chr+1CCh bit 0; no only while a player (in a session any of its members) is nearer than chrActivateDist_forLeavePC (GameSystemCommonParam+149h, 0 in the game: always yes)
+kSendClock | 0xCB7EB0 | 8 | sig: F3 0F 10 81 CC 01 00 00 0F 28 D1 0F 2F 05 | void (CSSessionManager*, float dt): each frame, the session's sending clocks: +1CCh at 0.067 s or above asks for a player's packet 1 and a round of the enemies' packet 4 (CB1360); it is put to 0 the frame after, and with it +1D0h, +1D4h, +1D8h, each at its own limit (CB1300, CB1330, CB1380 ask those AND +1CCh)
+kPlaceSentIf | 0x4E2ECC | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 4C 4B 8D 04 2C 48 | in the round of packet 4 (4E2CF0): kRunsChr (3F4350) of the next marked character, false: it is left out and stays marked
+kPlaceWalk | 0x3D4730 | 7 | sig: 48 8B C4 48 89 58 18 48 89 78 20 55 48 8D 68 A1 48 81 EC C0 00 00 | a place has come for an enemy, a person or a horse that another game moves: the way there and its speed: (manipulator, record)
+kPlaceWalkReset | 0x3D3720 | 9 | sig: 40 53 48 81 EC 90 00 00 00 48 C7 44 24 20 FE FF FF FF 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 80 00 00 00 48 8B D9 0F 28 02 0F | another game moves this character from now on: (manipulator, place, facing)
+kPacketWalk | 0x3D62B0 | 7 | sig: 48 8B C4 48 89 58 10 48 89 70 18 55 57 41 56 48 8D 68 D8 48 81 | a packet has come for another player's character: the way there and its speed: (manipulator)
+kPlacesReadOne | 0x4E2B40 | 5 | sig: E8 ?? ?? ?? ?? 8B D0 85 C0 0F 84 ?? ?? ?? ?? 4C 89 65 | each frame, in 4E2A70, until none is left: the call that takes the next packet 4 (the places of enemies) of anybody
+kReceiveAnyone | 0xCB1EE0 | 5 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 30 48 8B 59 78 41 8B | the next packet with this number, whoever sent it: (session manager, number, buffer, room) -> its size, 0: none
+kNewestPlace | 0x50AFA0 | 0 | sig: E8 ?? ?? ?? ?? 48 85 C0 74 45 48 8B D0 48 8B CB E8 ->1 | the place that has come for a character and was not looked at yet: (WorldChrMan, handle*) -> record or 0; it is old from then on
+kWorldTasks | 0x50B820 | 16 | sig: 40 55 48 83 EC 20 48 8B E9 85 D2 74 57 83 | void (WorldChrMan*, u32): the world's tasks of this frame; 0 all of them, 1 the world stands still
+kRunWorldTasks | 0xB01DF0 | 5 | sig: E8 ?? ?? ?? ?? F3 0F 10 05 ?? ?? ?? ?? 0F 2E C6 7A 16 75 14 B9 41 38 00 | the only call of kWorldTasks, in the world's frame; which of the two is MoveMapStep+4B8h
+kNotWanted | 0xCB13E0 | 15 | sig: 48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ?? ?? ?? ?? 84 C0 74 13 83 | bool (CSSessionManager*, u32 id): a packet of this number is thrown away now (1 2 4 12 13 14 70 in a load, 3)
+kArrivedNotWanted | 0xCB17BB | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 05 0F B6 C3 EB 02 32 C0 F6 C3 01 74 07 83 E3 FE 89 5C 24 20 84 C0 74 04 33 C0 | a packet has arrived (CB1760, the library's thread): the call of kNotWanted
+kMemberReceive | 0x20427F0 | 6 | sig: E8 ?? ?? ?? ?? 8B D8 85 C0 74 26 83 FF 7B ->1 | u32 (member*, u8 id, void* buffer, u32 room, u8* how): the library takes a player s next packet of this number out; its size, 0 none
+kTakePacket | 0xCB7927 | 5 | sig: E8 ?? ?? ?? ?? 8B D8 85 C0 74 26 83 FF 7B | in the game s receive function (kSessionReceive), when the game may read this number now: the call of kMemberReceive
+kMemberHas | 0x20427A0 | 7 | sig: 48 83 EC 28 48 8B 01 48 85 C0 74 0C 48 8B | bool (member*, u8 id): the library has an unread packet of this number from this player
+kAskMemberHas | 0xCB0BD7 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 2A 80 BB EA 00 00 | is there a packet of this number from anybody (CB0BA0; the game asks for 25 only): the call of kMemberHas
+kTargetsRead | 0x4E1F30 | 6 | sig: 48 8B C4 55 41 56 41 57 48 8D 68 A1 48 81 EC A0 00 00 00 48 C7 45 E7 FE FF FF FF 48 89 58 10 48 89 | bool (order*): reads one packet 47 (whom the others' enemies go for), whole words about each enemy that has changed; false: there is none
+kTargetsReadOne | 0x4DF9FF | 5 | sig: E8 ?? ?? ?? ?? 0F 28 CE 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 0F 28 CE | in the world's packets each frame (4DF940): the only call of kTargetsRead, once a frame, while the others are read until none is left
+kEffectRow | 0xD53A90 | 6 | sig: 41 56 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 89 6C 24 58 48 89 74 24 60 48 89 7C 24 68 8B FA 4C 8B F1 33 DB 40 32 F6 85 D2 0F 88 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 45 33 C0 41 8D 50 0F E8 | void (row*{SpEffectParam row, i32 id, found}, int id): the row of a special effect, 0 when there is none
+kParried | 0x4455F0 | 6 | sig: 40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B 90 90 01 00 00 4C 8B 42 | u8 (hit module of who parried, ChrIns* enemy, hit): called once by 44AF50 for each parry that succeeded, before the enemy takes the parry's hit; [module+8] = the ChrIns who parried. For runnercmd.cpp (diagnostics)
+kBidScore | 0x3F0700 | 6 | sig: 40 57 48 83 EC 20 48 8B 41 10 48 8B F9 0F B6 50 | int (ChrIns*): our bid for who runs this enemy, as packet 16 sends it: level * 256 + 255 * (1 - distance / 64 m) + [+1E4h] (the script's) + [+1E0h] + kRunnerStays if we run it; 0 = none, 7FFFh at most. Called by packet 16 and by a debug picture
+kMakeHit | 0x5294B0 | 0 | sig: 48 89 4C 24 08 53 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 8B D9 E8 ?? ?? ?? ?? 90 C7 83 58 01 | hit* (hit[270h]): makes an empty hit; +34h its type (40h a parry), +25Eh u16 0101h a parry that succeeded (44AF50)
+kEndHit | 0x529660 | 0 | sig: E8 ?? ?? ?? ?? B0 01 E9 ?? ?? ?? ?? 84 DB 74 0E 48 8D ->1 | void (hit*): its end (called at 44B340)
+kLibSessionEnds | 0x23FF380 | 10 | sig: 48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 48 8B F2 48 8B F9 48 B8 77 BE | void (SessionSteam*, u64 reason): the library lets the session go at this end (+560h = 1: under way); reasons 8104000600000000 host gone, 8104000700000000 sent away, 8102000400000000 Steam signed out, 8104060300000000 another host
+kLibMemberEnds | 0x2404570 | 8 | sig: 40 55 56 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 58 48 8B EA 48 8B F9 48 8B 1D | void (SessionMember*, u64 reason): the library lets one member go; 81140001 and Steam's P2P error
+kLibSendAway | 0x23FA3D0 | 19 | vt: .?AVSessionManagerSteam@DLNR3D@@ #4 | DLNR3D::SessionManager[4] (manager*, int session number, const u64* steam id, int): sends a member away, message 6
+kEnemyMover | 0x4D0580 | 0 | vt: .?AVEnemyIns@CS@@ #58 | CS::EnemyIns[58]: its mover with the AI (+C0h), 0 when it has another; reads [ChrIns+580h] unasked
+kFightBegun | 0x2DA1B0 | 5 | sig: E8 ?? ?? ?? ?? F6 87 30 01 00 00 01 74 17 ->1 | void (AI+D980h): the script's Initialize has been called for this fight: byte [+8] = 1 (called at 324D1A only)
+kFightBegunCall | 0x324D1A | 5 | sig: E8 ?? ?? ?? ?? F6 87 30 01 00 00 01 74 17 | CSGoalScript[1]: between the script's Initialize (324D06) and its Activate (324D38), rcx = AI+D980h
+kThrowSide | 0x482C60 | 0 | sig: 8B 41 68 33 D2 FF C8 83 F8 07 77 21 4C 8D | int ([ChrIns' module +88h]+10h): in a throw or critical hit: 1 or 2 which side, 0 in none (480CF0, 480D10)
+kSessionSettings | 0xCB4F00 | 19 | sig: 44 88 44 24 18 57 48 83 EC 30 48 C7 44 24 | void (CSSessionManager*, settings, u8 kind, i32 most players, void*): fills in the settings of a session, for creating and for joining; +2Ch pieces that may wait to be sent in all (players << 8), +30h for each player (100h)
+kNetworkMemory | 0x3D8E3F8 | 0 | sig: 4C 8B 05 ?? ?? ?? ?? 4C 89 44 24 38 BA 10 00 00 00 B9 D0 08 00 00 ->3 | DLAllocator*: the game's memory for the network, 15 MB; its slot 6 (+30h) gives the free bytes; under 10000h the game leaves the session (CB37BC)
+kQueuePacket | 0x2641700 | 15 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 30 48 83 79 78 00 | bool (connection, u8 packet number, bytes, u32 size, u8 how): puts a packet among those that wait to be sent to a player; false: no room (+F0h pieces waiting, the socket's +58h the most)
+kBlocksWithOwner | 0xC96C43 | 8 | sig: 48 81 7B 10 80 00 00 00 0F 83 | cmp [owners+10h], 80h: how many blocks of the map may have an owner in a session, in every game's own list; at the limit no owner is written any more, not even a new one for a block in the list (C96BB0); 8 bytes, the number is the last four
+kFindScript | 0xCE36E0 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 8B 41 08 41 8B | void* (event file, void* found[2], u32 event): the file and where in it that event stands, both null when it has none; 589C30 asks it for each ended script at a rest
+kStartScript | 0x588E40 | 0 | sig: 48 8B C4 41 56 48 83 EC 60 48 C7 40 D8 FE FF FF FF 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 49 8B F1 | void (CSEmkSystem*, bool runs at once, const {u32 event; s16; u32 slot at +8}*, found[2] of kFindScript, const void* parameters, u32 their size, u32 map, u32): starts an event script; nothing when it runs already. The parameters are copied
+kChrOfEntity | 0x508D80 | 0 | sig: 48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 33 DB 48 8B EA 48 8B F1 39 1A 74 48 | ChrIns* (WorldChrMan*, const u32* entity): the character with this number in the maps' data, null when it is not loaded; no players (5EF480)
+kPacket22On | 0xC9CC05 | 5 | sig: E8 ?? ?? ?? ?? FF C6 41 3B F7 0F 82 ?? ?? ?? ?? EB 03 40 | the game's packet 22 (C9C9D0, a guest's volatile flags for a host who has not loaded their map) puts a flag on: its call of kSetEventFlag
+kPacket22Off | 0xC9CD18 | 5 | sig: E8 ?? ?? ?? ?? FF C6 41 3B F4 0F 82 ?? ?? ?? ?? E9 | packet 22 takes a flag off: its call of kSetEventFlag
+kVolatileAtRest | 0x5D2B70 | 6 | sig: 40 53 48 83 EC 20 BA 05 00 00 00 48 8B D9 E8 ?? ?? ?? ?? BA 02 00 | void (CSEventFlagMan*): a rest clears the flags that last until one, but in our own world's store only: a visitor's flags in use lie elsewhere
+kBidGate | 0x4E33B3 | 6 | sig: 7E 3D 48 8B 43 10 80 78 09 04 75 33 48 8B | in the sender of packet 16 (4E3120): jle past an enemy that is moved only every 5th or 30th frame, is out of the picture and has no number of a script (+1E4h). With 7Ch (jl) it is asked for our bid as well (kBidScore)
+kMovedEvery | 0x3F0A20 | 0 | sig: 48 8B 41 10 48 8B D1 44 0F B6 40 0A 41 F6 C0 01 75 44 80 78 | int (ChrIns*): it is moved every so many frames in this game (+B4h), -1: not at all, or it is not in force (still being loaded, or taken out). Packet 16's sender and kBidScore ask it
+kTextureFile | 0x1A03A20 | 15 | sig: 48 8B C4 48 89 48 08 56 57 41 56 48 83 EC 50 48 C7 40 B8 FE FF FF FF 48 89 58 10 48 89 68 18 49 8B D9 | void* (builder*, void* tpf, u32 size, ...): GXBS::GXCGTextureBuilder_TPF's constructor, called for each texture of a TPF in memory before it is made
+kPlayerSlotsAlloc | 0x2548BF | 5 | sig: BA C0 36 00 00 41 B8 10 00 00 00 FF 50 50 | GameDataMan's constructor: mov edx,36C0h, the block of five records of other players: 10h + AF0h each
+kPlayerSlotsLoop | 0x254913 | 6 | sig: 48 83 FF 05 72 D7 48 C7 46 F8 05 00 00 00 | in it: cmp rdi,5, the loop that makes them
+kPlayerSlotsCount | 0x254919 | 8 | sig: 48 C7 46 F8 05 00 00 00 4C 89 76 F0 48 89 | in it: mov qword [rsi-8],5, the block's own count (the destructor goes by it)
+kPlayerStatesAlloc | 0x254933 | 9 | sig: BA 05 00 00 00 44 8D 42 FC FF 50 50 48 89 | in it: mov edx,5 / lea r8d,[rdx-4]: a state byte for each slot, [GameDataMan+20h]; the five are cleared one by one behind it
+kPlayerSlotsMade | 0x254B92 | 14 | sig: 44 89 A3 DA 00 00 00 44 88 A3 DE 00 00 00 | in it: the five bytes inside GameDataMan, +DAh to +DEh, one for each slot, are cleared
+kSlotOther | 0x256380 | 5 | sig: 83 F9 04 77 16 48 63 C1 48 8B 0D | PlayerGameData* (int slot), a session's other player: cmp ecx,4
+kSlotFree | 0x255DF4 | 5 | sig: 83 F9 04 77 52 48 8B 05 | in void (int slot), a slot given back: cmp ecx,4
+kSlotOfMember | 0x25670E | 5 | sig: 83 F8 04 77 16 48 98 48 69 C0 F0 0A 00 00 | in the record of a member of the session: cmp eax,4
+kSlotOfNumber | 0x2565F0 | 5 | sig: 83 FA 04 77 15 48 63 C2 48 69 C0 F0 0A 00 | in the record of a player number: cmp edx,4
+kSlotByteAskSlotIn | 0x256B20 | 0 | sig: E8 ?? ?? ?? ?? 84 C0 0F 85 ?? ?? ?? ?? 45 84 F6 74 0B 41 ->1 | the function around kSlotByteAskSlot
+kSlotByteAskSlot | 0x256B30 | 5 | at: kSlotByteAskSlotIn+0x10 | in the getter of the byte +DAh by player number: cmp eax,4
+kSlotByteSetSlotIn | 0x257C10 | 0 | sig: E9 ?? ?? ?? ?? 48 8D 64 24 08 FF 64 24 F8 48 89 5C 24 08 57 48 83 EC 20 45 33 C0 ->1 | the function around kSlotByteSetSlot
+kSlotByteSetSlot | 0x257C20 | 5 | at: kSlotByteSetSlotIn+0x10 | in its setter: cmp eax,4
+kSlotTake | 0x257C60 | 5 | sig: 83 F9 04 77 21 48 8B 05 ?? ?? ?? ?? 48 63 | void (int slot), a slot taken: cmp ecx,4
+kSlotCount | 0x256310 | 5 | sig: E8 ?? ?? ?? ?? 33 DB 8B F8 85 C0 7E 1E 0F 1F ->1 | int (): how many other players there is room for: mov eax,5
+kSlotFindFreeIn | 0x256070 | 0 | sig: 48 8B 0D ?? ?? ?? ?? 33 C0 48 8B 51 20 8B | the function around kSlotFindFree
+kSlotFindFree | 0x25608B | 6 | at: kSlotFindFreeIn+0x1B | in the search for a free slot: cmp rcx,5
+kSlotOfNumberEnd | 0x25660C | 5 | sig: 83 FA 05 7C DF 4D 8B 50 28 49 8B C1 49 8B | the walk in the record of a player number: cmp edx,5
+kSlotByteAskEnd | 0x256B4D | 5 | at: kSlotByteAskSlotIn+0x2D | the walk in the getter of the byte +DAh: cmp eax,5
+kSlotByteSetEnd | 0x257C3D | 5 | at: kSlotByteSetSlotIn+0x2D | the walk in its setter: cmp eax,5
+kSlotsFreedLobby | 0xB0794F | 5 | sig: 83 FB 05 7C F1 48 8B 0D ?? ?? ?? ?? 48 85 | every slot is given back: cmp ebx,5 (B07910)
+kSlotsFreedHost | 0xCB5959 | 5 | sig: 83 FB 05 7C F2 48 8B 8F 68 01 00 00 E8 | every slot is given back: cmp ebx,5 (CB5910, a session of our own begins)
+kSlotsFreedJoin | 0xCB2DF9 | 5 | sig: 83 FB 05 7C F2 48 8B 0D ?? ?? ?? ?? 48 85 | every slot is given back: cmp ebx,5 (CB2B40, a join has worked)
+kSlotByteFree | 0x255E3E | 8 | sig: C6 84 03 DA 00 00 00 00 48 8B 5C 24 20 | mov byte [rbx+rax+DAh],0: rbx the slot, rax GameDataMan
+kSlotByteAsk | 0x256B5D | 9 | at: kSlotByteAskSlotIn+0x3D | movzx eax, byte [rcx+r9+DAh]: rcx the slot
+kSlotByteSet | 0x257C4F | 9 | at: kSlotByteSetSlotIn+0x3F | mov byte [rcx+r9+DAh],1: rcx the slot
+kSlotByteTake | 0x257C7E | 8 | at: kSlotTake+0x1E | mov byte [rdx+rax+DAh],0: rdx the slot
+kRecordOfNumber | 0x2565D0 | 0 | sig: 4C 8B 05 ?? ?? ?? ?? 49 8B 40 08 48 85 C0 | PlayerGameData* (int player number); null: nobody's
+kSlotHealth | 0x773BD8 | 7 | sig: 49 8D BD 34 61 00 00 48 89 5C 24 60 48 89 | in CSFeMan's update: lea rdi,[r13+6134h], the health last seen of each slot, one int each, five
+kNumbersClear | 0x4C8A80 | 15 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 48 8D 59 08 C7 01 01 | void (numbers*): the session's player numbers {u32 next, six ints from +8, their count +28h} are empty again
+kNumbersTake | 0x4C8BC0 | 10 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F2 48 8D 79 08 48 | int* (numbers*, int* out): the next number that is not in the list and has no record (kRecordOfNumber); 1 after 9997
+kNumbersDrop | 0x4C8C70 | 15 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 48 8B 41 28 48 8D | void (numbers*, int number): a number given back
+kPlayerSetAlloc | 0x495701 | 9 | sig: BA 60 00 00 00 44 8D 42 A8 FF 50 50 48 89 46 18 48 | the set of player characters [WorldChrMan+10EE0h] is made: mov edx,60h / lea r8d,[rdx-58h]: six of 10h, aligned to 8
+kPlayerSetCount | 0x495716 | 5 | sig: BF 06 00 00 00 89 7E 10 33 D2 44 8D 47 5A | in it: mov edi,6
+kPlayerSetClear | 0x495720 | 7 | sig: 44 8D 47 5A 48 8B C8 E8 ?? ?? ?? ?? 33 DB | in it: lea r8d,[rdi+5Ah], the bytes to clear
+kHelperSetAlloc | 0x495614 | 5 | sig: BA 00 05 00 00 41 B8 08 00 00 00 FF 50 50 | the set of horses, others and spirits [WorldChrMan+10F90h] is made: mov edx,500h: 80 of 10h
+kHelperSetCount | 0x49562B | 5 | sig: BF 50 00 00 00 89 7E 10 33 D2 41 B8 00 05 | in it: mov edi,50h
+kHelperSetClear | 0x495635 | 6 | sig: 41 B8 00 05 00 00 48 8B C8 E8 | in it: mov r8d,500h, the bytes to clear
+kHorsePlace | 0x49381A | 9 | sig: 83 FE 06 0F 8D ?? ?? ?? ?? 48 8B DE 48 C1 | a horse is made at the place its handle names (493780): cmp esi,6 / jge none
+kHorseHandleCall | 0xCB6607 | 5 | sig: E8 ?? ?? ?? ?? 90 8B 08 41 89 8F E0 00 00 00 8B 40 04 41 89 87 E4 00 00 00 48 8D 4D 2C E8 | the host gives a new member's horse its handle, place slot + 1: call kMakeNetHandle
+kMakeNetHandle | 0x4DC470 | 0 | sig: 41 83 CA FF 45 85 C0 79 05 45 8B C2 EB 08 | u32* (u32* out, const u32* who, int set, int place): set and place in one number, 11 bits for the place
+kSpiritPlaces | 0x4BB585 | 8 | sig: 3C 06 0F 83 ?? ?? ?? ?? 45 8B 8F BC 00 00 | spirits get the ten places from (our own number in the session + 2) * 10: cmp al,6 / jae none
+kTagEntryCall | 0x7789C7 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8D 55 88 E8 | the players' tags of the HUD are filled: call kPartyEntry for tag r15d
+kHurtEntryCall | 0x76FA42 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 44 24 58 8B C8 49 3B | the tag of a character that lost health is looked for: call kPartyEntry for tag ebx
+kPartyEntry | 0x9FA420 | 0 | sig: 48 C7 02 FF FF FF FF 44 3B 41 14 7D 12 49 | u64* (party record*, u64* out, int index): an entry's handle; past the last one out stays as it was
+kPartyRoom | 0x9FB0E1 | 12 | sig: 3B 98 70 01 00 00 0F 8D ?? ?? ?? ?? 45 33 ED | in kPartyAdd: cmp ebx,[session+170h] / jge no: the entries in use against the session's limit
+kPartyAlloc | 0x67788C | 5 | sig: B9 A8 01 00 00 E8 ?? ?? ?? ?? 48 89 45 A7 48 85 | GameMan's constructor: mov ecx,1A8h, the party record's size
+kPartyAllocCall | 0x677891 | 5 | sig: E8 ?? ?? ?? ?? 48 89 45 A7 48 85 C0 74 0A 48 8B C8 E8 ?? ?? ?? ?? EB 03 49 8B C6 48 89 | in it: call kAllocate for the party record
+kAllocate | 0x1EBD430 | 0 | sig: 49 8B 00 4D 8B C8 4C 8B C2 48 8B D1 49 8B C9 48 FF 60 50 CC 48 8B | void* (size, alignment, DLAllocator*)
+kPartyHeapCall | 0x678E05 | 5 | sig: E8 ?? ?? ?? ?? 90 48 8B F0 48 8B 9F 90 0D 00 00 | GameMan's destructor: call kAllocatorOf for the party record
+kAllocatorOf | 0xE1D770 | 0 | sig: 4C 63 05 ?? ?? ?? ?? 33 D2 4D 85 C0 7E 1E | DLAllocator* (void*): whose memory this is
+kPartyFree | 0x678E2C | 7 | sig: 48 8B CE 41 FF 50 68 90 48 89 AF 90 0D 00 | GameMan's destructor: mov rcx,rsi / call [r8+68h], the party record is freed (rdx)
+kMemoryNames | 0x3B4B660 | 0 | sig: 4C 8D 15 ?? ?? ?? ?? 45 33 DB 48 8D 35 ->3 | the names of the game's 22 areas of memory (const wchar_t*), MAIN first, NETWORK the 17th
+kMemorySizes | 0x3B4B710 | 0 | sig: 48 8D 35 ?? ?? ?? ?? 0F 1F 84 00 00 00 00 00 4D 8B 0A ->3 | their sizes, 8 bytes each, a row of 22 for each kind of machine
+kMemoryRow | 0x458E8B8 | 0 | sig: 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC 64 8D 04 1E 0F B7 ->2 | int: the row in use
+kNetworkUnder64K | 0xCB37BC | 0 | sig: 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 30 48 3D 00 00 | in the session's update: with less than 64 KB of the network's memory free the game leaves the session
+kParty178n1 | 0x56DBB3 | 7 | sig: 44 39 B0 78 01 00 00 0F 84 ?? ?? ?? ?? 8B | party record: cmp dword ptr [rax + 0x178], r14d
+kParty174n1 | 0x58E3BE | 6 | sig: 8B 90 74 01 00 00 FF CA 83 FA 01 76 23 48 | party record: mov edx, dword ptr [rax + 0x174]
+kParty178n2 | 0x597F9F | 7 | sig: 83 B8 78 01 00 00 00 0F 84 ?? ?? ?? ?? 48 | party record: cmp dword ptr [rax + 0x178], 0
+kParty1A1n1 | 0x598921 | 7 | sig: C6 80 A1 01 00 00 01 E8 ?? ?? ?? ?? 48 8B | party record: mov byte ptr [rax + 0x1a1], 1
+kParty174n2 | 0x599D6B | 7 | sig: 83 B8 74 01 00 00 03 75 41 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? B2 01 E8 ?? ?? ?? ?? 0F B6 57 | party record: cmp dword ptr [rax + 0x174], 3
+kParty1A1n2 | 0x599F20 | 7 | sig: 83 8B 88 00 00 00 02 48 8B CB E8 ?? ?? ?? ?? 8B D0 48 8B CB E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? C6 40 12 01 4C 8B C7 48 8B D3 48 8B CE E8 ?? ?? ?? ?? B2 01 48 8B CB E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 80 A1 01 00 00 01 48 +116 | party record: mov byte ptr [rax + 0x1a1], 1
+kParty1A1n3 | 0x59A188 | 7 | sig: E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 8B D0 48 8B CB E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? C6 40 12 01 4C 8B C7 48 8B D3 48 8B CE E8 ?? ?? ?? ?? B2 01 48 8B CB E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 80 A1 01 00 00 01 48 +114 | party record: mov byte ptr [rax + 0x1a1], 1
+kParty184n1 | 0x59BED3 | 7 | at: kAskOwnField+0xE8D | party record: cmp dword ptr [rax + 0x184], 0
+kParty184n2 | 0x59BEE1 | 6 | at: kAskOwnField+0xE9B | party record: mov edx, dword ptr [rax + 0x184]
+kParty184n3 | 0x59BFC3 | 7 | at: kAskOwnField+0xF7D | party record: cmp dword ptr [rax + 0x184], 0
+kParty184n4 | 0x59BFD1 | 6 | at: kAskOwnField+0xF8B | party record: mov edx, dword ptr [rax + 0x184]
+kParty184n5 | 0x59C0C9 | 6 | sig: 39 B0 84 01 00 00 7C 4B E8 ?? ?? ?? ?? 8B | party record: cmp dword ptr [rax + 0x184], esi
+kParty184n6 | 0x59C0D6 | 6 | sig: 8B 90 84 01 00 00 48 8D 4D 07 E8 | party record: mov edx, dword ptr [rax + 0x184]
+kParty184n7 | 0x59C223 | 7 | at: kParty184n6+0x14D | party record: cmp dword ptr [rax + 0x184], 0
+kParty184n8 | 0x59C231 | 6 | at: kParty184n6+0x15B | party record: mov edx, dword ptr [rax + 0x184]
+kParty184n9 | 0x59C8D3 | 7 | at: kParty184n6+0x7FD | party record: cmp dword ptr [rax + 0x184], 0
+kParty184n10 | 0x59C8E1 | 6 | at: kParty184n6+0x80B | party record: mov edx, dword ptr [rax + 0x184]
+kParty184n11 | 0x59C9C3 | 7 | at: kParty184n6+0x8ED | party record: cmp dword ptr [rax + 0x184], 0
+kParty184n12 | 0x59C9D1 | 6 | at: kParty184n6+0x8FB | party record: mov edx, dword ptr [rax + 0x184]
+kParty174n3 | 0x59D0FE | 7 | sig: 83 B8 74 01 00 00 03 0F 85 ?? ?? ?? ?? 48 8B D3 48 8B | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n4 | 0x59E2B9 | 7 | sig: 83 B8 74 01 00 00 03 75 1E 48 8D 4E 48 4C | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n5 | 0x59E35E | 7 | sig: 83 B8 74 01 00 00 03 0F 85 ?? ?? ?? ?? 48 8B CB E8 | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n6 | 0x59FA2A | 7 | sig: 83 B8 74 01 00 00 03 74 44 4D 8B C6 41 8B | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n7 | 0x5A03CA | 7 | sig: 83 B8 74 01 00 00 03 75 2F 48 8D 35 | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n8 | 0x5A39D6 | 7 | sig: 83 B8 74 01 00 00 03 0F 85 ?? ?? ?? ?? 48 8D 44 24 | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n9 | 0x5A450F | 7 | sig: 83 B8 74 01 00 00 03 75 45 48 8B 0D | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n10 | 0x5A4585 | 7 | sig: 83 B8 74 01 00 00 03 75 5E 48 8B 05 | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n11 | 0x5A5E47 | 7 | sig: 83 B8 74 01 00 00 03 75 41 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? B2 01 E8 ?? ?? ?? ?? 48 8B CB E8 | party record: cmp dword ptr [rax + 0x174], 3
+kParty174n12 | 0x5A7DEE | 7 | sig: 83 B8 74 01 00 00 03 75 41 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? B2 01 E8 ?? ?? ?? ?? 48 8B 07 48 8B | party record: cmp dword ptr [rax + 0x174], 3
+kParty178n3 | 0x5F00B2 | 7 | sig: 83 B8 78 01 00 00 00 74 55 E8 | party record: cmp dword ptr [rax + 0x178], 0
+kParty178n4 | 0x5F00C0 | 6 | sig: 8B 88 78 01 00 00 89 4C 24 40 48 8B 0D | party record: mov ecx, dword ptr [rax + 0x178]
+kParty174n13 | 0x5F8428 | 7 | sig: 44 8B 88 74 01 00 00 41 FF C9 44 3B CB 77 | party record: mov r9d, dword ptr [rax + 0x174]
+kParty148n1 | 0x9F95AA | 11 | sig: 48 C7 83 48 01 00 00 FF FF FF FF 48 C7 83 50 01 00 00 FF FF FF FF 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 89 BB 70 | party record: mov qword ptr [rbx + 0x148], 0xffffffffffffffff
+kParty150n1 | 0x9F95B5 | 11 | sig: 48 C7 83 50 01 00 00 FF FF FF FF 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 89 BB 70 | party record: mov qword ptr [rbx + 0x150], 0xffffffffffffffff
+kParty158n1 | 0x9F95C0 | 11 | sig: 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 89 BB 70 | party record: mov qword ptr [rbx + 0x158], 0xffffffffffffffff
+kParty160n1 | 0x9F95CB | 11 | sig: 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 89 BB 70 | party record: mov qword ptr [rbx + 0x160], 0xffffffffffffffff
+kParty168n1 | 0x9F95D6 | 11 | sig: 48 C7 83 68 01 00 00 FF FF FF FF 48 89 BB 70 | party record: mov qword ptr [rbx + 0x168], 0xffffffffffffffff
+kParty170n1 | 0x9F95E1 | 7 | sig: 48 89 BB 70 01 00 00 48 89 BB 78 01 00 00 48 C7 83 80 | party record: mov qword ptr [rbx + 0x170], rdi
+kParty178n5 | 0x9F95E8 | 7 | sig: 48 89 BB 78 01 00 00 48 C7 83 80 01 00 00 | party record: mov qword ptr [rbx + 0x178], rdi
+kParty180n1 | 0x9F95EF | 11 | sig: 48 C7 83 80 01 00 00 FF FF FF FF 40 88 BB | party record: mov qword ptr [rbx + 0x180], 0xffffffffffffffff
+kParty18Cn1 | 0x9F95FA | 7 | sig: 40 88 BB 8C 01 00 00 48 C7 83 90 01 00 00 | party record: mov byte ptr [rbx + 0x18c], dil
+kParty190n1 | 0x9F9601 | 11 | sig: 48 C7 83 90 01 00 00 FF FF FF FF 48 C7 83 | party record: mov qword ptr [rbx + 0x190], 0xffffffffffffffff
+kParty194n1 | 0x9F960C | 11 | sig: 48 C7 83 94 01 00 00 FF FF FF FF 66 89 BB | party record: mov qword ptr [rbx + 0x194], 0xffffffffffffffff
+kParty19Cn1 | 0x9F9617 | 7 | sig: 66 89 BB 9C 01 00 00 C7 83 A0 01 00 00 00 | party record: mov word ptr [rbx + 0x19c], di
+kParty1A0n1 | 0x9F961E | 10 | sig: C7 83 A0 01 00 00 00 00 00 01 48 89 BB 74 | party record: mov dword ptr [rbx + 0x1a0], 0x1000000
+kParty174n14 | 0x9F9628 | 7 | sig: 48 89 BB 74 01 00 00 89 BB 7C 01 00 00 48 | party record: mov qword ptr [rbx + 0x174], rdi
+kParty17Cn1 | 0x9F962F | 6 | sig: 89 BB 7C 01 00 00 48 C7 83 80 01 00 00 FF | party record: mov dword ptr [rbx + 0x17c], edi
+kParty180n2 | 0x9F9635 | 11 | sig: 48 C7 83 80 01 00 00 FF FF FF FF 89 BB 88 | party record: mov qword ptr [rbx + 0x180], 0xffffffffffffffff
+kParty188n1 | 0x9F9640 | 6 | sig: 89 BB 88 01 00 00 40 88 BB 8C 01 00 00 C7 | party record: mov dword ptr [rbx + 0x188], edi
+kParty18Cn2 | 0x9F9646 | 7 | sig: 40 88 BB 8C 01 00 00 C7 83 90 01 00 00 FF | party record: mov byte ptr [rbx + 0x18c], dil
+kParty190n2 | 0x9F964D | 10 | sig: C7 83 90 01 00 00 FF FF FF FF C7 83 98 01 | party record: mov dword ptr [rbx + 0x190], 0xffffffff
+kParty198n1 | 0x9F9657 | 10 | sig: C7 83 98 01 00 00 FF FF FF FF 66 89 BB 9C | party record: mov dword ptr [rbx + 0x198], 0xffffffff
+kParty19Cn2 | 0x9F9661 | 7 | sig: 66 89 BB 9C 01 00 00 48 C7 83 48 01 00 00 | party record: mov word ptr [rbx + 0x19c], di
+kParty148n2 | 0x9F9668 | 11 | sig: 48 C7 83 48 01 00 00 FF FF FF FF 48 C7 83 50 01 00 00 FF FF FF FF 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 8B C3 48 | party record: mov qword ptr [rbx + 0x148], 0xffffffffffffffff
+kParty150n2 | 0x9F9673 | 11 | sig: 48 C7 83 50 01 00 00 FF FF FF FF 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 8B C3 48 | party record: mov qword ptr [rbx + 0x150], 0xffffffffffffffff
+kParty158n2 | 0x9F967E | 11 | sig: 48 C7 83 58 01 00 00 FF FF FF FF 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 8B C3 48 | party record: mov qword ptr [rbx + 0x158], 0xffffffffffffffff
+kParty160n2 | 0x9F9689 | 11 | sig: 48 C7 83 60 01 00 00 FF FF FF FF 48 C7 83 68 01 00 00 FF FF FF FF 48 8B C3 48 | party record: mov qword ptr [rbx + 0x160], 0xffffffffffffffff
+kParty168n2 | 0x9F9694 | 11 | sig: 48 C7 83 68 01 00 00 FF FF FF FF 48 8B C3 48 | party record: mov qword ptr [rbx + 0x168], 0xffffffffffffffff
+kParty178n6 | 0x9F99AF | 6 | sig: 8B 81 78 01 00 00 85 C0 0F 84 | party record: mov eax, dword ptr [rcx + 0x178]
+kParty174n15 | 0x9F99BD | 7 | sig: 83 B9 74 01 00 00 02 0F 85 ?? ?? ?? ?? 89 | party record: cmp dword ptr [rcx + 0x174], 2
+kParty17Cn2 | 0x9F9A80 | 6 | sig: 8B BD 7C 01 00 00 48 8B 58 08 48 8D 54 24 | party record: mov edi, dword ptr [rbp + 0x17c]
+kParty174n16 | 0x9F9BB7 | 10 | sig: C7 85 74 01 00 00 03 00 00 00 48 8B 5C 24 | party record: mov dword ptr [rbp + 0x174], 3
+kParty148n3 | 0x9F9D39 | 7 | sig: 48 8D 97 48 01 00 00 44 89 AF 70 01 00 00 | party record: lea rdx, [rdi + 0x148]
+kParty170n2 | 0x9F9D40 | 7 | sig: 44 89 AF 70 01 00 00 41 BA 05 00 00 00 0F | party record: mov dword ptr [rdi + 0x170], r13d
+kParty170n3 | 0x9F9D7E | 6 | sig: FF 87 70 01 00 00 48 83 C2 08 49 83 EA 01 | party record: inc dword ptr [rdi + 0x170]
+kParty19Cn3 | 0x9FA68D | 7 | sig: 0F B6 8E 9C 01 00 00 EB 07 0F B6 8E 9D 01 | party record: movzx ecx, byte ptr [rsi + 0x19c]
+kParty19Dn1 | 0x9FA696 | 7 | sig: 0F B6 8E 9D 01 00 00 84 C9 74 06 88 88 E5 | party record: movzx ecx, byte ptr [rsi + 0x19d]
+kParty178n7 | 0x9FA71A | 6 | sig: 8B BF 78 01 00 00 E8 ?? ?? ?? ?? 83 FB 06 | party record: mov edi, dword ptr [rdi + 0x178]
+kParty178n8 | 0x9FA95C | 7 | sig: 83 BF 78 01 00 00 00 75 06 40 0F B6 C5 EB | party record: cmp dword ptr [rdi + 0x178], 0
+kParty178n9 | 0x9FA9DC | 7 | sig: 83 BB 78 01 00 00 00 74 58 8B 83 74 01 00 | party record: cmp dword ptr [rbx + 0x178], 0
+kParty174n17 | 0x9FA9E5 | 6 | sig: 8B 83 74 01 00 00 3B C5 74 09 83 F8 02 0F | party record: mov eax, dword ptr [rbx + 0x174]
+kParty188n2 | 0x9FA9F8 | 6 | sig: 8B 83 88 01 00 00 89 44 24 58 48 8D 54 24 | party record: mov eax, dword ptr [rbx + 0x188]
+kParty148n4 | 0x9FC1CC | 11 | sig: 48 C7 87 48 01 00 00 FF FF FF FF 48 C7 87 | party record: mov qword ptr [rdi + 0x148], 0xffffffffffffffff
+kParty150n3 | 0x9FC1D7 | 11 | sig: 48 C7 87 50 01 00 00 FF FF FF FF 48 C7 87 58 01 00 00 FF FF FF FF 48 C7 87 | party record: mov qword ptr [rdi + 0x150], 0xffffffffffffffff
+kParty158n3 | 0x9FC1E2 | 11 | sig: 48 C7 87 58 01 00 00 FF FF FF FF 48 C7 87 | party record: mov qword ptr [rdi + 0x158], 0xffffffffffffffff
+kParty160n3 | 0x9FC1ED | 11 | sig: 48 C7 87 60 01 00 00 FF FF FF FF 48 C7 87 | party record: mov qword ptr [rdi + 0x160], 0xffffffffffffffff
+kParty168n3 | 0x9FC1F8 | 11 | sig: 48 C7 87 68 01 00 00 FF FF FF FF 89 AF 70 | party record: mov qword ptr [rdi + 0x168], 0xffffffffffffffff
+kParty170n4 | 0x9FC203 | 6 | sig: 89 AF 70 01 00 00 39 AF 78 01 00 00 0F 84 | party record: mov dword ptr [rdi + 0x170], ebp
+kParty178n10 | 0x9FC209 | 6 | sig: 39 AF 78 01 00 00 0F 84 ?? ?? ?? ?? 48 8B | party record: cmp dword ptr [rdi + 0x178], ebp
+kParty174n18 | 0x9FC25B | 6 | sig: 8B 87 74 01 00 00 83 F8 02 0F 84 ?? ?? ?? ?? 48 89 AF 74 01 00 00 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov eax, dword ptr [rdi + 0x174]
+kParty174n19 | 0x9FC26A | 7 | sig: 48 89 AF 74 01 00 00 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov qword ptr [rdi + 0x174], rbp
+kParty17Cn3 | 0x9FC271 | 6 | sig: 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov dword ptr [rdi + 0x17c], ebp
+kParty180n3 | 0x9FC277 | 11 | sig: 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov qword ptr [rdi + 0x180], 0xffffffffffffffff
+kParty188n3 | 0x9FC282 | 6 | sig: 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov dword ptr [rdi + 0x188], ebp
+kParty18Cn3 | 0x9FC288 | 7 | sig: 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov byte ptr [rdi + 0x18c], bpl
+kParty190n3 | 0x9FC28F | 11 | sig: 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov qword ptr [rdi + 0x190], 0xffffffffffffffff
+kParty198n2 | 0x9FC29A | 10 | sig: C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov dword ptr [rdi + 0x198], 0xffffffff
+kParty19Cn4 | 0x9FC2A4 | 7 | sig: 66 89 AF 9C 01 00 00 48 8B 0D | party record: mov word ptr [rdi + 0x19c], bp
+kParty174n20 | 0x9FC2F8 | 6 | sig: 8B 87 74 01 00 00 83 F8 02 0F 84 ?? ?? ?? ?? 48 89 AF 74 01 00 00 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov eax, dword ptr [rdi + 0x174]
+kParty174n21 | 0x9FC307 | 7 | sig: 48 89 AF 74 01 00 00 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov qword ptr [rdi + 0x174], rbp
+kParty17Cn4 | 0x9FC30E | 6 | sig: 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov dword ptr [rdi + 0x17c], ebp
+kParty180n4 | 0x9FC314 | 11 | sig: 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov qword ptr [rdi + 0x180], 0xffffffffffffffff
+kParty188n4 | 0x9FC31F | 6 | sig: 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov dword ptr [rdi + 0x188], ebp
+kParty18Cn4 | 0x9FC325 | 7 | sig: 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov byte ptr [rdi + 0x18c], bpl
+kParty190n4 | 0x9FC32C | 11 | sig: 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov qword ptr [rdi + 0x190], 0xffffffffffffffff
+kParty198n3 | 0x9FC337 | 10 | sig: C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 83 F8 03 | party record: mov dword ptr [rdi + 0x198], 0xffffffff
+kParty19Cn5 | 0x9FC341 | 7 | sig: 66 89 AF 9C 01 00 00 83 F8 03 0F 85 | party record: mov word ptr [rdi + 0x19c], bp
+kParty1A2n1 | 0x9FC375 | 7 | sig: C6 87 A2 01 00 00 01 EB 41 48 89 AF 74 01 | party record: mov byte ptr [rdi + 0x1a2], 1
+kParty174n22 | 0x9FC37E | 7 | sig: 48 89 AF 74 01 00 00 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov qword ptr [rdi + 0x174], rbp
+kParty17Cn5 | 0x9FC385 | 6 | sig: 89 AF 7C 01 00 00 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov dword ptr [rdi + 0x17c], ebp
+kParty180n5 | 0x9FC38B | 11 | sig: 48 C7 87 80 01 00 00 FF FF FF FF 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov qword ptr [rdi + 0x180], 0xffffffffffffffff
+kParty188n5 | 0x9FC396 | 6 | sig: 89 AF 88 01 00 00 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov dword ptr [rdi + 0x188], ebp
+kParty18Cn5 | 0x9FC39C | 7 | sig: 40 88 AF 8C 01 00 00 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov byte ptr [rdi + 0x18c], bpl
+kParty190n5 | 0x9FC3A3 | 11 | sig: 48 C7 87 90 01 00 00 FF FF FF FF C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov qword ptr [rdi + 0x190], 0xffffffffffffffff
+kParty198n4 | 0x9FC3AE | 10 | sig: C7 87 98 01 00 00 FF FF FF FF 66 89 AF 9C 01 00 00 48 8B CF 48 8B | party record: mov dword ptr [rdi + 0x198], 0xffffffff
+kParty19Cn6 | 0x9FC3B8 | 7 | sig: 66 89 AF 9C 01 00 00 48 8B CF 48 8B 5C 24 | party record: mov word ptr [rdi + 0x19c], bp
+kParty178n11 | 0x9FC8CF | 7 | sig: 44 39 B7 78 01 00 00 0F 85 ?? ?? ?? ?? 44 | party record: cmp dword ptr [rdi + 0x178], r14d
+kParty174n23 | 0x9FC8F9 | 7 | sig: 44 39 B7 74 01 00 00 0F 85 ?? ?? ?? ?? 44 | party record: cmp dword ptr [rdi + 0x174], r14d
+kParty174n24 | 0x9FCCFF | 10 | sig: C7 87 74 01 00 00 01 00 00 00 44 89 AF 78 | party record: mov dword ptr [rdi + 0x174], 1
+kParty178n12 | 0x9FCD09 | 7 | sig: 44 89 AF 78 01 00 00 8B 84 24 A8 00 00 00 | party record: mov dword ptr [rdi + 0x178], r13d
+kParty17Cn6 | 0x9FCD17 | 6 | sig: 89 87 7C 01 00 00 8B 44 24 24 89 87 80 01 | party record: mov dword ptr [rdi + 0x17c], eax
+kParty180n6 | 0x9FCD21 | 6 | sig: 89 87 80 01 00 00 89 97 84 01 00 00 89 9F | party record: mov dword ptr [rdi + 0x180], eax
+kParty184n13 | 0x9FCD27 | 6 | sig: 89 97 84 01 00 00 89 9F 88 01 00 00 44 88 | party record: mov dword ptr [rdi + 0x184], edx
+kParty188n6 | 0x9FCD2D | 6 | sig: 89 9F 88 01 00 00 44 88 87 8C 01 00 00 89 | party record: mov dword ptr [rdi + 0x188], ebx
+kParty18Cn6 | 0x9FCD33 | 7 | sig: 44 88 87 8C 01 00 00 89 AF 90 01 00 00 44 | party record: mov byte ptr [rdi + 0x18c], r8b
+kParty190n6 | 0x9FCD3A | 6 | sig: 89 AF 90 01 00 00 44 89 B7 94 01 00 00 44 | party record: mov dword ptr [rdi + 0x190], ebp
+kParty194n2 | 0x9FCD40 | 7 | sig: 44 89 B7 94 01 00 00 44 89 BF 98 01 00 00 | party record: mov dword ptr [rdi + 0x194], r14d
+kParty198n5 | 0x9FCD47 | 7 | sig: 44 89 BF 98 01 00 00 44 88 A7 9C 01 00 00 | party record: mov dword ptr [rdi + 0x198], r15d
+kParty19Cn7 | 0x9FCD4E | 7 | sig: 44 88 A7 9C 01 00 00 0F B6 84 24 98 00 00 | party record: mov byte ptr [rdi + 0x19c], r12b
+kParty19Dn2 | 0x9FCD5D | 6 | sig: 88 87 9D 01 00 00 48 8B 0D ?? ?? ?? ?? 48 | party record: mov byte ptr [rdi + 0x19d], al
+kParty1A1n4 | 0x9FD7FC | 7 | sig: 80 BE A1 01 00 00 00 0F 84 ?? ?? ?? ?? 83 | party record: cmp byte ptr [rsi + 0x1a1], 0
+kParty178n13 | 0x9FD850 | 7 | sig: 83 BE 78 01 00 00 00 74 24 48 8B CF E8 | party record: cmp dword ptr [rsi + 0x178], 0
+kParty178n14 | 0x9FD866 | 6 | sig: 8B 9E 78 01 00 00 48 8D 54 24 6C 49 8B CC | party record: mov ebx, dword ptr [rsi + 0x178]
+kParty178n15 | 0x9FDC8A | 6 | sig: 8B 9E 78 01 00 00 85 DB 0F 84 | party record: mov ebx, dword ptr [rsi + 0x178]
+kParty1A1n5 | 0x9FDF7A | 7 | sig: C6 86 A1 01 00 00 00 48 8B CE E8 | party record: mov byte ptr [rsi + 0x1a1], 0
+kParty170n5 | 0x9FDFE1 | 6 | sig: 8B 96 70 01 00 00 83 BE 78 01 00 00 00 74 | party record: mov edx, dword ptr [rsi + 0x170]
+kParty178n16 | 0x9FDFE7 | 7 | sig: 83 BE 78 01 00 00 00 74 0F 8B 86 74 01 00 | party record: cmp dword ptr [rsi + 0x178], 0
+kParty174n25 | 0x9FDFF0 | 6 | sig: 8B 86 74 01 00 00 FF C8 83 F8 01 77 02 FF | party record: mov eax, dword ptr [rsi + 0x174]
+kParty1A0n2 | 0x9FE353 | 7 | sig: 40 38 B1 A0 01 00 00 0F 84 | party record: cmp byte ptr [rcx + 0x1a0], sil
+kParty1A0n3 | 0x9FE38B | 7 | sig: 40 88 B1 A0 01 00 00 8B 43 F4 49 3B C4 0F | party record: mov byte ptr [rcx + 0x1a0], sil
+kParty178n17 | 0x9FE790 | 6 | sig: 8B 9D 78 01 00 00 85 DB 0F 84 | party record: mov ebx, dword ptr [rbp + 0x178]
+kParty188n7 | 0x9FE7F1 | 6 | sig: 8B 85 88 01 00 00 83 F8 E8 75 15 45 33 C9 | party record: mov eax, dword ptr [rbp + 0x188]
+kParty148n5 | 0x9FEA8F | 7 | sig: 4C 8D 81 48 01 00 00 45 33 D2 4D 8B C8 BF | party record: lea r8, [rcx + 0x148]
+kParty170n6 | 0x9FEACA | 10 | sig: C7 81 70 01 00 00 00 00 00 00 41 B9 05 00 | party record: mov dword ptr [rcx + 0x170], 0
+kParty170n7 | 0x9FEAF8 | 6 | sig: FF 81 70 01 00 00 49 83 C0 08 49 83 E9 01 | party record: inc dword ptr [rcx + 0x170]
+kParty170n8 | 0x9FEB28 | 10 | sig: C7 81 70 01 00 00 00 00 00 00 48 8D 81 48 | party record: mov dword ptr [rcx + 0x170], 0
+kParty148n6 | 0x9FEB32 | 7 | sig: 48 8D 81 48 01 00 00 BB FF FF FF FF 41 BB | party record: lea rax, [rcx + 0x148]
+kParty170n9 | 0x9FEB7E | 7 | sig: 41 FF 81 70 01 00 00 48 83 C0 08 49 83 EB | party record: inc dword ptr [r9 + 0x170]
+kParty174n26 | 0x9FECF6 | 7 | sig: 83 B9 74 01 00 00 01 48 8B D9 0F 85 | party record: cmp dword ptr [rcx + 0x174], 1
+kParty188n8 | 0x9FED06 | 6 | sig: 8B 89 88 01 00 00 E8 ?? ?? ?? ?? E8 | party record: mov ecx, dword ptr [rcx + 0x188]
+kParty174n27 | 0x9FEDD5 | 10 | sig: C7 83 74 01 00 00 02 00 00 00 48 83 C4 20 | party record: mov dword ptr [rbx + 0x174], 2
+kParty178n18 | 0xA03C52 | 7 | sig: 44 39 B8 78 01 00 00 0F 85 ?? ?? ?? ?? 48 | party record: cmp dword ptr [rax + 0x178], r15d
+kParty174n28 | 0xAEE23D | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 16 83 F9 02 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n29 | 0xAEE302 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 05 83 F9 02 75 11 83 E6 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n30 | 0xAF4799 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 1D 83 F9 02 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty1A2n2 | 0xAF47AE | 7 | sig: 80 B8 A2 01 00 00 00 74 1B 41 80 FF 02 75 | party record: cmp byte ptr [rax + 0x1a2], 0
+kParty174n31 | 0xAF49E9 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 05 83 F9 02 75 3F 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 40 32 FF | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n32 | 0xAF4B15 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 05 83 F9 02 75 3F 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D | party record: mov ecx, dword ptr [rax + 0x174]
+kParty17Cn7 | 0xAF4EEE | 7 | sig: 83 B8 7C 01 00 00 00 74 76 E8 | party record: cmp dword ptr [rax + 0x17c], 0
+kParty17Cn8 | 0xAF4EFC | 7 | sig: 44 8B 88 7C 01 00 00 44 89 4D D7 48 8B 3D | party record: mov r9d, dword ptr [rax + 0x17c]
+kParty174n33 | 0xAF75CD | 6 | sig: 8B 90 74 01 00 00 FF CA 83 FA 01 77 3F 48 | party record: mov edx, dword ptr [rax + 0x174]
+kParty174n34 | 0xAF76C4 | 6 | sig: 8B 88 74 01 00 00 FF C9 83 F9 01 0F 87 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n35 | 0xAF7779 | 6 | sig: 8B 88 74 01 00 00 FF C9 83 F9 01 77 48 48 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty178n19 | 0xAF79DA | 7 | sig: 83 B8 78 01 00 00 00 75 15 48 8B 0D | party record: cmp dword ptr [rax + 0x178], 0
+kParty178n20 | 0xAF79FD | 7 | sig: 83 B8 78 01 00 00 00 74 26 E8 | party record: cmp dword ptr [rax + 0x178], 0
+kParty174n36 | 0xAF7A0B | 6 | sig: 8B 88 74 01 00 00 FF C9 83 F9 01 76 14 E8 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n37 | 0xAF8CD7 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 60 83 F9 02 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty1A2n3 | 0xAF8CEC | 7 | sig: 80 B8 A2 01 00 00 00 74 5A E8 | party record: cmp byte ptr [rax + 0x1a2], 0
+kParty1A2n4 | 0xAF8D54 | 7 | sig: C6 80 A2 01 00 00 00 48 8B 0D | party record: mov byte ptr [rax + 0x1a2], 0
+kParty1A0n4 | 0xAF9836 | 7 | sig: C6 80 A0 01 00 00 01 48 8B 0D | party record: mov byte ptr [rax + 0x1a0], 1
+kParty174n38 | 0xAFB3CF | 6 | sig: 8B 88 74 01 00 00 FF C9 3B CB 76 12 E8 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty1A2n5 | 0xAFB3E0 | 7 | sig: 80 B8 A2 01 00 00 00 0F 84 ?? ?? ?? ?? 48 | party record: cmp byte ptr [rax + 0x1a2], 0
+kParty178n21 | 0xAFDAD6 | 6 | sig: 39 B8 78 01 00 00 74 1B E8 ?? ?? ?? ?? 8B | party record: cmp dword ptr [rax + 0x178], edi
+kParty190n7 | 0xAFDAE3 | 6 | sig: 8B 90 90 01 00 00 49 8B CE E8 | party record: mov edx, dword ptr [rax + 0x190]
+kParty174n39 | 0xAFDB57 | 6 | sig: 8B 88 74 01 00 00 3B CF 74 22 83 F9 02 74 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty1A2n6 | 0xAFDB6B | 7 | sig: 80 B8 A2 01 00 00 00 75 0F 44 0F B6 E7 83 | party record: cmp byte ptr [rax + 0x1a2], 0
+kParty174n40 | 0xAFDE48 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 09 83 F9 02 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n41 | 0xAFE5AA | 6 | sig: 8B 88 74 01 00 00 FF C9 83 F9 01 76 04 32 C0 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n42 | 0xAFEA12 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 05 83 F9 02 75 04 B0 01 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty174n43 | 0xB08957 | 6 | sig: 8B 88 74 01 00 00 83 F9 01 74 18 83 F9 02 | party record: mov ecx, dword ptr [rax + 0x174]
+kParty1A2n7 | 0xB0896C | 7 | sig: 44 38 B8 A2 01 00 00 75 05 40 32 FF EB 03 | party record: cmp byte ptr [rax + 0x1a2], r15b
+kParty178n22 | 0xB0933C | 6 | sig: 39 98 78 01 00 00 0F 84 ?? ?? ?? ?? 48 8D | party record: cmp dword ptr [rax + 0x178], ebx
+kParty194n3 | 0xB093A5 | 6 | sig: 8B 90 94 01 00 00 EB 0B E8 ?? ?? ?? ?? 8B | party record: mov edx, dword ptr [rax + 0x194]
+kParty198n6 | 0xB093B2 | 6 | sig: 8B 90 98 01 00 00 48 8B CF E8 | party record: mov edx, dword ptr [rax + 0x198]
+kParty174n44 | 0xCB6C84 | 7 | sig: 83 B8 74 01 00 00 03 0F 95 C0 84 C0 74 2C | party record: cmp dword ptr [rax + 0x174], 3
+kParty178n23 | 0xCB6C99 | 7 | sig: 44 39 A0 78 01 00 00 75 1C 33 C9 E8 | party record: cmp dword ptr [rax + 0x178], r12d
+kParty174n45 | 0xCB7113 | 7 | sig: 83 B8 74 01 00 00 03 74 3F 48 8B 0D | party record: cmp dword ptr [rax + 0x174], 3
+kParty178n24 | 0xCBB1BB | 7 | sig: 83 B8 78 01 00 00 00 75 12 E8 | party record: cmp dword ptr [rax + 0x178], 0
+kParty1A2n8 | 0xCBB1C9 | 7 | sig: 80 B8 A2 01 00 00 00 75 04 32 DB EB 02 B3 | party record: cmp byte ptr [rax + 0x1a2], 0
+kParty18Cn7 | 0xD42F8B | 7 | sig: 0F B6 90 8C 01 00 00 80 FA 16 73 15 0F B6 | party record: movzx edx, byte ptr [rax + 0x18c]
+kPartyEach1 | 0x9F95A0 | 9 | sig: 44 8D 47 06 E8 ?? ?? ?? ?? 90 48 C7 83 48 | party record, its six entries: lea r8d, [rdi + 6]
+kPartyEach2 | 0x9F96F7 | 9 | sig: 44 8D 42 D6 E8 ?? ?? ?? ?? 90 F6 C3 01 74 | party record, its six entries: lea r8d, [rdx - 0x2a]
+kPartyEach3 | 0x9F9930 | 9 | sig: 83 FD 06 0F 8C ?? ?? ?? ?? 32 C0 48 8B 74 | party record, its six entries: cmp ebp, 6
+kPartyEach4In | 0x9F9970 | 0 | sig: 33 D2 48 83 C1 34 83 39 06 74 10 48 FF C2 | the function around kPartyEach4
+kPartyEach4 | 0x9F9982 | 6 | at: kPartyEach4In+0x12 | party record, its six entries: cmp rdx, 6
+kPartyEach5 | 0x9F9B2C | 6 | sig: 48 83 F9 06 7C CE 33 D2 33 C9 66 66 0F 1F | party record, its six entries: cmp rcx, 6
+kPartyEach6 | 0x9F9B56 | 6 | sig: 48 83 F9 06 7C E4 EB 59 48 63 C2 48 8D 14 | party record, its six entries: cmp rcx, 6
+kPartyEach7 | 0x9F9C18 | 6 | sig: 41 BE 06 00 00 00 41 BC FF FF FF FF 83 7B | party record, its six entries: mov r14d, 6
+kPartyEach8 | 0x9F9E18 | 10 | sig: 48 83 FD 06 0F 8D ?? ?? ?? ?? 49 8D 4F 30 66 | party record, its six entries: cmp rbp, 6
+kPartyEach9 | 0x9F9E46 | 6 | sig: 48 83 FA 06 7C E4 E9 ?? ?? ?? ?? 49 63 C0 48 8D 1C 52 48 03 DB 48 8D 0C 40 48 03 C9 0F 10 44 CF 28 41 0F 11 06 0F 10 | party record, its six entries: cmp rdx, 6
+kPartyEach10 | 0x9F9EDE | 9 | sig: 83 FE 05 0F 8C ?? ?? ?? ?? 48 8B CF 48 8B | party record, its six entries: cmp esi, 5
+kPartyEach11In | 0x9FA050 | 0 | sig: E8 ?? ?? ?? ?? EB 11 3C 01 75 0F E8 ->1 | the function around kPartyEach11
+kPartyEach11 | 0x9FA0C6 | 5 | at: kPartyEach11In+0x76 | party record, its six entries: mov ebp, 6
+kPartyEach12In | 0x9FA1B0 | 0 | sig: E8 ?? ?? ?? ?? 8B D0 0F B6 43 29 83 F8 05 ->1 | the function around kPartyEach12
+kPartyEach12 | 0x9FA226 | 5 | at: kPartyEach12In+0x76 | party record, its six entries: mov ebp, 6
+kPartyEach13 | 0x9FA342 | 14 | sig: 44 8D 77 06 66 66 0F 1F 84 00 00 00 00 00 | party record, its six entries: lea r14d, [rdi + 6]
+kPartyEach14 | 0x9FA4C6 | 6 | sig: 41 BF 06 00 00 00 41 BC FF FF FF FF 48 8B | party record, its six entries: mov r15d, 6
+kPartyEach15 | 0x9FAD02 | 9 | sig: 83 FE 06 0F 8C ?? ?? ?? ?? 32 C0 48 8B 6C | party record, its six entries: cmp esi, 6
+kPartyEach16In | 0x9FAD30 | 0 | sig: 45 33 C0 4C 8D 49 28 41 BB FF FF FF FF 0F | the function around kPartyEach16
+kPartyEach16 | 0x9FAD68 | 6 | at: kPartyEach16In+0x38 | party record, its six entries: cmp r8, 6
+kPartyEach17 | 0x9FB12C | 6 | sig: 49 83 F9 06 7C CE 45 8B CD 49 8B CD 0F 1F | party record, its six entries: cmp r9, 6
+kPartyEach18 | 0x9FB157 | 6 | sig: 48 83 F9 06 7C E3 E9 ?? ?? ?? ?? 49 63 C1 | party record, its six entries: cmp rcx, 6
+kPartyEach19 | 0x9FB740 | 6 | sig: 49 83 F8 06 7C DA E9 ?? ?? ?? ?? 49 63 C1 | party record, its six entries: cmp r8, 6
+kPartyEach20 | 0x9FBB10 | 6 | sig: 49 83 F9 06 7C DA E9 ?? ?? ?? ?? 49 63 C2 48 8D 3C 40 | party record, its six entries: cmp r9, 6
+kPartyEach21 | 0x9FBD55 | 6 | sig: 49 3B C5 EB 03 48 39 11 0F 94 C0 84 C0 75 15 41 FF C2 49 FF C1 48 83 C1 30 49 83 F9 06 7C DA E9 ?? +25 | party record, its six entries: cmp r9, 6
+kPartyEach22 | 0x9FC048 | 10 | sig: 48 83 FD 06 0F 8D ?? ?? ?? ?? 49 8D 4E 30 66 | party record, its six entries: cmp rbp, 6
+kPartyEach23 | 0x9FC076 | 6 | sig: 48 83 FA 06 7C E4 E9 ?? ?? ?? ?? 49 63 C0 48 8D 1C 52 48 03 DB 48 8D 0C 40 48 03 C9 0F 10 44 CF 28 41 0F 11 07 0F 10 | party record, its six entries: cmp rdx, 6
+kPartyEach24 | 0x9FC115 | 9 | sig: 83 FE 05 0F 8C ?? ?? ?? ?? 48 8B 74 24 50 | party record, its six entries: cmp esi, 5
+kPartyEach25 | 0x9FC169 | 5 | sig: BE 06 00 00 00 33 ED 41 BE FF FF FF FF 66 | party record, its six entries: mov esi, 6
+kPartyEach26 | 0x9FC41C | 5 | sig: BE 06 00 00 00 45 33 FF 83 7B 08 02 0F 85 | party record, its six entries: mov esi, 6
+kPartyEach27 | 0x9FC6E7 | 5 | sig: BE 06 00 00 00 41 BF FF FF FF FF 8B C8 49 | party record, its six entries: mov esi, 6
+kPartyEach28 | 0x9FCE71 | 6 | sig: 49 83 F9 06 7C D9 48 8B 5C 24 08 C3 49 63 | party record, its six entries: cmp r9, 6
+kPartyEach29 | 0x9FCFB4 | 6 | sig: 41 BF 06 00 00 00 41 BD FF FF FF FF 8B 47 | party record, its six entries: mov r15d, 6
+kPartyEach30 | 0x9FDF47 | 11 | sig: 41 83 FE 06 44 8B 05 ?? ?? ?? ?? 65 4C 8B | party record, its six entries: cmp r14d, 6
+kPartyEach31 | 0x9FE382 | 9 | sig: 44 8D 7E 06 4C 89 74 24 38 40 88 B1 A0 01 | party record, its six entries: lea r15d, [rsi + 6]
+kPartyEach32 | 0x9FE4BC | 7 | sig: 44 8D 70 06 8B 46 F8 49 3B C7 0F 94 C0 84 | party record, its six entries: lea r14d, [rax + 6]
+kJoinMembers | 0xCB2E3D | 7 | sig: 8B FE 83 7C 24 38 00 76 5D 66 66 0F 1F 84 | in the join's end (CB2B40): the members of the joined session, from an array of 16, are about to be added (edi = 0; the count [rsp+38h]; r12 the library's requests, r14 CSSessionManager)
+kJoinMembersDone | 0xCB2EA3 | 0 | at: kJoinMembers+0x66 | in it: behind that loop
+kMemberMake | 0xCAF2C0 | 0 | sig: 48 89 4C 24 08 48 83 EC 18 48 C7 04 24 FE FF FF FF 48 89 4C 24 28 45 33 C0 | DLNR3D member: a blank one (D8h bytes)
+kMemberDrop | 0xCAFDC0 | 0 | sig: 48 8D 3D ?? ?? ?? ?? 41 39 76 24 0F 84 ->3 | DLNR3D member: its destructor
+kMemberAdd | 0xCB5FE0 | 0 | sig: 48 8B C4 55 57 41 54 41 56 41 57 48 8D A8 28 FD FF FF | CSSessionManager: this member of the library's is one of the session's
+kMemberIsHost | 0xCB74D0 | 0 | sig: 48 89 5C 24 10 48 89 6C 24 20 56 57 41 56 48 83 EC 30 4C 8B F2 C7 44 | CSSessionManager: the member with this id (u64*) is the host
+kMemberSteamId | 0x25F8E0 | 0 | sig: E8 ?? ?? ?? ?? 90 48 8B C8 E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 0F ->1 | u64* (member, u64* out): the member's Steam id
+kSpiritSlot | 0x4DC6B0 | 10 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B 41 04 40 32 F6 | bool (u32 handle[2]): a place of the players' second character set, 14h to 4Fh, a player's spirit's
+kSetChrType | 0x3F62F0 | 0 | sig: 48 83 EC 28 89 51 68 E8 ?? ?? ?? ?? 48 83 | void (ChrIns*, int type): +68h and the team that goes with it (tests alone: crowd.cpp)
+kShareOutPairs | 0x4E080A | 77 | sig: 48 8B 86 98 13 00 00 48 8B 38 48 3B F8 74 | in the owner's hand-out of the enemies (4E06D0, rsi): every pair of the players' bid lists is settled; to the function's end behind it
+kShareOutRule | 0x4D5F48 | 96 | sig: 0F B7 53 08 0F B7 41 08 85 C0 74 54 3B C2 | in the settling of two of them (4D5EA0): which of two bids for one enemy goes (shareout.h repeats it)
+# Free play (agent "freeplay"; er-port/freeplay-design.md): the save machine, the title, the award
+kSaveNow | 0x67B820 | 9 | sig: 48 81 EC 98 00 00 00 84 C9 0F 84 | void (bool throttled): asks for a save of the character and the profile (GameMan+B72h, +B73h); false: at once. The in-game step 0xAFD060 starts it when the machine [GameMan+B80h] is idle (0), 1 while it writes
+kLoadBegins | 0xE720E0 | 10 | sig: 80 79 40 00 0F 85 ?? ?? ?? ?? E9 ?? ?? ?? ?? 90 48 8B CA | bool (save manager*, int content, bool): a load from the save file begins: 0-9 a character, 10 the profile, 11 the regulation. All four loaders call it
+kTitleBegins | 0xB0E180 | 12 | sig: 40 55 53 56 57 41 56 48 8D 6C 24 B0 48 81 EC 50 01 00 00 48 C7 45 F8 FE | TitleStep::STEP_BeginTitle (TitleStep*): the title screen begins, at the start and at every return to it
+kTrophySteamVtable | 0x2BFD1A8 | 0 | sig: 48 8D 05 ?? ?? ?? ?? 48 89 06 48 8D 0D ->3 | CS::CSTrophyPlatformImp_forSteam's vtable; slot 5 awards an achievement
+kTrophyUnlock | 0xE76790 | 10 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B 49 08 48 8B 01 FF 50 20 48 8B | CSTrophyPlatformImp_forSteam[5]: void (this, const int* id): Steam's SetAchievement and StoreStats, from CSTrophy_Unlock 0xE75460
+kQuitCheck | 0x826970 | 11 | sig: 48 8B C4 55 57 41 56 48 8D 68 A8 48 81 EC 40 01 00 00 48 C7 45 B8 FE FF | the title flow's question whether the last game was left without Quit Game (context*, result*), message 400003: [*context+4] == 7 is the mark in the save
+kProgramEnds | 0x3D8C740 | 0 | sig: 40 38 3D ?? ?? ?? ?? 75 10 C6 80 72 0B 00 ->3 | byte: the program is on its way out, set once by the main loop (0xC91B41) when the window was closed: Return to Desktop's yes (0x7A4C40) sends it WM_CLOSE as Alt+F4 does; the in-game step leaves the world for it as for Quit Game's yes. Return to Desktop has saved before that; for Alt+F4 nothing is saved any more
+kSlotsAskWhites | 0x6F486A | 5 | sig: E8 ?? ?? ?? ?? 8B D8 41 00 5E 2E 49 8B CF E8 ?? ?? ?? ?? 41 00 46 2F 85 DB 7E 71 85 FF | which of the host's places a summon sign may use (6F4470): call kWhitesHere
+kWhitesHere | 0x6FA4A0 | 0 | sig: 40 57 48 83 EC 20 80 B9 08 01 00 00 00 48 8B F9 74 0C 8B 81 0C 01 00 00 48 83 C4 20 5F C3 41 B0 19 48 89 | int (SosSignMan*): the white phantoms in this world, summoned players and characters, and those on their way
+kSignsOfKind | 0x6F9510 | 0 | sig: E8 ?? ?? ?? ?? 41 B0 0F B2 0E 48 8B CF 03 ->1 | int (SosSignMan*, u8 sign type, u8 character type): how many of one kind are in this world or on their way; 0, 1: players called by a gold sign
+kSignShown | 0x700548 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 10 48 8D 4B 28 E8 | each frame, for each sign (700490): call kSignKindMay; yes: it is drawn and can be touched
+kSignKindMay | 0x6F3610 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 80 79 24 00 48 8B FA 48 8B D9 74 13 48 | bool (which of the host's places are free*, const u8* sign type): a sign of this type may be used now
+kSignUsed | 0x6FB395 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 11 48 8B CE E8 ?? ?? ?? ?? 84 C0 74 05 40 B6 01 | the sign that the player stands at (6FB260): call kSignKindMayWhy
+kSignKindMayWhy | 0x6F3600 | 0 | sig: E9 ?? ?? ?? ?? A2 0D 4D 40 01 00 00 00 CC | bool (which of the host's places are free*, const u8* sign type, u32* why not): as kSignKindMay
+kSignAnswered | 0x5B20BC | 5 | sig: E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 44 88 63 20 C7 | the player has said yes at a sign (CSLuaEventConditionSos, 5B1BB0): call kSignCalls
+kSignCalls | 0x6F8DB0 | 0 | sig: 48 85 D2 0F 84 ?? ?? ?? ?? 48 89 5C 24 20 57 48 83 EC 20 | void (SosSignMan*, sign*): calls who has left this sign; a character of the story by an entry that 6FF710 carries out some seconds later
+kSignMake | 0x6F4F60 | 0 | sig: 48 89 4C 24 08 55 56 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 60 48 8B F1 C7 01 FF | sign* (sign*): an empty sign, 250h bytes
+kSignNumber | 0x6F5E70 | 0 | sig: 8B 05 ?? ?? ?? ?? 33 D2 FF C0 41 83 C8 FF | u32* (u32* out): the number for a new sign of this game
+kMultiplayObjects | 0x6D85E5 | 8 | sig: B3 01 38 9E 94 01 00 00 74 7C 88 9E 94 01 | WorldGeomMan's frame: mov bl,1: a session is on, so the objects that exist only in multiplayer stand (AssetEnvironmentGeometryParam +102h bit 2: the walls of light AEG099_230-232, and those the game builds from a map's own list, 6AF810); kept in man +194h, blocks +18Eh
+kBlockLoadedCall | 0x616927 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 4B 08 48 83 C1 34 48 8D 55 C7 E8 | a block of the map has come in: the call of kBlockLoaded, in each block's load step (616640)
+kBlockLoaded | 0xCB1810 | 0 | sig: E8 ?? ?? ?? ?? 48 8B 4B 08 48 83 C1 34 48 8D 55 C7 E8 ->1 | CSSessionManager: (this, const u32* block): asks its owner for its state (packet 42) and has it noted (kNoteLoaded)
+kNoteLoaded | 0xC96130 | 0 | sig: 40 55 48 8B EC 48 83 EC 60 48 C7 45 D8 FE FF | (owners [CSSessionManager+30h], const u32* block): the host notes who has it loaded and makes the first its owner, a guest tells the host (packet 35)
+kNoteUnloaded | 0xC96370 | 0 | sig: 40 55 48 8B EC 48 83 EC 50 48 C7 45 E0 FE FF | (owners, const u32* block): the same the other way round; the host gives it to the next who has it loaded
+kLooksIfMineCall | 0xCB1016 | 5 | sig: 48 8B 49 30 E8 ?? ?? ?? ?? 48 83 C4 38 C3 +4 | is this block ours (CB0FF0, asked by all who decide over enemies and objects): the call of kLooksIfMine
+kLooksIfMine | 0xC960E0 | 0 | sig: 4C 8B 51 20 4D 8B C2 49 8B 42 08 80 78 19 00 75 1B 44 8B 0A 44 39 48 20 73 06 48 8B 40 10 EB 06 4C 8B C0 48 8B 00 80 78 19 00 74 E8 4D 3B C2 74 08 41 8B 40 20 39 02 73 03 4D 8B C2 4D 3B C2 0F 95 C0 | bool (owners, const u32* block)
+kLooksForOwnerCall | 0xCB091C | 5 | sig: 48 8B 49 30 E8 ?? ?? ?? ?? 48 8B C3 48 83 +4 | in kGetBlockOwner: the call of kLooksForOwner
+kLooksForOwner | 0xC96080 | 0 | sig: 48 C7 02 00 00 00 00 4C 8B 49 08 49 8B C9 | u64* (owners, u64* steam id out, const u32* block); 0: nobody
+kOwnerChangedCall | 0xCB1AA9 | 5 | sig: 48 8B 49 38 E8 ?? ?? ?? ?? 48 83 C4 38 C3 +4 | a block has another owner: the call of kOwnerChanged in CB1A70
+kOwnerChanged | 0xC93700 | 0 | sig: 40 53 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 8B D9 48 8B 41 10 4C | ([CSSessionManager+38h], const u32* block, const u64* steam id): a load that still waits for the block's state asks the new owner
+kTellLoaderCall | 0xC97C34 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 4C 8D 45 7F 48 8D 55 E7 | the host has read that a guest has loaded a block (packet 35, in C97A40): the call of kTellBlockState
+kTellBlockState | 0xCA2280 | 0 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 4C 8D 44 24 30 48 8D 54 24 40 48 8D 4C 24 70 E8 ->1 | (this, const u64* steam id, const u32* block): packet 43, the block's state
+kNoteLoadedCall | 0xCB1861 | 5 | at: kBlockLoaded+0x51 | the call of kNoteLoaded in kBlockLoaded
+kNoteUnloadedCall | 0xCB18D1 | 5 | at: kNoteLoadedCall+0x70 | a block goes: the call of kNoteUnloaded in CB1880
+kDiscovery | 0x687800 | 5 | sig: 48 89 5C 24 08 57 48 83 EC 50 0F 29 74 24 40 48 8B DA F3 0F 10 35 ?? ?? ?? ?? 48 8B F9 0F 29 7C 24 30 | float (PlayerGameData*, its special effects or 0): the item discovery, 1.0 for 100: arcane, and what an effect adds. Every roll of a lot and the status screen ask here
+kSummonLineUp | 0x80E820 | 0 | sig: 40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 48 85 DB 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? BA 18 00 00 | bool (): the game's notice about players in each other's worlds is on the screen, whoever's line it shows
+kSummonWait | 0x5B2330 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 32 44 8B 43 10 45 | in CSLuaEventConditionSummonMessageClose's test (5B2320): call kSummonLineUp; until it says no, a join that has all of the host's data does not begin its load (OnBeJoinStart_White 59C800 -> SummonReloadStart)
+kMapModelTick | 0x888D10 | 0 | sig: 4C 8B DC 55 53 56 57 41 55 49 8D 6B A1 48 81 EC A0 00 00 00 41 0F 29 | void (CS::WorldMapViewModel*, float seconds), the menus' step of each frame, map open or not: the graces, the beacons (+300h) and the markers (+340h) as the compass has them; +8h the map's screen while it is open
+kMapModelTicks | 0x7EFBE6 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 8F 58 02 00 00 48 85 C9 74 09 48 8B | in 7EFB80, CSPopupMenu's step: the only call of kMapModelTick
+kBeaconPlace | 0x8878F0 | 0 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 99 00 03 00 00 49 8B F8 | void (CS::WorldMapViewModel*, u8 layer, float2* place): a beacon of the player's, into the first free of the five places in the save's menu part ([GameDataMan+68h]+FF8h) and the model's list; with five there the oldest goes first
+kBeaconTake | 0x887EB0 | 0 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 99 00 03 00 00 48 8B F2 | bool (CS::WorldMapViewModel*, CS::WorldMapMarkerData*): takes this beacon away
+kMapCursorFree | 0x9BE0D0 | 0 | sig: 33 C0 C6 81 14 01 00 00 00 48 89 81 18 01 00 00 88 81 28 01 00 00 48 89 81 40 01 00 00 C3 | void (screen+2DB0h): the cursor of the open map rests on nothing any more (the game does it before it takes away a beacon under it)
+kGraphStandsCall | 0x41DDBD | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 03 0F 57 FF 48 8D | a character's behavior graph is given its step (41DD30, once a frame): the call of kGraphStands
+kGraphStands | 0x417F50 | 0 | sig: E9 ?? ?? ?? ?? CC F9 75 47 40 01 00 00 00 | bool (CSChrBehaviorDebugAnimHelper*: +8 the character): its graph stands still in this frame; yes: the step is 0, the pose and the events of the motion stay
+kResetInput | 0x407730 | 0 | sig: 48 83 EC 28 83 89 00 01 00 00 01 E8 | void (CSChrActionRequestModule*): what the player has pressed ahead is forgotten, as the scripts' ResetInputQueue (act 9101)
+kMapSaveVtable | 0x2AC7348 | 0 | sig: 48 8D 05 ?? ?? ?? ?? 48 89 07 48 8D 5F 10 48 8D 05 ->3 | vtable CS::CSMenuProfileSaveLoad ([GameDataMan+68h]), the map's part of a save among others: slot 3 writes it
+kMapSaveWrite | 0x81B4B0 | 0 | sig: 40 53 48 83 EC 20 48 8B DA 48 8D 51 10 48 8B CB E8 ?? ?? ?? ?? 45 33 C0 | bool (CSMenuProfileSaveLoad*, stream*), slot 3: copies its block (+10h on) into the save; the beacons are the ten entries at +118h {int age, -1 free; float x, z; u8 layer; u8 1}
+kBeaconReached | 0x888532 | 5 | sig: E8 ?? ?? ?? ?? C6 87 C4 03 00 00 01 EB BF | call in 8880E0 (each frame, the map shut): the player has come to this beacon on the map, and it is taken from the list
+kBeaconListTake | 0x87A960 | 0 | sig: 4C 8B DC 55 56 57 48 83 EC 70 49 C7 43 98 FE FF FF FF 49 89 5B 10 48 8B | void (WorldMapMarkerDataList*, WorldMapMarkerData*): takes a beacon or a stamp out of the list and the save
+kHostHasIt | 0x3F3720 | 12 | sig: 40 57 48 83 EC 30 48 8B 01 48 8B F9 C7 44 24 | bool (ChrIns*): an enemy whose NpcParam says isHostSyncChr may be active in this game: yes, but in another's world only with bit 2 of ChrIns+1CCh, which the host's packets 29 (kind 7) and 3A set while it is active there (called twice by 400CF0)
+kGraceSetsTime | 0x60F9C7 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? C6 80 F4 00 00 00 01 80 BB C4 00 00 | call in 60F970 (CSEventWorldAreaTimeCtrl's step ApplyTime, behind a grace's fade): the clock is set to the hour of the menu, or for a rest to what it is (rcx WorldAreaTime, edx, r8d, r9d hour, minute, second)
+kSetWorldTime | 0x6443A0 | 0 | sig: 48 83 EC 28 80 B9 14 01 00 00 00 75 0C E8 | bool (WorldAreaTime*, int hour, int minute, int second): the clock is at this from the next frame on, and the host's packet 53 tells the guests; does nothing in another's world, false while a script holds the clock (+114h)
+kGameSystemCommon | 0xD2C730 | 0 | sig: 40 57 48 83 EC 40 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 8B F9 33 DB 48 89 19 89 59 08 | {row*, int}* ({row*, int}* out): GameSystemCommonParam's row; +5Ch hour, minute, second of the grace's morning, +5Fh noon, +62h nightfall
+kWorldAreaTime | 0x3D70388 | 0 | single: CS::WorldAreaTime | WorldAreaTime*: the clock of the world we are in; null until a world is loaded
+kBidsForget | 0x4D5D50 | 0 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 48 48 89 6C 24 50 48 89 74 24 58 48 8D 71 08 48 | void (a player's list of bids, one of [CSNetChrSync+1398h] or of +1370h): empties it. The game does so before each own round (4E3120); a player's list at the owner of a block is only replaced by their next packet 16, or goes with their character
+kDrawRoom | 0xB1B8EC | 10 | sig: C7 85 D0 00 00 00 00 00 00 0A C7 85 C8 00 | C7 85 D0 00 00 00 imm32: how many bytes the renderer keeps for the data of its draws (constants), 160 MB (0A000000h); written into what it is made with (B1B760), once, before the game has a device
+kDrawTargets | 0xB1B8F6 | 10 | sig: C7 85 C8 00 00 00 00 05 00 00 C7 85 CC 00 | C7 85 C8 00 00 00 imm32: how many views of render targets the renderer can have at once, 1280 (500h); beside kDrawRoom
+kNpcName | 0xD13910 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 8B DA 44 8B CA 33 D2 48 8B F9 44 8D 42 77 E8 | const wchar_t* (MsgRepository*, int id): a character's or a boss's name, from the add-on's tables first; '?NpcName?' when there is none
+kRememberDead | 0x514C40 | 0 | sig: 48 89 5C 24 18 56 48 83 EC 20 80 B9 18 03 00 | void (ChrNonActiveBlockManager*, const u32* block): who is dead in this block, before it goes
+kRememberDeadCall | 0x517F69 | 5 | sig: E8 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 48 8D 4F 10 C6 87 | a block is unloaded (in 517EF0): the call of kRememberDead
+kLayDead | 0x514940 | 0 | sig: 41 56 48 83 EC 40 80 B9 18 03 00 00 00 4C | void (ChrNonActiveBlockManager*, const u32* block): lays the dead of this block that has just been loaded, and forgets them
+kLayDeadCall | 0x517DCE | 5 | sig: E8 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 33 D2 48 8B CF E8 ?? ?? ?? ?? 48 8B 0D | a block's characters are there (in 517B40): the call of kLayDead
+kEmptyDead | 0x515140 | 0 | sig: C6 81 18 03 00 00 00 E9 ?? ?? ?? ?? 90 3C | void (ChrNonActiveBlockManager*): a load: off, and everything forgotten
+kEmptyDeadCall | 0x50C632 | 5 | sig: E8 ?? ?? ?? ?? 33 ED 8B FD 39 AB ?? ?? ?? ?? 7E 22 48 63 | the world goes (in 50C560): the call of kEmptyDead
+kWriteDead | 0xCA4B10 | 6 | sig: 40 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 40 48 89 74 24 58 49 8B F8 | i64 (void* not read, const u32* block, u32* to): packet 43, a block's dead: {u32 size, the list of kLayDeadOf's entries}
+kCharsOfBlock | 0x5096D0 | 0 | sig: 40 53 48 83 EC 20 48 8B DA 0F B6 52 03 E8 ?? ?? ?? ?? 48 8B C8 48 85 C0 74 0F 48 8B 00 48 8B D3 48 83 C4 20 5B 48 FF 60 28 48 83 | WorldBlockChr* (WorldChrMan*, const u32* block): the block's characters, 0 when it is not here; [+100h] they stand
+kLayDeadOf | 0x518400 | 0 | sig: 40 56 57 41 56 48 83 EC 50 48 C7 44 24 40 FE FF FF FF 48 89 5C 24 78 48 89 | void (WorldBlockChr*, const void* entry, i64 size, bool without what they took, bool nothing is left on them): the dead of an entry {CSCB, block, size, room << 14 / count, words}
+kSceneBlackWait | 0x601D20 | 5 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 33 DB 48 8B EA 48 8B | void (CSEventFadeWarpCtrl*, const time*): one frame of the last step of a scripted warp with the look of a rest (EMEVD 2004[74]): keeps the screen black until, if it asked for a reset (+C0h u8), WorldChrMan+1E531h says that the nearest characters are ready, and [+CCh] is over 1 s; no other end
+kShowBossBar | 0x5F58B0 | 0 | sig: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 41 8B F0 48 8B | void (const u32* entity, int slot 0 to 2, int name): raises a boss's bar: writes the name and the character's handle into the slot (CSFeMan+5BF0h, 20h bytes each); nothing when the character is not loaded
+kOrderBossBar | 0x56D9A7 | 5 | sig: E8 ?? ?? ?? ?? EB 08 0F BF C9 E8 ?? ?? ?? ?? 83 FF FF | the scripts' instruction 2003[11], Enabled: call kShowBossBar
+kSetMind | 0x3EE260 | 0 | sig: 48 8B 41 58 80 E2 01 C0 E2 05 80 A0 E8 00 | void (ChrIns*, bool): switches its mind on or off, bit 20h of [[+58h]+E8h] (EMEVD 2004[01] ends here); off, a copy takes neither places nor motions (3C8DB0)
+kBodyContact | 0xC5F17C | 11 | sig: 48 8B 46 18 F6 80 C9 01 00 00 04 74 35 48 | inside 0xC5ED50, a body's contacts (CSChrProxyListener): one with another character that the game does not let through. rsi the listener, +18h whose body; rdi the other; r12 the body; [r13+48h] + r14 * 50h what the contact asks: +0 the way out, +10h its speed (samespot.cpp)
+kTellFlag | 0xCA03D0 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 41 0F B6 D8 48 8B FA 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B D7 | void (void* not read, const u32* flag, bool on): packet 1A, this flag has this value for everybody. What the scripts' 2003[63] and [69] call right behind the setter; 2003[17], the one that rolls, does not
+kFlagTold | 0x56D270 | 5 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 00 00 48 85 C0 75 17 49 8B 90 D0 00 00 00 48 8B 52 10 49 8B 88 C8 00 00 00 E8 ?? ?? ?? ?? 44 8B 60 04 44 | EMEVD 2003[69] Set Network-Connected Event Flag: call kTellFlag, behind the setter
+kRangeTold | 0x56D417 | 5 | sig: E8 ?? ?? ?? ?? FF C3 41 3B DD 0F 86 | EMEVD 2003[63] Batch Set Network-Connected Event Flags: call kTellFlag, behind the setter, for each flag
+kFlagIndex | 0x5D4B90 | 0 | sig: 40 53 48 83 EC 30 41 8B D9 45 8B D0 44 8B | int CSEventFlagMan: (this, flag / 1000000 % 100, flag / 10000 % 100, flag / 1000 % 10): where a block of 1000 flags lies in our own world's store, for flags below 1000000000: below 394Bh the place in the pool (+28h), above it the key in the tree at +188h, -1: no such block. Only reads
+kFlagIndexOfTile | 0x5D4CC0 | 0 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 30 44 8B 74 24 70 | int CSEventFlagMan: (this, flag / 1000000000, flag / 100000000 % 10, flag / 1000000 % 100, flag / 10000 % 100, flag / 1000 % 10): the same for a flag of a tile of the open world. Only reads
+kAiJobStarts | 0x61F2D0 | 8 | sig: 40 55 56 57 48 83 EC 40 48 C7 44 24 28 FE FF FF FF 48 89 5C 24 68 0F 29 74 | void (FieldArea*, FD4Time*): starts the job of all areas' AI (37E3F0) on the game's workers; [FieldArea+4B0h] its event
+kAiJobAwaited | 0x620990 | 6 | sig: 40 53 48 83 EC 20 48 8D 99 B0 04 00 00 83 | void (FieldArea*): task 21 of the next frame, FieldArea_EndWorldAiManager: waits for the job of kAiJobStarts
+kTeamWalk | 0x34F8D0 | 6 | sig: 40 53 56 57 41 56 48 83 EC 38 48 8B 41 40 | void (CSTeamAi*): in the AI job: goes through the area's list of characters whose AI runs here; +10h head {next, prev, ChrIns*}, +18h count
+kTeamAdd | 0x34EA40 | 5 | sig: 48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 48 89 54 24 10 57 48 83 EC 20 32 C0 48 | bool (CSTeamAi*, ChrIns*): puts a character on the list of kTeamWalk (its ComManipulator begins)
+kTeamRemove | 0x34F4E0 | 5 | sig: 48 89 74 24 18 57 48 83 EC 20 48 8B FA 48 8B F1 48 85 D2 0F 84 ?? ?? ?? ?? 48 8B 41 10 | void (CSTeamAi*, ChrIns*): takes a character from the list of kTeamWalk (its ComManipulator ends) and gives the node back
+kTeamEnds | 0x34E830 | 5 | sig: 48 89 4C 24 08 55 56 57 48 83 EC 40 48 C7 44 24 30 FE FF FF FF 48 89 5C 24 70 48 8B D9 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8B 49 28 | void (CSTeamAi*): its destructor: the list goes
+kTeamUpdate | 0x34F5A0 | 6 | sig: 40 53 48 83 EC 30 0F 57 C0 0F 29 74 24 20 | void (CSTeamAi*, float seconds): in the AI job, once a frame: the area's team; calls kTeamAlert when its timer is over and kTeamWalk
+kTeamAlert | 0x34ECE0 | 8 | sig: 48 8B C4 55 41 54 41 55 41 56 41 57 48 8D 68 C8 48 81 EC 10 01 00 00 48 C7 45 B0 FE FF FF FF 48 89 58 08 48 89 | void (CSTeamAi*): from kTeamUpdate: goes through the list too (who tells whom of an enemy)
+kTeamListMake | 0x34F600 | 6 | sig: E8 ?? ?? ?? ?? 48 89 47 08 89 73 20 48 89 73 28 ->1 | node* (list* = CSTeamAi+8, node* next, node* prev): a node {next, prev, ChrIns*}; 0, 0: one that stands for an empty list, its head
+kInvaderSignPlaced | 0x56E380 | 5 | sig: E8 ?? ?? ?? ?? 83 FB FF 41 0F 44 DE 89 5C 24 68 48 8D 54 24 68 48 8B CE E8 ?? ?? ?? ?? 83 FF FF 41 0F 44 FE 89 7C 24 68 48 8D 54 24 68 48 8B CE E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8B 80 D8 00 | EMEVD 2003[25] PlaceNPCSummonSign (in 56CF80): call kPlaceNpcSign; an invader's sign (types 15h to 17h) answers itself at once
+kPlaceNpcSign | 0x60BA50 | 0 | sig: 88 54 24 10 4C 8B DC 57 48 83 EC 60 49 C7 | void ([CSEventMan+60h], u8 sign type, const u32* entity, const u32* region, u32 flag 'is called', u32 the script's map, u32 flag 'has gone', u8 whether the region's rules hold): one of the story's characters leaves a sign there; nothing when it is not loaded, has one already or may not come (6FD3A0)
+kRegionOfEntity | 0x5F07B0 | 0 | sig: 48 8B C1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 07 8B 10 | region* (const u32* entity): the region with this number in the maps' data, null when it is not loaded
+kTellSummonedFell | 0x9FCEA0 | 0 | sig: 48 89 5C 24 08 48 89 54 24 10 57 48 83 EC 40 48 8B 05 | void (party record*, u64 handle, int level, u8 pays): packet 6C to everybody: this summoned character has fallen
+kAreFoes | 0x51B8B0 | 6 | sig: 40 56 48 83 EC 30 48 8B F2 48 85 C9 74 71 48 | bool (ChrIns* a, ChrIns* b): are the two foes, by their teams' relation (kTeamRelations); not of oneself. Asked by the lock-on (7179D6), throws and critical hits, bullets that seek a target, the health bars over foes, the AI's searches. Arxan writes 51B8B0-51B937 anew at run time: hook after dearxan
+kArrivedEndsCall | 0x60C31D | 5 | sig: 48 8B 49 48 48 85 C9 74 05 E8 ?? ?? ?? ?? 48 83 C4 28 +9 | in 60C310 (from OnEnableDraw 59D220, the host's game): call kEndCallOf: a player who came by a sign stands here now, their call goes off the list
+kEndCallOf | 0x6FC5A0 | 0 | sig: 40 53 55 56 48 83 EC 30 48 8B F1 8B CA E8 | void (SosSignMan*, int player number): deletes every call ([man+60h]) whose +68h is that player's number on the server (their data +0Ch); one of the story's characters has 0 there. The sign itself stays
+kSignAway | 0x6FD7C0 | 0 | sig: 89 54 24 10 53 55 41 56 48 83 EC 20 4C 8B | void (SosSignMan*, u32 the sign's number): takes a sign out of the world and off the list ([man+10h]), as when who left it comes
+kTellOwned | 0xCA20E0 | 0 | sig: E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 4C 8D 44 24 30 48 8D 54 24 40 48 8D 4C 24 78 E8 ->1 | (this, const u64* steam id, const u32* block): packet 43 as kTellBlockState sends it, when the block has an owner already: what the host knows of it
+kTellOwnedCall | 0xC97C4A | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8D 55 07 E8 | ... and the block has an owner already: the call of kTellOwned
+kTellHosts | 0xCA2450 | 0 | sig: 40 56 57 41 56 48 83 EC 40 48 C7 44 24 30 FE FF FF FF 48 89 5C 24 60 49 8B F0 | (this, const u64* steam id, const u32* block): packet 43, the rest of it when the block is the host's own
+kTellHostsCall | 0xC97CA3 | 5 | sig: E8 ?? ?? ?? ?? EB 56 48 8B 45 E7 48 39 45 | ... and it is the host: the call of kTellHosts
+kStoryCallAdded | 0x6F8EE3 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 85 C9 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8D 93 34 02 00 | in 6F8DB0 (a sign is answered), for one of the story's characters: call kAddCall
+kAddCall | 0x6FE9D0 | 0 | sig: 40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 80 00 00 00 48 C7 44 24 50 FE FF | bool (SosSignMan*, sign*): writes the call down ([man+60h], entry +1Ch the text of the sign's +34h, +40h entity) and first deletes every call with the same text; a player's text is their Steam id, one of the story's characters has none
+kTagAsks | 0x7790C0 | 5 | sig: E8 ?? ?? ?? ?? 45 0F B6 F6 84 C0 41 BC 00 | a player's tag over their head (7786B0): call kTagMayStand; no: none, and for a foe none in the list at the left either
+kTagMayStand | 0x779820 | 0 | sig: 48 89 6C 24 18 56 41 56 41 57 48 83 EC 30 33 ED 4D | bool (void*, PlayerIns* own, PlayerIns* other): the other has a tag over the head: not for an invader's type nor for a duelist's, and none at all in an invader's own game: those have the bar of a foe (7729A0)
+kFoeBarOf | 0x76EDF0 | 0 | sig: E8 ?? ?? ?? ?? 8B D8 85 C0 78 54 48 8B 0D ->1 | int (CSFeMan*, u64 handle): which of the eight bars over foes is this character's, -1 none. They stand at CSFeMan+59F0h, 40h each: the handle, +34h it is on the screen; a lock-on or a blow gives one for 1.5 s
+kMapMenuVtable | 0x2B32948 | 0 | vt: .?AVWorldMapDialog@CS@@ | CS::WorldMapDialog's vtable: the map. The open dialog is [[kCSMenuMan]+80h]+10h (the start menu's is kPauseMenuVtable), which counts only while kTalkMenuOpen says yes: after it the pointer dangles
+kBagErase | 0x248AD0 | 5 | sig: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 45 0F B6 F1 41 0F B6 E8 8B F2 48 | bool (EquipGameData* [PlayerGameData+2B0h], int place, bool 1, bool 1): this place of the bag and what the quick slots have of it gone, however many; as the game takes one item out of the bag and the box (257940)
+kInventoryErase | 0x24D1E0 | 5 | sig: 48 89 5C 24 20 89 54 24 10 55 56 57 41 56 41 57 | int (EquipInventoryData*, int place, int 1): this place gone, however many; the game itself calls it for the box ([PlayerGameData+8D0h]*)
+# The lock-on of the fallen who watch a teammate (spectate.cpp): the update of the lock-on (717560), and its button in the camera's update (B01800)
+kAskLockPoint | 0x71785B | 5 | sig: E8 ?? ?? ?? ?? 49 8B CF E8 ?? ?? ?? ?? 0F 28 C8 F3 0F | in the update of the lock-on (717560): call kChrLockPoint for our character, where its search for foes begins
+kChrLockPoint | 0x3EE880 | 0 | sig: E8 ?? ?? ?? ?? EB 11 41 0F 28 D0 48 8D 55 ->1 | float* (ChrIns*, float at[4]): the place it looks for foes from, the mount's when it rides
+kAskLockAt | 0x71788A | 5 | sig: E8 ?? ?? ?? ?? F3 0F 10 38 F3 41 0F 58 FA F3 0F | ... a moment later: call kChrStandsAt, for the distance to each foe
+kChrStandsAt | 0x3F0FE0 | 0 | sig: E8 ?? ?? ?? ?? 48 8D 4D E7 E8 ?? ?? ?? ?? 48 8B 08 48 85 ->1 | float* (ChrIns*, float at[4]): where it stands, the mount's place when it rides
+kMarkLockOn | 0x718549 | 5 | sig: E8 ?? ?? ?? ?? 0F 28 07 41 0F 11 87 D0 00 | ... at its end, with a foe locked on: call kSetLocksOn (our character, true)
+kSetLocksOn | 0x3F74E0 | 0 | sig: 88 91 C9 00 00 00 41 B1 01 84 D2 74 22 48 | void (ChrIns*, bool): the character has a foe locked on (chr+C9h): it turns and walks by it
+kAskLockEnds | 0xB01AC2 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 74 41 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? C6 80 31 28 00 | in the camera's update, after the button of the lock-on: call kLockEnds for our character; yes: the lock-on is off
+kLockEnds | 0x3F2EA0 | 0 | sig: 48 8B 41 58 48 8B 88 C8 00 00 00 8B 41 18 C1 E8 03 83 E0 | bool (ChrIns*): its animation ends the lock-on, an action flag of its events ([[chr+58h]+C8h]+18h bit 3)
+kLockTgtMan | 0x3D71298 | 0 | single: CS::LockTgtMan | LockTgtManImp*: +2830h a foe is locked on, +2831h the button's wish
+kGraceTouched | 0x1C9B30 | 0 | sig: 45 33 C0 84 D2 41 8D 50 0A 74 09 45 8D 48 | void (const u32* grace's entity, bool false): what a touch does to a grace in this game alone: its level + 10, at most the full one; makes the entry when there is none. No mark on the map, no packet
+kGraceLevel | 0x1C8FB0 | 0 | sig: 48 89 5C 24 18 56 48 83 EC 30 48 8B F1 33 DB 48 | int (const u32* grace's entity): how it looks in this game, asked for each grace in each frame (5AB1F5): 0 dark, or no entry. A guest's entries are made anew at each load from what the host sent at the join (1C9D10)
+kGraceTouchCall | 0x5AB0B3 | 5 | sig: E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 40 B5 01 48 85 C0 | CSLuaEventConditionBonfire's look at one grace, each frame (5AB070): its call of kGraceTouched, for the grace that this game's player has just touched, in a visit too

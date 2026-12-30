@@ -1,0 +1,621 @@
+# Prepare to Co-op for Elden Ring, de. The form of these files: tools/lang_er.py.
+
+> A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+= Eine Welt nur für deine Steam-Freunde braucht die Freundesliste, und die ist aus (ShowFriends).\nWähle in den Koop-Einstellungen ein Passwort
+
+> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+= Die steam_api64.dll dieses Spiels ist ein Steam-Emulator, nicht der Steam-Client.
+
+> Prepare to Co-op plays online through Steam itself,
+= Prepare to Co-op spielt online über Steam selbst,
+
+> Use the game's own steam_api64.dll to play online.
+= Nutze die steam_api64.dll des Spiels selbst, um online zu spielen.
+
+> connecting...
+= verbindet ...
+
+> your world is open: %d of %d players
+= deine Welt ist offen: %d von %d Spielern
+
+> in another player's world
+= in der Welt eines anderen Spielers
+
+> in {}'s world
+= in der Welt von {}
+
+> invading another world
+= bei der Invasion einer anderen Welt
+
+> none: you are alone in your world
+= keine: du bist allein in deiner Welt
+
+> A / Enter
+= A / Enter
+
+> invader
+= Eindringling
+
+> Lv: %d
+= Stufe: %d
+
+> loading
+= lädt
+
+> fallen
+= gefallen
+
+> %d ms
+= %d ms
+
+> Plays the character {}.\s
+= Spielt den Charakter {}.\s
+
+> Deaths: %d.
+= Tode: %d.
+
+> Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+= Optional. Spieler mit demselben Passwort finden einander. Ohne Passwort kann jeder beitreten: in einer offenen Welt oder im freien Spiel, je nach der Zeile darüber. Drücke A oder Enter, tippe es ein, dann Enter. Vermeide #.
+
+> As host; applies at once. A spirit that is there stays
+= Als Gastgeber; gilt sofort. Ein Geist, der schon da ist, bleibt
+
+> Session
+= Spielsitzung
+
+> Whether you play together with others now, and in whose world.
+= Ob du gerade mit anderen zusammen spielst, und in wessen Welt.
+
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= Öffnet deine Welt. Wer beitreten darf (die Zeilen darunter), kann dann jederzeit hereinkommen, wo immer du bist. Dafür ist kein Gegenstand nötig.
+
+> Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+= Sucht eine Welt, die du betreten darfst, und bringt dich dorthin, in deinem eigenen Körper. Alles, was du dort erlangst, gehört dir.
+
+> A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+= Ein Gast kehrt in die eigene Welt zurück. Ein Gastgeber schließt seine, und alle darin kehren heim.
+
+> Y: Co-op settings
+= Y: Koop-Einstellungen
+
+> Prepare to Co-op Settings
+= Prepare to Co-op: Einstellungen
+
+> 6 (the game's)
+= 6 (wie im Spiel)
+
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+= Freunde / Passwort: deine Steam-Freunde, eingeladene Spieler und, mit gesetztem Passwort (Zeile darunter), jeder, der es hat. Offene Welt: jeder. Beide speichern wie gewohnt.
+
+> Spirit ashes
+= Geisterasche
+
+> As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+= Als Gastgeber: Du und jeder deiner Gäste könnt an einem Wiedergeburtsdenkmal Geister aus Asche herbeirufen. Aus: In deiner Welt kann es niemand. Bist du Gast, gilt die Einstellung des Gastgebers.
+
+> Travel light
+= Reiselicht
+
+> Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+= Wo ein anderer Spieler nach einer Reise erscheint, siehst du das goldene Licht einer Herbeirufung und hörst ihren Klang, und ein kurzes dort, wo er verschwunden ist. Aus: keins von beiden. Deine eigenen Reisen haben es nie.
+
+> Applies at once, on your screen only
+= Gilt sofort, nur auf deinem Bildschirm
+
+> Players
+= Spieler
+
+> {} has invaded!
+= {} ist eingefallen!
+
+> You join when the fight is over
+= Du trittst bei, wenn der Kampf vorbei ist
+
+> {} travels to {}
+= {} reist nach: {}
+
+> {} has lit a site of grace
+= {} hat einen Ort der Gnade entzündet
+
+> {} has lit a site of grace: {}
+= {} hat einen Ort der Gnade entzündet: {}
+
+> {} has lit a site of grace: {}. You can travel there from the map
+= {} hat einen Ort der Gnade entzündet: {}. Du kannst von der Karte aus dorthin reisen
+
+> {} travels to another site of grace
+= {} reist zu einem anderen Ort der Gnade
+
+> {} travels to {}. Open the map to follow
+= {} reist nach: {}. Öffne die Karte, um zu folgen
+
+> {} is following you to {}
+= {} folgt dir nach: {}
+
+> {} is now near {}
+= {} ist jetzt in der Nähe von: {}
+
+> {} is now somewhere else
+= {} ist jetzt an einem anderen Ort
+
+> {} is coming to you
+= {} kommt zu dir
+
+> Looking for a world to join...
+= Suche eine Welt für den Beitritt ...
+
+> Looking for a world to invade...
+= Suche eine Welt für eine Invasion ...
+
+> Invading another world...
+= Invasion einer anderen Welt ...
+
+> Invaded another world! Defeat the players near you
+= Invasion einer anderen Welt! Besiege die Spieler in deiner Nähe
+
+> Looking for another player to hunt...
+= Suche nach einem anderen Spieler für die Jagd ...
+
+> There is nobody else to hunt right now
+= Gerade gibt es niemand anderen zu jagen
+
+> In one minute the host's party may rest at a site of grace to send you home
+= In einer Minute kann die Gruppe des Gastgebers an einem Ort der Gnade rasten, um dich heimzuschicken
+
+> The host's party may now rest at a site of grace to send you home
+= Die Gruppe des Gastgebers kann nun an einem Ort der Gnade rasten, um dich heimzuschicken
+
+> You may now rest at a site of grace, while out of combat, to end the invasion
+= Du kannst nun außerhalb des Kampfes an einem Ort der Gnade rasten, um die Invasion zu beenden
+
+> The rest sends the invaders home
+= Die Rast schickt die Eindringlinge heim
+
+> The host's party rested at a site of grace. Returning to your world...
+= Die Gruppe des Gastgebers hat an einem Ort der Gnade gerastet. Rückkehr in deine Welt ...
+
+> The Memory of Grace sends the invaders home
+= Die Erinnerung der Gnade schickt die Eindringlinge heim
+
+> The Memory of Grace was used in this world. Returning to your world...
+= Die Erinnerung der Gnade wurde in dieser Welt benutzt. Rückkehr in deine Welt ...
+
+> The players here are in a boss fight. Returning to your world...
+= Die Spieler hier sind in einem Bosskampf. Rückkehr in deine Welt ...
+
+> Close your world for everybody?\nAll other players return to their own worlds.
+= Deine Welt für alle schließen?\nAlle anderen Spieler kehren in ihre eigenen Welten zurück.
+
+> Friendly fire is on in this fight
+= In diesem Kampf treffen eure Angriffe auch Verbündete
+
+> {} goes into a fight, and you with them
+= {} zieht in einen Kampf, und du gehst mit
+
+> {} goes into a fight, but you are too far away to come along
+= {} zieht in einen Kampf, aber du bist zu weit weg, um mitzugehen
+
+> {} goes into a fight, but the game does not let you come along
+= {} zieht in einen Kampf, aber das Spiel lässt dich nicht mitgehen
+
+> {} goes into a fight, but you are busy and stay behind
+= {} zieht in einen Kampf, aber du bist beschäftigt und bleibst zurück
+
+> {} is too far away to come along
+= {} ist zu weit weg, um mitzugehen
+
+> The game does not let {} come along
+= Das Spiel lässt {} nicht mitgehen
+
+> {} is busy and stays behind
+= {} ist beschäftigt und bleibt zurück
+
+> YOUR TEAM DIED
+= EUER TEAM IST GESTORBEN
+
+> . Download the new version from GitHub:
+= . Lade die neue Version von GitHub herunter:
+
+> Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+= Unten stehen deine Steam-Freunde, die gerade mit dieser Mod spielen. Wähle einen, dessen Welt offen ist, um ohne Passwort beizutreten, oder einen, der in keiner Welt ist, um ihn einzuladen.\s
+
+> They see that you play, whether your world is open, how many are in it and your last site of grace.
+= Sie sehen, dass du spielst, ob deine Welt offen ist, wie viele in ihr sind und deinen letzten Ort der Gnade.
+
+> They see that you play and whether your world is open, nothing more.
+= Sie sehen, dass du spielst und ob deine Welt offen ist, sonst nichts.
+
+> %d of %d players
+= %d von %d Spielern
+
+> invites you
+= lädt dich ein
+
+> their world is open
+= die Welt ist offen
+
+> their world is full
+= die Welt ist voll
+
+> This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+= Dieser Freund hat dich in die eigene Welt eingeladen. Mit A oder Enter trittst du ihr jetzt bei, in deinem eigenen Körper. Ein Passwort ist nicht nötig.
+
+> This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+= Die Welt dieses Freundes ist offen. Mit A oder Enter trittst du ihr jetzt bei, in deinem eigenen Körper. Ein Passwort ist nicht nötig.
+
+> A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= Mit A oder Enter öffnest du deine Welt und lädst diesen Freund dorthin ein. Sein Spiel meldet es ihm sofort, und er tritt über die eigenen Koop-Einstellungen ohne Passwort bei.
+
+> To join this friend, leave the session you are in first.
+= Um diesem Freund beizutreten, verlasse erst die Spielsitzung, in der du bist.
+
+> This friend's world holds no more players at the moment.
+= Die Welt dieses Freundes fasst im Moment keine weiteren Spieler.
+
+> This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+= Die Welt dieses Freundes lässt nur Spieler mit ihrem Passwort herein. Frag danach, oder bitte um eine Einladung oder darum, "Freunde treten ohne Passwort bei" einzuschalten.
+
+> This friend is in the world of another player. Only the friends of that world's host come in without its password.
+= Dieser Freund ist in der Welt eines anderen Spielers. Nur die Freunde ihres Gastgebers kommen dort ohne Passwort herein.
+
+> This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+= Dieser Freund hat Prepare to Co-op {}, das nicht mit deinem zusammen spielt. Beide Spiele brauchen dieselbe Version.
+
+> This friend is playing in their own world.
+= Dieser Freund spielt in der eigenen Welt.
+
+> Last grace:\s
+= Letzter Ort der Gnade:\s
+
+> \srunes left)
+= \sRunen übrig)
+
+> In a boss fight: you cannot go to them now
+= In einem Bosskampf: Du kannst jetzt nicht dorthin
+
+> Loading: you cannot go to them now
+= Lädt gerade: Du kannst jetzt nicht dorthin
+
+> Fallen: you cannot go to them now
+= Gefallen: Du kannst jetzt nicht dorthin
+
+> A boss fight is going on there: you cannot go there now
+= Dort läuft ein Bosskampf: Du kannst jetzt nicht dorthin
+
+> A summon sign cannot be placed here
+= Hier kann kein Rufzeichen hinterlassen werden
+
+> 60 (the game's)
+= 60 (wie im Spiel)
+
+> Your display's fastest
+= Höchste deines Bildschirms
+
+> 60 Hz (the game's)
+= 60 Hz (wie im Spiel)
+
+> In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+= Im Vollbild: wie oft dein Bildschirm ein neues Bild zeigt. Von sich aus schaltet das Spiel jeden Bildschirm auf 60 Hz.
+
+> Applies when the game next goes to fullscreen
+= Gilt, sobald das Spiel das nächste Mal ins Vollbild geht
+
+> Vertical sync
+= Vertikale Synchronisation
+
+> On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+= Ein: Jedes Bild wartet auf den Bildschirm, damit keines zerrissen wird. Aus: kein Warten, und mehr Bilder, als der Bildschirm zeigt.
+
+> Faster loads
+= Schnelleres Laden
+
+> On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+= Ein: Ladebildschirme enden früher. Dahinter lädt das Spiel mit voller Geschwindigkeit, auch wenn dein PC beschäftigt ist.
+
+> Field of view
+= Sichtfeld
+
+> How wide the camera sees, in percent of the game's own.
+= Wie weit die Kamera sieht, in Prozent des Werts im Spiel.
+
+> Game speed
+= Spielgeschwindigkeit
+
+> How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+= Wie schnell das Spiel läuft, in Prozent. Nur solange du allein spielst: In einer Spielsitzung ist es immer die des Spiels.
+
+> Hearth Bell
+= Herdglocke
+
+> A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+= Eine Bronzeglocke, die nie ganz erkaltet. Einst hing sie an einem Ort der Gnade, damit Verirrte seine Wärme finden. Noch immer glimmt Glut in ihr.\n\nErstellt beim Läuten eine Koop-Spielsitzung. Spieler mit deinem Passwort können dann jederzeit deiner Welt beitreten, wo immer du bist.
+
+> Pilgrim's Lantern
+= Pilgerlaterne
+
+> An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+= Eine Eisenlaterne einsamer Pilger. Die fahle Flamme darin neigt sich dem Klang einer Herdglocke zu, wie fern sie auch sei.\n\nErhebe sie, um der Welt eines Spielers beizutreten, der dein Passwort teilt. Du reist in deinem eigenen Körper und behältst alles, was du erlangst.
+
+> Vesper Crystal
+= Vesperkristall
+
+> A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+= Ein dunkler Kristall, in Trauertuch gehüllt. In ihm ist das letzte Licht des Tages gefangen.\n\nGäste und Eindringlinge kehren damit heim. Ein Gastgeber löst damit die Spielsitzung auf, doch nicht, ehe ein Eindringling drei Minuten in der Welt war.
+
+> The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+= Die Totenglocke läutet für jene, die die Gnade verlassen hat. Ihr leises Klingen schenkt Trost und Nähe zu denen, nach denen wir uns am meisten sehnen. Die Glocke will deinen Wunsch erfüllen, doch nicht ohne Preis.\n\nIhr Läuten aber trägt weit, und nicht jedes Ohr, das es hört, gehört einem Freund.\n\nRuft dich in einer Koop-Spielsitzung an die Seite eines anderen oder zu dessen Rufzeichen. Doch musste es so kommen?
+
+> Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+= Blasser Speckstein, mit der Schnur der Totenglocke umwunden und mit Federn von ihrem Schweif behängt.\n\nHinterlässt in einer Koop-Spielsitzung ein Rufzeichen, wo du stehst. Ein Verbündeter, der die Totenglocke läutet, kann dorthin kommen statt an deine Seite. Nur ein Zeichen bleibt; ein neues ersetzt das letzte.\n\nWer Wacht hält, den findet die Glocke, doch ein Zeichen kann nicht wählen, wer ihm antwortet.
+
+> Baleful Eye Orb
+= Unheilvoller Augapfel
+
+> This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+= Dieses Auge schloss sich nie. Es weint Blut um jede Welt, die es je erblickt hat.\n\nErmöglicht die Invasion einer Koop-Spielsitzung, die Eindringlinge willkommen heißt.\n\nEin Gastgeber, der ihn benutzt, führt die ganze Gruppe in eine andere Welt und kehrt danach mit ihr zurück.
+
+> A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= Eine blutrote Blume, die in ihrem Träger wurzelt und von ihm zehrt.\n\nMit jedem Tod erblüht eine und schmälert die maximalen LP des Trägers. Sie welken, wenn jemand an einem Ort der Gnade rastet oder die ganze Gruppe gefallen ist.
+
+> A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= Eine blutrote Blume, die von jedem Tod in der Welt trinkt, in der sie wächst.\n\nMit jedem Tod erblüht eine für alle in der Spielsitzung, und die Feinde der Welt werden zäher. Sie welken, wenn jemand an einem Ort der Gnade rastet oder die ganze Gruppe gefallen ist.
+
+> Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+= In Prepare to Co-op ohne Verwendung: Herdglocke und Pilgerlaterne treten an seine Stelle.
+
+> Not used in Prepare to Co-op.
+= In Prepare to Co-op ohne Verwendung.
+
+> In a session it takes only you, and only when you could travel by the map: not in a fight.
+= In einer Spielsitzung bringt dieser Gegenstand nur dich fort, und nur, wenn du auch über die Karte reisen könntest: nicht im Kampf.
+
+> Cannot be used in a session. Play alone to use it.
+= In einer Spielsitzung nicht verwendbar. Spiele allein, um diesen Gegenstand zu verwenden.
+
+> No sessions found with your password. It must be the same in both games, letter for letter
+= Keine Spielsitzung mit deinem Passwort gefunden. Es muss in beiden Spielen gleich sein, Buchstabe für Buchstabe
+
+> {}'s world has another password than yours
+= Die Welt von {} hat ein anderes Passwort als deines
+
+> {}'s game has another version or other mods. To play together, both games need the same
+= Das Spiel von {} hat eine andere Version oder andere Mods. Für gemeinsames Spiel brauchen beide Spiele dasselbe
+
+> {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+= {} hat Shadow of the Erdtree und du nicht. Für gemeinsames Spiel brauchen beide Spiele dasselbe
+
+> You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+= Du hast Shadow of the Erdtree und {} nicht. Für gemeinsames Spiel brauchen beide Spiele dasselbe
+
+> The game is not ready to play together yet. Try again in a moment
+= Das Spiel ist noch nicht bereit für gemeinsames Spiel. Versuche es gleich noch einmal
+
+> Your level is too high for that world: it takes invaders up to level {}
+= Deine Stufe ist zu hoch für jene Welt: Sie nimmt Eindringlinge bis Stufe {} auf
+
+> Your level is too high for the worlds open now: they take invaders up to level {}
+= Deine Stufe ist zu hoch für die jetzt offenen Welten: Sie nehmen Eindringlinge bis Stufe {} auf
+
+# Over the lines shared with the other editions: Elden Ring's own words, or a shorter text.
+
+> 's summon sign
+= \s(Rufzeichen)
+
+> The summon sign is gone
+= Das Rufzeichen ist verschwunden
+
+> The Death Knell cannot find the summon sign
+= Die Totenglocke findet das Rufzeichen nicht
+
+> Summon sign placed: the others' Death Knell can bring them here
+= Rufzeichen hinterlassen: Die Totenglocke der anderen kann sie hierher bringen
+
+> Leave a sign for the Death Knell
+= Hinterlässt ein Rufzeichen für die Totenglocke
+
+> 72 Hz
+= 72 Hz
+
+> 80 Hz
+= 80 Hz
+
+> 90 Hz
+= 90 Hz
+
+> What you lost on earlier visits is back in your inventory
+= Was du bei früheren Besuchen verloren hast, ist wieder in deinem Inventar
+
+> Name, level, ping, lerp
+= Name, Stufe, Ping, Lerp
+
+> Names of other players
+= Namen anderer Spieler
+
+> What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+= Was neben dem Namen eines anderen Spielers steht, über seinem Kopf und in der Liste links. Lerp: wie weit hinter dem neuesten Stand dein Spiel seine Figur zeichnet.
+
+> deaths: %d
+= Tode: %d
+
+> lerp %d ms
+= Lerp %d ms
+
+> 15 a second (the game's)
+= 15 pro Sekunde (wie im Spiel)
+
+> Your Crimson Blossoms have withered
+= Deine Karmesinblüten sind verwelkt
+
+> Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+= Jeder deiner Tode in einer Spielsitzung senkt deine maximalen TP um ein Zehntel, höchstens fünfmal, bis jemand an einem Ort der Gnade rastet.
+
+> For you only; applies at once
+= Nur für dich; gilt sofort
+
+> As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+= Als Gastgeber: Andere dürfen in deine Welt eindringen. Nur das hier entscheidet: Weder ein Passwort noch eine Welt nur für Freunde hält sie fern. Aus: Niemand dringt bei dir ein. Das Freie Spiel steht Eindringlingen immer offen.
+
+> No free play world is open. Use it again to open one
+= Keine Welt des Freien Spiels ist offen. Benutze sie erneut, um eine zu öffnen
+
+> The free play world is full. Use it again to open another
+= Die Welt des Freien Spiels ist voll. Benutze sie erneut, um eine weitere zu öffnen
+
+> Free play: nothing done here is saved. The Vesper Crystal leaves
+= Freies Spiel: Nichts, was hier geschieht, wird gespeichert. Der Vesperkristall führt hinaus
+
+> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+= Freies Spiel: Nichts wird gespeichert. Der Vesperkristall führt zum Titelbildschirm
+
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+= Dieser Freund ist in der Welt des Freien Spiels, in der nichts gespeichert wird. Um auch dorthin zu gehen, stelle "Wer beitreten darf" auf Freies Spiel und benutze die Pilgerlaterne.
+
+> The free play world has room for 64 players. Restart the game once to join it
+= Die Welt des Freien Spiels hat Platz für 64 Spieler. Starte das Spiel einmal neu, um beizutreten
+
+> {} is too far away from this sign
+= {} ist zu weit weg von diesem Rufzeichen
+
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+= Wer gerade mit Prepare to Co-op spielt, laut Aktivitätsseite (zors.dev/ptc/er). Nur Zahlen: keine Namen.
+
+> The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+= Das ganze Bild in einem Browser über dem Spiel: die Welten, ihre Gebiete und Stufen und die Invasionen. Die Adresse ist zors.dev/ptc/er.
+
+> Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= Spieler in den gerade offenen Welten: %d. Welten: %d%.0s (%d offen, %d Freies Spiel, %d mit Passwort). Eindringlinge: %d. Bosskämpfe: %d. Stand: %02d:%02d.
+
+> Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+= Welten ohne Passwort: Jeder darf beitreten, und dein Fortschritt wird gespeichert. Stelle "Wer beitreten darf" auf Offene Welt und eröffne dann eine Sitzung oder tritt einer bei.
+
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+= Die eine Welt ohne Passwort mit festen Regeln und Platz für 64: Jeder darf beitreten, und nichts, was du dort tust, wird gespeichert. Stelle "Wer beitreten darf" auf Freies Spiel und tritt dann einer Sitzung bei.
+
+> {} fights elsewhere and will be back
+= {} kämpft anderswo und kommt zurück
+
+> {} is back from that fight
+= {} ist von diesem Kampf zurück
+
+> While your world is open to invaders, you and your co-op players have +50 item discovery.
+= Solange deine Welt für Eindringlinge offen ist, habt du und deine Koop-Spieler +50 Objektentdeckung.
+
+> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+= Deine Welt ist offen für Mitstreiter und Eindringlinge: +50 Objektentdeckung für dich und deine Gruppe
+
+> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+= Deine Welt ist nur für Mitstreiter offen. Lass Eindringlinge zu für +50 Objektentdeckung für dich und deine Gruppe
+
+> This world is open to invaders: you have +50 item discovery here
+= Diese Welt ist für Eindringlinge offen: Du hast hier +50 Objektentdeckung
+
+> This world is closed to invaders: no item discovery bonus here
+= Diese Welt ist für Eindringlinge geschlossen: hier kein Bonus auf Objektentdeckung
+
+> Free play: everyone here has +300 item discovery
+= Freies Spiel: Jeder hier hat +300 Objektentdeckung
+
+> {} is fighting a boss: {}. Nobody can rest until it is decided
+= {} kämpft gegen einen Boss: {}. Bis zur Entscheidung kann niemand rasten
+
+> {} is fighting a boss: nobody can rest until it is decided
+= {} kämpft gegen einen Boss: Bis zur Entscheidung kann niemand rasten
+
+> Invaders' level
+= Stufe der Eindringlinge
+
+> How far above your world's strongest co-op player an invader's level may be.
+= Wie weit die Stufe eines Eindringlings über dem stärksten Koop-Spieler deiner Welt liegen darf.
+
+> For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+= Für einen siegreichen Eindringling ein Runenbogen je besiegtem Koop-Spieler. Für dich und deine Koop-Spieler ein Runenbogen je gefallenem Eindringling. Jeder Spieler stellt das für sich ein.
+
+> your lost runes halved (
+= deine verlorenen Runen halbiert (
+
+> Your friend {} has a world open to you
+= Dein Freund {} hat eine Welt, die dir offensteht
+
+> {} of your friends have worlds open to you
+= {} deiner Freunde haben Welten, die dir offenstehen
+
+> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+= Offene Welten (wird gespeichert): {} offen, {} Spieler. Benutze die Pilgerlaterne zum Beitritt
+
+> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+= Offene Welten (wird gespeichert): keine offen. Öffne deine mit der Herdglocke
+
+> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+= Freies Spiel: {} Spieler sind in der Welt des Freien Spiels. Benutze die Pilgerlaterne zum Beitritt
+
+> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+= Freies Spiel: 1 Spieler ist in der Welt des Freien Spiels. Benutze die Pilgerlaterne zum Beitritt
+
+> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+= Freies Spiel: Keine Welt des Freien Spiels ist offen. Benutze die Pilgerlaterne, um eine zu öffnen
+
+> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+= Passwort-Welten: {} offen, {} Spieler. "Wer beitreten darf" auf Freunde / Passwort stellen
+
+> with others. A / Enter: join them
+= bei anderen. A / Enter: beitreten
+
+> This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+= Dieser Freund ist in der Welt eines anderen Spielers, der die Freunde aller dort einlässt. A oder Enter: dieser Welt jetzt beitreten, im eigenen Körper. Ein Passwort ist nicht nötig.
+
+> A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+= Ein in bleiche Haut gebundenes Buch, das sich warm anfühlt. Noch nie fanden zwei Leser darin dieselben Worte.\n\nDer Gastgeber einer Koop-Spielsitzung blättert darin, um zu ändern, was unter Verbündeten gilt: Sie können einander nicht verletzen, sie können es, der Gastgeber steht gegen die Gäste, oder jeder gegen jeden.\n\nIm Freien Spiel hebt es deine Hand zum Duell und senkt sie wieder. Zwei mit erhobener Hand können einander verletzen.
+
+> In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+= In Prepare to Co-op lockt der Gastgeber einer Spielsitzung damit Eindringlinge an und beendet dies mit erneutem Gebrauch. Sie finden die Welt öfter und dürfen nach einer Invasion sofort wiederkommen.
+
+> The world {} is in lets in only its host's own friends and players with its password
+= Die Welt, in der {} ist, lässt nur Freunde ihres Gastgebers und Spieler mit ihrem Passwort ein
+
+> Beware! A band of {} invaders is breaking into this world!
+= Vorsicht! Eine Schar von {} Eindringlingen bricht in diese Welt ein!
+
+> Another invader is in this world. Mind your blows: you can harm each other
+= Ein weiterer Eindringling ist in dieser Welt. Gib acht: Ihr könnt einander verletzen
+
+> {} other invaders are in this world. Mind your blows: you can harm each other
+= {} weitere Eindringlinge sind in dieser Welt. Gib acht: Ihr könnt einander verletzen
+
+> Rune Arcs from golden-eyed enemies
+= Runenbögen von Gegnern mit goldenen Augen
+
+> On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+= Ein: Ein Gegner, dessen Augen golden leuchten, kann auch einen Runenbogen fallen lassen. Die Chance ist 50 % bei 100 Entdeckung und steigt mit ihr.
+
+> Bring your characters along?
+= Deine Charaktere mitnehmen?
+
+> Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+= Charaktere, mit denen du im Koop spielst, liegen in einem eigenen Spielstand, und den gibt es noch nicht. Er kann als Kopie eines deiner Spielstände beginnen, mit allen Charakteren darin. Der kopierte Spielstand bleibt, wie er ist.
+
+> The copy could not be made, and nothing was changed. The log says why.
+= Die Kopie ist nicht gelungen, und nichts wurde geändert. Der Grund steht im Log.
+
+> Copy my normal characters
+= Meine normalen Charaktere kopieren
+
+> No normal save was found.
+= Kein normaler Spielstand gefunden.
+
+> The normal save cannot be used: it is damaged, or another program holds it.
+= Der normale Spielstand kann nicht verwendet werden: Er ist beschädigt, oder ein anderes Programm hält ihn offen.
+
+> Copy my Seamless Co-op characters
+= Meine Charaktere aus Seamless Co-op kopieren
+
+> No Seamless Co-op save was found.
+= Kein Spielstand von Seamless Co-op gefunden.
+
+> The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+= Der Spielstand von Seamless Co-op kann nicht verwendet werden: Er ist beschädigt, oder ein anderes Programm hält ihn offen.
+
+> Start fresh
+= Neu anfangen
+
+> This question comes back only when there is no Prepare to Co-op save ({}).
+= Diese Frage kommt nur wieder, wenn es keinen Spielstand von Prepare to Co-op gibt ({}).

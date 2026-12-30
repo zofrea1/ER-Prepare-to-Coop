@@ -1,0 +1,787 @@
+# The texts that only Elden Ring shows (tools/lang_er.py extract). Not a translation: the list the translation files
+# are checked against. Those it shares with the other editions are in ../strings.txt.
+
+# src/shared/importbox.cpp
+> Bring your characters along?
+= Bring your characters along?
+
+# src/shared/importbox.cpp
+> Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+= Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+
+# src/shared/importbox.cpp
+> The copy could not be made, and nothing was changed. The log says why.
+= The copy could not be made, and nothing was changed. The log says why.
+
+# src/shared/importbox.cpp
+> Copy my normal characters
+= Copy my normal characters
+
+# src/shared/importbox.cpp
+> No normal save was found.
+= No normal save was found.
+
+# src/shared/importbox.cpp
+> The normal save cannot be used: it is damaged, or another program holds it.
+= The normal save cannot be used: it is damaged, or another program holds it.
+
+# src/shared/importbox.cpp
+> Copy my Seamless Co-op characters
+= Copy my Seamless Co-op characters
+
+# src/shared/importbox.cpp
+> No Seamless Co-op save was found.
+= No Seamless Co-op save was found.
+
+# src/shared/importbox.cpp
+> The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+= The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+
+# src/shared/importbox.cpp
+> Start fresh
+= Start fresh
+
+# src/shared/importbox.cpp
+> This question comes back only when there is no Prepare to Co-op save ({}).
+= This question comes back only when there is no Prepare to Co-op save ({}).
+
+# src/er/coop/coop.cpp
+> A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+= A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+
+# src/er/coop/coop.cpp
+> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+= This game's steam_api64.dll is a Steam emulator, not the Steam client.
+
+# src/er/coop/coop.cpp
+> Prepare to Co-op plays online through Steam itself,
+= Prepare to Co-op plays online through Steam itself,
+
+# src/er/coop/coop.cpp
+> Use the game's own steam_api64.dll to play online.
+= Use the game's own steam_api64.dll to play online.
+
+# src/er/coop/coopmenu.cpp
+> connecting...
+= connecting...
+
+# src/er/coop/coopmenu.cpp
+> your world is open: %d of %d players
+= your world is open: %d of %d players
+
+# src/er/coop/coopmenu.cpp, src/er/coop/friends.cpp
+> in another player's world
+= in another player's world
+
+# src/er/coop/coopmenu.cpp
+> in {}'s world
+= in {}'s world
+
+# src/er/coop/coopmenu.cpp
+> invading another world
+= invading another world
+
+# src/er/coop/coopmenu.cpp
+> none: you are alone in your world
+= none: you are alone in your world
+
+# src/er/coop/coopmenu.cpp
+> A / Enter
+= A / Enter
+
+# src/er/coop/coopmenu.cpp
+> invader
+= invader
+
+# src/er/coop/coopmenu.cpp, src/er/coop/nameplate.cpp
+> Lv: %d
+= Lv: %d
+
+# src/er/coop/coopmenu.cpp
+> loading
+= loading
+
+# src/er/coop/coopmenu.cpp
+> fallen
+= fallen
+
+# src/er/coop/coopmenu.cpp, src/er/coop/nameplate.cpp
+> %d ms
+= %d ms
+
+# src/er/coop/coopmenu.cpp
+> Plays the character {}.\s
+= Plays the character {}.\s
+
+# src/er/coop/coopmenu.cpp
+> Deaths: %d.
+= Deaths: %d.
+
+# src/er/coop/coopmenu.cpp
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+= Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+
+# src/er/coop/coopmenu.cpp
+> The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+= The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+
+# src/er/coop/coopmenu.cpp
+> Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+= Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+
+# src/er/coop/coopmenu.cpp
+> As host; applies at once. A spirit that is there stays
+= As host; applies at once. A spirit that is there stays
+
+# src/er/coop/coopmenu.cpp
+> For you only; applies at once
+= For you only; applies at once
+
+# src/er/coop/coopmenu.cpp
+> Applies at once, on your screen only
+= Applies at once, on your screen only
+
+# src/er/coop/coopmenu.cpp
+> Session
+= Session
+
+# src/er/coop/coopmenu.cpp
+> Whether you play together with others now, and in whose world.
+= Whether you play together with others now, and in whose world.
+
+# src/er/coop/coopmenu.cpp
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+
+# src/er/coop/coopmenu.cpp
+> Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+= Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+
+# src/er/coop/coopmenu.cpp
+> A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+= A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+
+# src/er/coop/coopmenu.cpp
+> Y: Co-op settings
+= Y: Co-op settings
+
+# src/er/coop/coopmenu.cpp
+> Prepare to Co-op Settings
+= Prepare to Co-op Settings
+
+# src/er/coop/coopmenu.cpp
+> 6 (the game's)
+= 6 (the game's)
+
+# src/er/coop/coopmenu.cpp
+> Name, level, ping, lerp
+= Name, level, ping, lerp
+
+# src/er/coop/coopmenu.cpp
+> 15 a second (the game's)
+= 15 a second (the game's)
+
+# src/er/coop/coopmenu.cpp
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+= Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+
+# src/er/coop/coopmenu.cpp
+> As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+= As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+
+# src/er/coop/coopmenu.cpp
+> Invaders' level
+= Invaders' level
+
+# src/er/coop/coopmenu.cpp
+> How far above your world's strongest co-op player an invader's level may be.
+= How far above your world's strongest co-op player an invader's level may be.
+
+# src/er/coop/coopmenu.cpp
+> For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+= For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+
+# src/er/coop/coopmenu.cpp
+> Spirit ashes
+= Spirit ashes
+
+# src/er/coop/coopmenu.cpp
+> As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+= As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+
+# src/er/coop/coopmenu.cpp
+> Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+= Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+
+# src/er/coop/coopmenu.cpp
+> Travel light
+= Travel light
+
+# src/er/coop/coopmenu.cpp
+> Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+= Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+
+# src/er/coop/coopmenu.cpp
+> Names of other players
+= Names of other players
+
+# src/er/coop/coopmenu.cpp
+> What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+= What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+
+# src/er/coop/mapscreen.cpp
+> Players
+= Players
+
+# src/er/coop/session.cpp
+> Looking for a world to join...
+= Looking for a world to join...
+
+# src/er/coop/session.cpp
+> Free play: everyone here has +300 item discovery
+= Free play: everyone here has +300 item discovery
+
+# src/er/coop/session.cpp
+> {} has invaded!
+= {} has invaded!
+
+# src/er/coop/session.cpp
+> No free play world is open. Use it again to open one
+= No free play world is open. Use it again to open one
+
+# src/er/coop/session.cpp
+> The free play world is full. Use it again to open another
+= The free play world is full. Use it again to open another
+
+# src/er/coop/session.cpp
+> The free play world has room for 64 players. Restart the game once to join it
+= The free play world has room for 64 players. Restart the game once to join it
+
+# src/er/coop/session.cpp
+> Free play: nothing done here is saved. The Vesper Crystal leaves
+= Free play: nothing done here is saved. The Vesper Crystal leaves
+
+# src/er/coop/session.cpp
+> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+= Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+
+# src/er/coop/session.cpp
+> Beware! A band of {} invaders is breaking into this world!
+= Beware! A band of {} invaders is breaking into this world!
+
+# src/er/coop/session.cpp
+> Another invader is in this world. Mind your blows: you can harm each other
+= Another invader is in this world. Mind your blows: you can harm each other
+
+# src/er/coop/session.cpp
+> {} other invaders are in this world. Mind your blows: you can harm each other
+= {} other invaders are in this world. Mind your blows: you can harm each other
+
+# src/er/coop/session.cpp
+> You join when the fight is over
+= You join when the fight is over
+
+# src/er/coop/session.cpp
+> {} travels to {}
+= {} travels to {}
+
+# src/er/coop/session.cpp
+> {} travels to another site of grace
+= {} travels to another site of grace
+
+# src/er/coop/session.cpp
+> {} travels to {}. Open the map to follow
+= {} travels to {}. Open the map to follow
+
+# src/er/coop/session.cpp
+> {} is following you to {}
+= {} is following you to {}
+
+# src/er/coop/session.cpp
+> {} is now near {}
+= {} is now near {}
+
+# src/er/coop/session.cpp
+> {} is now somewhere else
+= {} is now somewhere else
+
+# src/er/coop/session.cpp
+> {} is coming to you
+= {} is coming to you
+
+# src/er/coop/session.cpp
+> {} fights elsewhere and will be back
+= {} fights elsewhere and will be back
+
+# src/er/coop/session.cpp
+> {} is back from that fight
+= {} is back from that fight
+
+# src/er/coop/session.cpp
+> Looking for a world to invade...
+= Looking for a world to invade...
+
+# src/er/coop/session.cpp
+> Invading another world...
+= Invading another world...
+
+# src/er/coop/session.cpp
+> Invaded another world! Defeat the players near you
+= Invaded another world! Defeat the players near you
+
+# src/er/coop/session.cpp
+> Looking for another player to hunt...
+= Looking for another player to hunt...
+
+# src/er/coop/session.cpp
+> There is nobody else to hunt right now
+= There is nobody else to hunt right now
+
+# src/er/coop/session.cpp
+> In one minute the host's party may rest at a site of grace to send you home
+= In one minute the host's party may rest at a site of grace to send you home
+
+# src/er/coop/session.cpp
+> The host's party may now rest at a site of grace to send you home
+= The host's party may now rest at a site of grace to send you home
+
+# src/er/coop/session.cpp
+> You may now rest at a site of grace, while out of combat, to end the invasion
+= You may now rest at a site of grace, while out of combat, to end the invasion
+
+# src/er/coop/session.cpp
+> The rest sends the invaders home
+= The rest sends the invaders home
+
+# src/er/coop/session.cpp
+> The host's party rested at a site of grace. Returning to your world...
+= The host's party rested at a site of grace. Returning to your world...
+
+# src/er/coop/session.cpp
+> The Memory of Grace sends the invaders home
+= The Memory of Grace sends the invaders home
+
+# src/er/coop/session.cpp
+> The Memory of Grace was used in this world. Returning to your world...
+= The Memory of Grace was used in this world. Returning to your world...
+
+# src/er/coop/session.cpp
+> The players here are in a boss fight. Returning to your world...
+= The players here are in a boss fight. Returning to your world...
+
+# src/er/coop/team.cpp
+> {} is fighting a boss: nobody can rest until it is decided
+= {} is fighting a boss: nobody can rest until it is decided
+
+# src/er/coop/team.cpp
+> {} is fighting a boss: {}. Nobody can rest until it is decided
+= {} is fighting a boss: {}. Nobody can rest until it is decided
+
+# src/er/coop/severer.cpp
+> Close your world for everybody?\nAll other players return to their own worlds.
+= Close your world for everybody?\nAll other players return to their own worlds.
+
+# src/er/coop/signfight.cpp
+> Friendly fire is on in this fight
+= Friendly fire is on in this fight
+
+# src/er/coop/signfight.cpp, src/er/coop/helpsigns.cpp
+> {} is too far away from this sign
+= {} is too far away from this sign
+
+# src/er/coop/signfight.cpp
+> The game does not let {} come along
+= The game does not let {} come along
+
+# src/er/coop/signfight.cpp
+> {} goes into a fight, and you with them
+= {} goes into a fight, and you with them
+
+# src/er/coop/signfight.cpp
+> {} goes into a fight, but you are too far away to come along
+= {} goes into a fight, but you are too far away to come along
+
+# src/er/coop/signfight.cpp
+> {} goes into a fight, but the game does not let you come along
+= {} goes into a fight, but the game does not let you come along
+
+# src/er/coop/signfight.cpp
+> {} goes into a fight, but you are busy and stay behind
+= {} goes into a fight, but you are busy and stay behind
+
+# src/er/coop/signfight.cpp
+> {} is too far away to come along
+= {} is too far away to come along
+
+# src/er/coop/signfight.cpp
+> {} is busy and stays behind
+= {} is busy and stays behind
+
+# src/er/coop/deathtext.cpp
+> YOUR TEAM DIED
+= YOUR TEAM DIED
+
+# src/er/coop/updates.cpp
+> . Download the new version from GitHub:
+= . Download the new version from GitHub:
+
+# src/er/coop/activity.cpp
+> Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+
+# src/er/coop/activity.cpp
+> Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+= Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+
+# src/er/coop/activity.cpp
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+= The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+
+# src/er/coop/friends.cpp
+> Your friend {} has a world open to you
+= Your friend {} has a world open to you
+
+# src/er/coop/friends.cpp
+> {} of your friends have worlds open to you
+= {} of your friends have worlds open to you
+
+# src/er/coop/friends.cpp
+> Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+= Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+
+# src/er/coop/friends.cpp
+> They see that you play, whether your world is open, how many are in it and your last site of grace.
+= They see that you play, whether your world is open, how many are in it and your last site of grace.
+
+# src/er/coop/friends.cpp
+> They see that you play and whether your world is open, nothing more.
+= They see that you play and whether your world is open, nothing more.
+
+# src/er/coop/friends.cpp
+> %d of %d players
+= %d of %d players
+
+# src/er/coop/friends.cpp
+> with others. A / Enter: join them
+= with others. A / Enter: join them
+
+# src/er/coop/friends.cpp
+> invites you
+= invites you
+
+# src/er/coop/friends.cpp
+> their world is open
+= their world is open
+
+# src/er/coop/friends.cpp
+> their world is full
+= their world is full
+
+# src/er/coop/friends.cpp
+> This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+= This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+
+# src/er/coop/friends.cpp
+> This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+= This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+
+# src/er/coop/friends.cpp
+> This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+= This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+
+# src/er/coop/friends.cpp
+> A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+
+# src/er/coop/friends.cpp
+> To join this friend, leave the session you are in first.
+= To join this friend, leave the session you are in first.
+
+# src/er/coop/friends.cpp
+> This friend's world holds no more players at the moment.
+= This friend's world holds no more players at the moment.
+
+# src/er/coop/friends.cpp
+> This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+= This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+
+# src/er/coop/friends.cpp
+> This friend is in the world of another player. Only the friends of that world's host come in without its password.
+= This friend is in the world of another player. Only the friends of that world's host come in without its password.
+
+# src/er/coop/friends.cpp
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+= This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+
+# src/er/coop/friends.cpp
+> This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+= This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+
+# src/er/coop/friends.cpp
+> This friend is playing in their own world.
+= This friend is playing in their own world.
+
+# src/er/coop/friends.cpp, src/er/coop/knell.cpp
+> Last grace:\s
+= Last grace:\s
+
+# src/er/coop/knell.cpp
+> your lost runes halved (
+= your lost runes halved (
+
+# src/er/coop/knell.cpp
+> \srunes left)
+= \srunes left)
+
+# src/er/coop/knell.cpp
+> In a boss fight: you cannot go to them now
+= In a boss fight: you cannot go to them now
+
+# src/er/coop/knell.cpp
+> Loading: you cannot go to them now
+= Loading: you cannot go to them now
+
+# src/er/coop/knell.cpp
+> Fallen: you cannot go to them now
+= Fallen: you cannot go to them now
+
+# src/er/coop/knell.cpp
+> A boss fight is going on there: you cannot go there now
+= A boss fight is going on there: you cannot go there now
+
+# src/er/coop/lostkeys.cpp
+> What you lost on earlier visits is back in your inventory
+= What you lost on earlier visits is back in your inventory
+
+# src/er/coop/signs.cpp
+> A summon sign cannot be placed here
+= A summon sign cannot be placed here
+
+# src/er/coop/nameplate.cpp
+> deaths: %d
+= deaths: %d
+
+# src/er/coop/nameplate.cpp
+> lerp %d ms
+= lerp %d ms
+
+# src/er/coop/blossoms.cpp
+> Your Crimson Blossoms have withered
+= Your Crimson Blossoms have withered
+
+# src/er/coop/gracelit.cpp
+> {} has lit a site of grace
+= {} has lit a site of grace
+
+# src/er/coop/gracelit.cpp
+> {} has lit a site of grace: {}
+= {} has lit a site of grace: {}
+
+# src/er/coop/gracelit.cpp
+> {} has lit a site of grace: {}. You can travel there from the map
+= {} has lit a site of grace: {}. You can travel there from the map
+
+# fps-unlock-er/src/er/framerate.cpp
+> 60 (the game's)
+= 60 (the game's)
+
+# fps-unlock-er/src/er/framerate.cpp
+> Your display's fastest
+= Your display's fastest
+
+# fps-unlock-er/src/er/framerate.cpp
+> 60 Hz (the game's)
+= 60 Hz (the game's)
+
+# fps-unlock-er/src/er/framerate.cpp
+> 72 Hz
+= 72 Hz
+
+# fps-unlock-er/src/er/framerate.cpp
+> 80 Hz
+= 80 Hz
+
+# fps-unlock-er/src/er/framerate.cpp
+> 90 Hz
+= 90 Hz
+
+# fps-unlock-er/src/er/framerate.cpp
+> In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+= In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+
+# fps-unlock-er/src/er/framerate.cpp
+> Applies when the game next goes to fullscreen
+= Applies when the game next goes to fullscreen
+
+# fps-unlock-er/src/er/framerate.cpp
+> Vertical sync
+= Vertical sync
+
+# fps-unlock-er/src/er/framerate.cpp
+> On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+= On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+
+# fps-unlock-er/src/er/framerate.cpp
+> Faster loads
+= Faster loads
+
+# fps-unlock-er/src/er/framerate.cpp
+> On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+= On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+
+# fps-unlock-er/src/er/framerate.cpp
+> Field of view
+= Field of view
+
+# fps-unlock-er/src/er/framerate.cpp
+> How wide the camera sees, in percent of the game's own.
+= How wide the camera sees, in percent of the game's own.
+
+# fps-unlock-er/src/er/framerate.cpp
+> Game speed
+= Game speed
+
+# fps-unlock-er/src/er/framerate.cpp
+> Rune Arcs from golden-eyed enemies
+= Rune Arcs from golden-eyed enemies
+
+# fps-unlock-er/src/er/framerate.cpp
+> On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+= On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+
+# src/er/product.h
+> How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+= How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+
+# src/er/coop/itemrows.h
+> Hearth Bell
+= Hearth Bell
+
+# src/er/coop/itemrows.h
+> A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+= A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+
+# src/er/coop/itemrows.h
+> Pilgrim's Lantern
+= Pilgrim's Lantern
+
+# src/er/coop/itemrows.h
+> An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+= An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+
+# src/er/coop/itemrows.h
+> Vesper Crystal
+= Vesper Crystal
+
+# src/er/coop/itemrows.h
+> A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+= A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+
+# src/er/coop/itemrows.h
+> The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+= The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+
+# src/er/coop/itemrows.h
+> Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+= Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+
+# src/er/coop/itemrows.h
+> Baleful Eye Orb
+= Baleful Eye Orb
+
+# src/er/coop/itemrows.h
+> This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+= This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+
+# src/er/coop/itemrows.h
+> A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+= A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+
+# src/er/coop/itemrows.h
+> A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+
+# src/er/coop/itemrows.h
+> A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+
+# src/er/coop/itemrows.h
+> Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+= Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+
+# src/er/coop/itemrows.h
+> Not used in Prepare to Co-op.
+= Not used in Prepare to Co-op.
+
+# src/er/coop/itemrows.h
+> In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+= In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+
+# src/er/coop/itemrows.h
+> In a session it takes only you, and only when you could travel by the map: not in a fight.
+= In a session it takes only you, and only when you could travel by the map: not in a fight.
+
+# src/er/coop/itemrows.h
+> Cannot be used in a session. Play alone to use it.
+= Cannot be used in a session. Play alone to use it.
+
+# src/er/coop/openworlds.h
+> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+= Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+
+# src/er/coop/openworlds.h
+> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+= Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+
+# src/er/coop/openworlds.h
+> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+= Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+
+# src/er/coop/openworlds.h
+> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+= Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+
+# src/er/coop/openworlds.h
+> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+= Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+
+# src/er/coop/openworlds.h
+> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+= Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+
+# src/er/coop/refusals.h
+> No sessions found with your password. It must be the same in both games, letter for letter
+= No sessions found with your password. It must be the same in both games, letter for letter
+
+# src/er/coop/refusals.h
+> The world {} is in lets in only its host's own friends and players with its password
+= The world {} is in lets in only its host's own friends and players with its password
+
+# src/er/coop/refusals.h
+> {}'s world has another password than yours
+= {}'s world has another password than yours
+
+# src/er/coop/refusals.h
+> {}'s game has another version or other mods. To play together, both games need the same
+= {}'s game has another version or other mods. To play together, both games need the same
+
+# src/er/coop/refusals.h
+> {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+= {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+
+# src/er/coop/refusals.h
+> You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+= You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+
+# src/er/coop/refusals.h
+> The game is not ready to play together yet. Try again in a moment
+= The game is not ready to play together yet. Try again in a moment
+
+# src/er/coop/refusals.h
+> Your level is too high for that world: it takes invaders up to level {}
+= Your level is too high for that world: it takes invaders up to level {}
+
+# src/er/coop/refusals.h
+> Your level is too high for the worlds open now: they take invaders up to level {}
+= Your level is too high for the worlds open now: they take invaders up to level {}
+

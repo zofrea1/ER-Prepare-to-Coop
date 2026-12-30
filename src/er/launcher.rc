@@ -1,0 +1,36 @@
+// Resources of Prepare to Co-op's Elden Ring PrepareToCoop-ER.exe. build_er.bat compiles this from the repository root.
+#include <winver.h>
+#include "er_version.h"
+#include "ptc_build.h"  // build\er\obj: PTC_VERSION_NUMS from er_version.h, PTC_COMMIT
+
+// The Hearth Bell; tools/build_launcher_icon.py makes it. The first icon of the file is the one Windows shows.
+1 ICON "src/er/launcher.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION PTC_VERSION_NUMS
+PRODUCTVERSION PTC_VERSION_NUMS
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "zofrea1"
+            VALUE "FileDescription", "Prepare to Co-op Edition for Elden Ring: the launcher"
+            VALUE "FileVersion", PTC_ER_VERSION
+            VALUE "InternalName", "Prepare-to-Coop-ER"
+            VALUE "LegalCopyright", "Copyright (C) 2026 zofrea1. GPL-3.0-or-later."
+            VALUE "OriginalFilename", "PrepareToCoop-ER.exe"
+            VALUE "ProductName", "Prepare to Co-op Edition (Elden Ring)"
+            VALUE "ProductVersion", PTC_ER_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

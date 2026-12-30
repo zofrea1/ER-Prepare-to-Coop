@@ -1,0 +1,654 @@
+# Prepare to Co-op for Elden Ring, zh-CN. The form of these files: tools/lang_er.py.
+
+> A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+= 仅限 Steam 好友的世界需要好友列表，但该功能已关闭 (ShowFriends)。\n请在合作设定中设置暗号
+
+> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+= 此游戏的 steam_api64.dll 是 Steam 模拟器，而非 Steam 客户端。
+
+> Prepare to Co-op plays online through Steam itself,
+= Prepare to Co-op 通过 Steam 本身进行联机，
+
+> Use the game's own steam_api64.dll to play online.
+= 请使用游戏本身的 steam_api64.dll 进行联机。
+
+> connecting...
+= 连接中……
+
+> your world is open: %d of %d players
+= 您的世界已开放：%d / %d 人
+
+> in another player's world
+= 身处其他玩家的世界
+
+> in {}'s world
+= 身处 {} 的世界
+
+> invading another world
+= 正在入侵另一个世界
+
+> none: you are alone in your world
+= 无：您独自在自己的世界
+
+> A / Enter
+= A / Enter
+
+> invader
+= 入侵者
+
+> Lv: %d
+= 等级：%d
+
+> loading
+= 读取中
+
+> fallen
+= 已倒下
+
+> %d ms
+= %d 毫秒
+
+> Plays the character {}.\s
+= 使用角色 {}。
+
+> Deaths: %d.
+= 死亡 %d 次。
+
+> Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+= 可选。暗号相同的玩家可以找到彼此。不设暗号则任何人都可加入：公开世界还是自由游玩，由上一行决定。按 A 或 Enter，输入暗号后再按 Enter。请勿使用 #。
+
+> As host; applies at once. A spirit that is there stays
+= 身为世界主人时有效；立即生效。已召唤的灵魂会留下
+
+> Session
+= 联机
+
+> Whether you play together with others now, and in whose world.
+= 您目前是否与他人一同游玩，以及身处谁的世界。
+
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= 开放您的世界。无论您身在何处，可加入的对象（见下方各行）随时都能进入。无需使用道具。
+
+> Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+= 寻找您可以进入的世界，并以自己的肉身前往。您在那里所得之物尽归己有。
+
+> A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+= 访客会返回自己的世界。世界主人会关闭其世界，身处其中的所有人都会返回原来的世界。
+
+> Y: Co-op settings
+= Y：合作设定
+
+> Prepare to Co-op Settings
+= Prepare to Co-op 设定
+
+> 6 (the game's)
+= 6（游戏原版）
+
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+= 好友 / 暗号：您的 Steam 好友、您邀请的玩家，以及设置暗号（见下一行）时拥有该暗号的任何玩家。公开世界：任何人。两者均照常保存。
+
+> Spirit ashes
+= 骨灰
+
+> As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+= 身为世界主人时：您与每位访客都可在还魂碑附近使用骨灰召唤灵魂。关闭：您的世界中无人可以召唤。身为访客时，以世界主人的设定为准。
+
+> Travel light
+= 传送之光
+
+> Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+= 其他玩家传送后出现之处，您会看见召唤的金色光芒并听见其声音；其离开之处则有短暂的光芒。关闭：两者皆无。您自己的传送不会出现此效果。
+
+> Applies at once, on your screen only
+= 立即生效，仅影响您的画面
+
+> Players
+= 玩家
+
+> {} has invaded!
+= 遭到 {} 入侵！
+
+> You join when the fight is over
+= 战斗结束后您便会加入
+
+> {} travels to {}
+= {} 已传送至：{}
+
+> {} has lit a site of grace
+= {} 点亮了一处赐福
+
+> {} has lit a site of grace: {}
+= {} 点亮了赐福：{}
+
+> {} has lit a site of grace: {}. You can travel there from the map
+= {} 点亮了赐福：{}。可从地图前往
+
+> {} travels to another site of grace
+= {} 已传送至另一处赐福
+
+> {} travels to {}. Open the map to follow
+= {} 已传送至：{}。打开地图即可跟随
+
+> {} is following you to {}
+= {} 正在跟随您前往：{}
+
+> {} is now near {}
+= {} 现在位于附近：{}
+
+> {} is now somewhere else
+= {} 现在位于别处
+
+> {} is coming to you
+= {} 正在前往您身边
+
+> Looking for a world to join...
+= 正在搜寻可加入的世界……
+
+> Looking for a world to invade...
+= 正在搜寻可入侵的世界……
+
+> Invading another world...
+= 正在入侵另一个世界……
+
+> Invaded another world! Defeat the players near you
+= 已入侵另一个世界！请打倒您附近的玩家
+
+> Looking for another player to hunt...
+= 正在寻找另一名可追猎的玩家……
+
+> There is nobody else to hunt right now
+= 目前没有其他可追猎的玩家
+
+> In one minute the host's party may rest at a site of grace to send you home
+= 一分钟后，世界主人的队伍便可在赐福休息，将您遣返
+
+> The host's party may now rest at a site of grace to send you home
+= 世界主人的队伍现在可在赐福休息，将您遣返
+
+> You may now rest at a site of grace, while out of combat, to end the invasion
+= 现在可在脱离战斗时于赐福休息，以结束入侵
+
+> The rest sends the invaders home
+= 休息已将入侵者遣返到原来的世界
+
+> The host's party rested at a site of grace. Returning to your world...
+= 世界主人的队伍已在赐福休息，将返回原来的世界
+
+> The Memory of Grace sends the invaders home
+= 赐福记忆已将入侵者遣返到原来的世界
+
+> The Memory of Grace was used in this world. Returning to your world...
+= 这个世界使用了赐福记忆，将返回原来的世界
+
+> The players here are in a boss fight. Returning to your world...
+= 这里的玩家正在进行头目战，将返回原来的世界
+
+> Close your world for everybody?\nAll other players return to their own worlds.
+= 要对所有人关闭您的世界吗？\n其他玩家将全部返回各自的世界。
+
+> Friendly fire is on in this fight
+= 这场战斗中，攻击也会伤害同伴
+
+> {} goes into a fight, and you with them
+= {} 前往战斗，您也将一同前往
+
+> {} goes into a fight, but you are too far away to come along
+= {} 前往战斗，但您距离太远，无法一同前往
+
+> {} goes into a fight, but the game does not let you come along
+= {} 前往战斗，但游戏不允许您一同前往
+
+> {} goes into a fight, but you are busy and stay behind
+= {} 前往战斗，但您正忙，将留在原地
+
+> {} is too far away to come along
+= {} 距离太远，无法一同前往
+
+> The game does not let {} come along
+= 游戏不允许 {} 一同前往
+
+> {} is busy and stays behind
+= {} 正忙，将留在原地
+
+> YOUR TEAM DIED
+= YOUR TEAM DIED
+
+> . Download the new version from GitHub:
+= 。请从 GitHub 下载新版本：
+
+> Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+= 使用此模组游玩中的 Steam 好友列于下方。选择世界已开放的好友即可免暗号加入，选择不在任何世界的好友即可邀请。
+
+> They see that you play, whether your world is open, how many are in it and your last site of grace.
+= 对方能看到您是否在游玩、世界是否开放、其中人数与您最后的赐福。
+
+> They see that you play and whether your world is open, nothing more.
+= 对方只能看到您是否在游玩，以及世界是否开放。
+
+> %d of %d players
+= %d / %d 人
+
+> invites you
+= 邀请您
+
+> their world is open
+= 世界已开放
+
+> their world is full
+= 世界已满
+
+> This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+= 这位好友邀请您前往其世界。按 A 或 Enter 即可立即以自己的肉身加入。无需暗号。
+
+> This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+= 这位好友的世界已开放。按 A 或 Enter 即可立即以自己的肉身加入。无需暗号。
+
+> A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= 按 A 或 Enter 即可开放您的世界，并邀请这位好友前来。对方的游戏会立即通知对方，对方可从自己的合作设定加入，无需暗号。
+
+> To join this friend, leave the session you are in first.
+= 若要加入这位好友，请先离开您当前的联机。
+
+> This friend's world holds no more players at the moment.
+= 这位好友的世界目前无法再容纳更多玩家。
+
+> This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+= 这位好友的世界只接纳拥有其暗号的玩家。请询问暗号，或请对方邀请您，或请其开启“好友无需暗号即可加入”。
+
+> This friend is in the world of another player. Only the friends of that world's host come in without its password.
+= 这位好友身处其他玩家的世界。只有那个世界主人的好友才能免暗号进入。
+
+> This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+= 这位好友的 Prepare to Co-op 为 {}，无法与您的版本一同游玩。双方的游戏需要相同版本。
+
+> This friend is playing in their own world.
+= 这位好友正在自己的世界中游玩。
+
+> Last grace:\s
+= 最后的赐福：
+
+> \srunes left)
+= \s卢恩)
+
+> In a boss fight: you cannot go to them now
+= 正在进行头目战：您目前无法前往
+
+> Loading: you cannot go to them now
+= 读取中：您目前无法前往
+
+> Fallen: you cannot go to them now
+= 已倒下：您目前无法前往
+
+> A boss fight is going on there: you cannot go there now
+= 该处正在进行头目战：您目前无法前往
+
+> A summon sign cannot be placed here
+= 无法在此留下召唤记号
+
+> 60 (the game's)
+= 60（游戏原版）
+
+> Your display's fastest
+= 显示器的最高值
+
+> 60 Hz (the game's)
+= 60 Hz（游戏原版）
+
+> In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+= 全屏时：显示器每秒更新画面的次数。游戏本身总会将显示器切换为 60 Hz。
+
+> Applies when the game next goes to fullscreen
+= 游戏下次进入全屏时生效
+
+> Vertical sync
+= 垂直同步
+
+> On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+= 开启：每一帧都会等待显示器，因此画面不会撕裂。关闭：不等待，绘制的帧数会多于显示器所能显示的。
+
+> Faster loads
+= 加快读取
+
+> On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+= 开启：读取画面会更早结束。即使电脑繁忙，游戏也会在读取画面背后全速读取。
+
+> Field of view
+= 视野
+
+> How wide the camera sees, in percent of the game's own.
+= 镜头可见范围的广度，以游戏原本数值的百分比表示。
+
+> Game speed
+= 游戏速度
+
+> How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+= 游戏进行的速度，以百分比表示。仅在您独自游玩时有效：联机时始终为游戏原本的速度。
+
+> Hearth Bell
+= 炉火之钟
+
+> A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+= 一口永不完全冷却的青铜钟。\n曾悬于赐福之旁，让迷途之人寻得温暖。\n钟内的余火至今未熄。\n\n敲响后可建立合作联机。\n拥有相同暗号的玩家，\n无论您身在何处，\n随时都能加入您的世界。
+
+> Pilgrim's Lantern
+= 朝圣者提灯
+
+> An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+= 独行朝圣者所持的铁制提灯。\n无论多远，炉火之钟一响，\n灯中苍白的火焰便会朝那钟声倾斜。\n\n举起后可加入拥有相同暗号的玩家的世界。\n您将以自己的肉身前往，\n所得之物尽归己有。
+
+> Vesper Crystal
+= 晚祷水晶
+
+> A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+= 以丧布包裹的暗色水晶，\n封存着一日最后的光。\n\n访客或入侵者使用后可返回原来的世界。\n世界主人使用后可解散联机，\n但须待入侵者进入世界满三分钟之后。
+
+> The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+= 丧钟为失去赐福之人而鸣。\n那微弱的钟声，为我们带来慰藉，\n也拉近我们与最思念之人的距离。\n钟渴望回应您的心愿，但并非没有代价。\n\n然而钟声传得很远，\n听见它的未必都是朋友。\n\n在合作联机中使用，\n可将自己召唤至某人身边，\n或其留下的召唤记号处。\n但事情非得如此不可吗？
+
+> Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+= 以丧钟的绳索缠绕的苍白蜡石，\n挂着钟尾的羽毛。\n\n在合作联机中使用，\n可在所站之处留下记号。\n敲响丧钟的同伴可前往该处，\n而非前往您的身边。\n只能保留一个记号，新的会取代旧的。\n\n守望之人会被钟声寻得，\n但记号无法选择回应它的人。
+
+> Baleful Eye Orb
+= 凶兆眼眸宝珠
+
+> This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+= 从未闭合的眼眸。\n它为每一个注视过的世界流下血泪。\n\n使用后可入侵\n接纳入侵者的合作联机。\n\n世界主人使用时，将率领全队\n前往另一个世界，事后一同返回。
+
+> A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= 扎根于持有者身上，\n以其为食的血红花朵。\n\n每死亡一次便绽放一朵，\n削减持有者的血量上限。\n有人在赐福休息，或全队皆倒下时，\n花朵便会凋谢。
+
+> A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= 血红的花朵，\n吸饮其所生长的世界中的每一次死亡。\n\n每有一人死亡，联机中的所有人\n便各绽放一朵，世界中的敌人也更加强韧。\n有人在赐福休息，或全队皆倒下时，\n花朵便会凋谢。
+
+> Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+= 在 Prepare to Co-op 中不使用。\n由炉火之钟与朝圣者提灯取代。
+
+> Not used in Prepare to Co-op.
+= 在 Prepare to Co-op 中不使用。
+
+> In a session it takes only you, and only when you could travel by the map: not in a fight.
+= 联机时只会传送您自己，且仅限能以地图传送的时候：战斗中无法使用。
+
+> Cannot be used in a session. Play alone to use it.
+= 联机时无法使用。请在独自游玩时使用。
+
+> No sessions found with your password. It must be the same in both games, letter for letter
+= 找不到使用您暗号的联机。双方游戏的暗号必须一字不差
+
+> {}'s world has another password than yours
+= {} 的世界的暗号与您的不同
+
+> {}'s game has another version or other mods. To play together, both games need the same
+= {} 的游戏版本或模组不同。若要一同游玩，双方的游戏必须相同
+
+> {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+= {} 拥有 Shadow of the Erdtree，而您没有。若要一同游玩，双方的游戏必须相同
+
+> You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+= 您拥有 Shadow of the Erdtree，而 {} 没有。若要一同游玩，双方的游戏必须相同
+
+> The game is not ready to play together yet. Try again in a moment
+= 游戏尚未准备好一同游玩。请稍后再试一次
+
+> Your level is too high for that world: it takes invaders up to level {}
+= 您的等级对那个世界而言过高：它只接纳等级 {} 以下的入侵者
+
+> Your level is too high for the worlds open now: they take invaders up to level {}
+= 您的等级对目前开放的世界而言过高：它们只接纳等级 {} 以下的入侵者
+
+# Over the lines shared with the other editions: Elden Ring's own words, or a shorter text.
+
+> Your world is open to co-operators and invaders
+= 您的世界已对合作者与入侵者开放
+
+> This world is open to invaders
+= 这个世界对入侵者开放
+
+> Invasion success! Returning to your world
+= 入侵成功！将返回原来的世界
+
+> Invasion failed... Returning to your world
+= 入侵失败……将返回原来的世界
+
+> Not while an invader is in your world
+= 有入侵者在您的世界时无法使用
+
+> You cannot invade from your world right now
+= 目前无法从您的世界出发入侵
+
+> Invade a co-operative session
+= 入侵合作联机
+
+> Failed to find session to invade
+= 找不到可入侵的联机
+
+> Use a lower-level character to invade that world
+= 请使用等级较低的角色入侵那个世界
+
+> Use a lower-level character to invade these worlds
+= 请使用等级较低的角色入侵这些世界
+
+> That world was invaded recently. Invaders can enter again in {}
+= 那个世界不久前才遭到入侵。{} 后入侵者才能再次进入
+
+> That world takes no invaders right now
+= 那个世界目前不接纳入侵者
+
+> invaded recently
+= 不久前遭入侵
+
+> closed to invaders
+= 不对入侵者开放
+
+> No world can take an invader right now: {}
+= 目前没有世界能接纳入侵者：{}
+
+> The next one takes invaders again in {}
+= 最快的一个将在 {} 后再次接纳入侵者
+
+> 72 Hz
+= 72 Hz
+
+> 80 Hz
+= 80 Hz
+
+> 90 Hz
+= 90 Hz
+
+> What you lost on earlier visits is back in your inventory
+= 先前造访时失去的物品已回到置物包
+
+> Name, level, ping, lerp
+= 名字、等级、延迟、插值
+
+> Names of other players
+= 其他玩家的名字
+
+> What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+= 其他玩家名字旁显示的内容，位于其头顶和左侧列表中。插值：您的游戏绘制其角色时比最新一次更新落后多少。
+
+> deaths: %d
+= 死亡：%d
+
+> lerp %d ms
+= 插值 %d 毫秒
+
+> 15 a second (the game's)
+= 每秒 15 次（游戏原版）
+
+> Your Crimson Blossoms have withered
+= 您的绯红之花已凋谢
+
+> Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+= 联机中您每死亡一次，血量上限便降低十分之一，最多五次，直到有人在赐福休息为止。
+
+> For you only; applies at once
+= 仅对您生效；立即应用
+
+> As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+= 身为世界主人时：其他玩家可以入侵您的世界。仅由此项决定：暗号或仅限好友的世界都无法阻止入侵。关闭：无人入侵。自由游玩始终允许入侵。
+
+> No free play world is open. Use it again to open one
+= 目前没有开放的自由游玩世界。再次使用即可开放一个
+
+> The free play world is full. Use it again to open another
+= 自由游玩世界已满。再次使用即可另开一个
+
+> Free play: nothing done here is saved. The Vesper Crystal leaves
+= 自由游玩：在此所做的一切都不会保存。使用晚祷水晶可离开
+
+> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+= 自由游玩：不会保存任何内容。使用晚祷水晶可返回标题画面
+
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+= 这位好友身处自由游玩世界，其中不会保存任何内容。若也想前往，请将“谁可以加入”设为“自由游玩”，再使用朝圣者提灯。
+
+> The free play world has room for 64 players. Restart the game once to join it
+= 自由游玩世界可容纳64名玩家。请重新启动一次游戏以加入
+
+> {} is too far away from this sign
+= {} 距离此召唤记号太远
+
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+= 当前使用 Prepare to Co-op 游玩的玩家，数据来自动态页面 (zors.dev/ptc/er)。仅显示人数，不显示名字。
+
+> The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+= 在游戏上方的浏览器中查看全貌：各个世界及其所在区域与等级，以及入侵情况。网址为 zors.dev/ptc/er。
+
+> Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= 当前开放的世界中的玩家：%d 人。世界：%d 个%.0s（公开 %d 个，自由游玩 %d 个，设有暗号 %d 个）。入侵者：%d。头目战：%d。读取于 %02d:%02d。
+
+> Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+= 不设暗号的世界：任何人都能加入，进度照常保存。将“谁可以加入”设为“公开世界”，然后创建或加入联机。
+
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+= 唯一一个不设暗号、规则固定的世界，可容纳 64 人：任何人都能加入，在其中所做的一切都不会保存。将“谁可以加入”设为“自由游玩”，然后加入联机。
+
+> {} fights elsewhere and will be back
+= {}正在别处战斗，之后会回来
+
+> {} is back from that fight
+= {}已从那场战斗中回来
+
+> While your world is open to invaders, you and your co-op players have +50 item discovery.
+= 您的世界对入侵者开放期间，您与合作玩家的观察力 +50。
+
+> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+= 您的世界已对合作者与入侵者开放：您与队伍的观察力 +50
+
+> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+= 您的世界仅对合作者开放。允许入侵者进入，您与队伍的观察力即可 +50
+
+> This world is open to invaders: you have +50 item discovery here
+= 这个世界对入侵者开放：您在此处的观察力 +50
+
+> This world is closed to invaders: no item discovery bonus here
+= 这个世界不对入侵者开放：此处没有观察力加成
+
+> Free play: everyone here has +300 item discovery
+= 自由游玩：此处所有人的观察力 +300
+
+> {} is fighting a boss: {}. Nobody can rest until it is decided
+= {} 正在与头目交战：{}。分出胜负前任何人都无法休息
+
+> {} is fighting a boss: nobody can rest until it is decided
+= {} 正在与头目交战：分出胜负前任何人都无法休息
+
+> Invaders' level
+= 入侵者的等级
+
+> How far above your world's strongest co-op player an invader's level may be.
+= 入侵者的等级最多可比您的世界中最强的合作玩家高出多少。
+
+> For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+= 入侵者获胜时，每击败一名合作玩家可得到一个卢恩弯弧。每有一名入侵者倒下，您与合作玩家各得到一个卢恩弯弧。每位玩家各自设定。
+
+> your lost runes halved (
+= 失去的卢恩减半 (剩余\s
+
+> Your friend {} has a world open to you
+= 您的好友 {} 有可供您加入的世界
+
+> {} of your friends have worlds open to you
+= 您有 {} 位好友的世界可供加入
+
+> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+= 公开世界（保存进度）：开放中 {} 个，游玩中 {} 人。使用朝圣者提灯即可加入
+
+> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+= 公开世界（保存进度）：目前没有开放的世界。使用炉火之钟即可开放自己的世界
+
+> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+= 自由游玩：自由游玩世界中有 {} 名玩家。使用朝圣者提灯即可加入
+
+> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+= 自由游玩：自由游玩世界中有 1 名玩家。使用朝圣者提灯即可加入
+
+> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+= 自由游玩：目前没有开放的自由游玩世界。使用朝圣者提灯即可开放一个
+
+> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+= 暗号世界：开放 {} 个，游玩 {} 人。将“谁可以加入”设为“好友 / 暗号”即可加入
+
+> with others. A / Enter: join them
+= 与其他玩家同在。A / Enter：加入他们
+
+> This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+= 这位好友正在另一名玩家的世界里，该世界允许在场所有人的好友进入。A 或 Enter：以自己的身体立即加入该世界。无需暗号。
+
+> A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+= 以苍白皮革装订的书，触手微温。\n从未有两名读者在其中读到相同的字句。\n\n合作联机的世界主人翻动书页，\n便可更改同伴之间的规则：\n彼此不可伤害、彼此可以伤害、\n世界主人对抗客人，或所有人互相为敌。\n\n在自由游玩中，使用后举手接受决斗，\n再次使用则放下。\n举手的两人可以互相伤害。
+
+> In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+= 在 Prepare to Co-op 中，联机的世界主人使用后可挑衅侵入者前来，再次使用则停止。侵入者将更容易找到这个世界，且侵入结束后可立即再次前来。
+
+> The world {} is in lets in only its host's own friends and players with its password
+= {} 所在的世界只允许该世界主人的好友和知道暗号的玩家进入
+
+> Beware! A band of {} invaders is breaking into this world!
+= 当心！一伙共 {} 名侵入者正在闯入这个世界！
+
+> Another invader is in this world. Mind your blows: you can harm each other
+= 这个世界里还有另一名入侵者。出手请当心：你们会伤到彼此
+
+> {} other invaders are in this world. Mind your blows: you can harm each other
+= 这个世界里还有另外 {} 名入侵者。出手请当心：你们会伤到彼此
+
+> Rune Arcs from golden-eyed enemies
+= 金眼敌人掉落卢恩弯弧
+
+> On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+= 开启：眼睛发出金光的敌人也可能掉落“卢恩弯弧”。观察力为 100 时几率为 50%，观察力越高几率越大。
+
+> Bring your characters along?
+= 要带上您的角色吗？
+
+> Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+= 联机合作的角色保存在单独的存档中，目前还没有这个存档。它可以从您某个存档的副本开始，包含其中的所有角色。被复制的存档保持不变。
+
+> The copy could not be made, and nothing was changed. The log says why.
+= 未能完成复制，没有任何改动。原因见日志。
+
+> Copy my normal characters
+= 复制我的普通角色
+
+> No normal save was found.
+= 未找到普通存档。
+
+> The normal save cannot be used: it is damaged, or another program holds it.
+= 无法使用普通存档：存档已损坏，或被其他程序占用。
+
+> Copy my Seamless Co-op characters
+= 复制我的 Seamless Co-op 角色
+
+> No Seamless Co-op save was found.
+= 未找到 Seamless Co-op 存档。
+
+> The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+= 无法使用 Seamless Co-op 存档：存档已损坏，或被其他程序占用。
+
+> Start fresh
+= 重新开始
+
+> This question comes back only when there is no Prepare to Co-op save ({}).
+= 只有在没有 Prepare to Co-op 存档（{}）时，才会再次询问。

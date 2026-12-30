@@ -1,0 +1,606 @@
+# Prepare to Co-op for Elden Ring, ru. The form of these files: tools/lang_er.py.
+
+> A world for your Steam friends alone needs the friends list, which is off (ShowFriends).\nChoose a password in the Co-op settings
+= Миру только для друзей в Steam нужен список друзей, а он выключен (ShowFriends).\nЗадайте пароль в настройках кооператива
+
+> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+= Файл steam_api64.dll этой игры: эмулятор Steam, а не клиент Steam.
+
+> Prepare to Co-op plays online through Steam itself,
+= Prepare to Co-op играет по сети через сам Steam,
+
+> Use the game's own steam_api64.dll to play online.
+= Чтобы играть по сети, используйте собственный steam_api64.dll игры.
+
+> connecting...
+= подключение...
+
+> your world is open: %d of %d players
+= ваш мир открыт, игроков: %d из %d
+
+> in another player's world
+= в мире другого игрока
+
+> in {}'s world
+= в мире игрока {}
+
+> invading another world
+= вторжение в другой мир
+
+> none: you are alone in your world
+= нет: кроме вас, в вашем мире никого
+
+> A / Enter
+= A / Enter
+
+> invader
+= захватчик
+
+> Lv: %d
+= ур.: %d
+
+> loading
+= загрузка
+
+> fallen
+= пал в бою
+
+> %d ms
+= %d мс
+
+> Plays the character {}.\s
+= Персонаж: {}.\s
+
+> Deaths: %d.
+= Смертей: %d.
+
+> Optional. Players with the same password find each other. Without one, anyone can join: in an open world or in free play, as the row above says. Press A or Enter, type it, then Enter. Avoid #.
+= Необязательно. Игроки с одинаковым паролем находят друг друга. Без пароля войти может любой: в открытый мир или в свободную игру, как указано строкой выше. Нажмите A или Enter, введите пароль, затем Enter. Не используйте #.
+
+> As host; applies at once. A spirit that is there stays
+= Для хозяина мира; действует сразу. Уже призванный дух остается
+
+> Session
+= Сеанс
+
+> Whether you play together with others now, and in whose world.
+= Играете ли вы сейчас вместе с другими и в чьем мире.
+
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= Открывает ваш мир. Те, кому можно войти (строки ниже), смогут прийти в любое время, где бы вы ни были. Предмет не нужен.
+
+> Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
+= Ищет мир, в который вы можете войти, и переносит вас туда, в собственном теле. Все, что вы там получите, остается вам.
+
+> A guest returns to their own world. A host closes theirs, and everybody in it returns home.
+= Гость возвращается в свой мир. Хозяин мира закрывает свой, и все, кто в нем, возвращаются домой.
+
+> Y: Co-op settings
+= Y: настройки кооператива
+
+> Prepare to Co-op Settings
+= Настройки Prepare to Co-op
+
+> 6 (the game's)
+= 6 (как в игре)
+
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+= Друзья / Пароль: ваши друзья в Steam, приглашенные игроки и, если задан пароль (строка ниже), все, у кого он есть. Открытый мир: любой игрок. В обоих игра сохраняется как обычно.
+
+> Spirit ashes
+= Прах духов
+
+> As host: you and each of your guests can summon spirit ashes at a rebirth monument. Off: nobody can in your world. As a guest, the host's setting holds.
+= Для хозяина мира: вы и каждый ваш гость можете призывать духов из праха у монумента возрождения. Выкл.: в вашем мире этого не может никто. Для гостя действует настройка хозяина мира.
+
+> Travel light
+= Свет перемещения
+
+> Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
+= Там, где другой игрок появляется после перемещения, вы видите золотой свет призыва и слышите его звук, а там, откуда он исчез, короткий свет. Выкл.: ни того, ни другого. У ваших собственных перемещений его никогда нет.
+
+> Applies at once, on your screen only
+= Действует сразу, только на вашем экране
+
+> Players
+= Игроки
+
+> {} has invaded!
+= {}: вторжение в ваш мир!
+
+> You join when the fight is over
+= Вы войдете, когда бой закончится
+
+> {} travels to {}
+= {} отправляется в место благодати: {}
+
+> {} has lit a site of grace
+= {} зажигает место благодати
+
+> {} has lit a site of grace: {}
+= {} зажигает место благодати: {}
+
+> {} has lit a site of grace: {}. You can travel there from the map
+= {} зажигает место благодати: {}. Туда можно переместиться с карты
+
+> {} travels to another site of grace
+= {} отправляется в другое место благодати
+
+> {} travels to {}. Open the map to follow
+= {} отправляется в место благодати: {}. Откройте карту, чтобы последовать
+
+> {} is following you to {}
+= {} следует за вами в место благодати: {}
+
+> {} is now near {}
+= {} теперь рядом с местом благодати: {}
+
+> {} is now somewhere else
+= {} теперь в другом месте
+
+> {} is coming to you
+= {} направляется к вам
+
+> Looking for a world to join...
+= Поиск мира для входа...
+
+> Looking for a world to invade...
+= Поиск мира для вторжения...
+
+> Invading another world...
+= Вторжение в другой мир...
+
+> Invaded another world! Defeat the players near you
+= Вы вторглись в другой мир! Победите игроков поблизости
+
+> Looking for another player to hunt...
+= Поиск другого игрока для охоты...
+
+> There is nobody else to hunt right now
+= Сейчас больше не на кого охотиться
+
+> In one minute the host's party may rest at a site of grace to send you home
+= Через минуту группа хозяина мира сможет отдохнуть в месте благодати и отправить вас домой
+
+> The host's party may now rest at a site of grace to send you home
+= Теперь группа хозяина мира может отдохнуть в месте благодати и отправить вас домой
+
+> You may now rest at a site of grace, while out of combat, to end the invasion
+= Теперь вы можете отдохнуть в месте благодати вне боя, чтобы завершить вторжение
+
+> The rest sends the invaders home
+= Отдых отправляет захватчиков домой
+
+> The host's party rested at a site of grace. Returning to your world...
+= Группа хозяина мира отдохнула в месте благодати. Возвращение в ваш мир...
+
+> The Memory of Grace sends the invaders home
+= Воспоминание о благодати отправляет захватчиков домой
+
+> The Memory of Grace was used in this world. Returning to your world...
+= В этом мире использовано Воспоминание о благодати. Возвращение в ваш мир...
+
+> The players here are in a boss fight. Returning to your world...
+= Игроки этого мира сражаются с боссом. Возвращение в ваш мир...
+
+> Close your world for everybody?\nAll other players return to their own worlds.
+= Закрыть ваш мир для всех?\nВсе остальные игроки вернутся в свои миры.
+
+> Friendly fire is on in this fight
+= В этом бою ваши атаки ранят и союзников
+
+> {} goes into a fight, and you with them
+= {} вступает в бой, и вы вместе с ним
+
+> {} goes into a fight, but you are too far away to come along
+= {} вступает в бой, но вы слишком далеко, чтобы пойти вместе
+
+> {} goes into a fight, but the game does not let you come along
+= {} вступает в бой, но игра не позволяет вам пойти вместе
+
+> {} goes into a fight, but you are busy and stay behind
+= {} вступает в бой, но вы заняты и остаетесь
+
+> {} is too far away to come along
+= {}: слишком далеко, чтобы пойти с вами
+
+> The game does not let {} come along
+= Игра не позволяет игроку {} пойти с вами
+
+> {} is busy and stays behind
+= {} сейчас занят и остается
+
+> YOUR TEAM DIED
+= ВАША ГРУППА ПОГИБЛА
+
+> . Download the new version from GitHub:
+= . Загрузите новую версию с GitHub:
+
+> Steam friends who are playing with this mod now are listed below. Choose one whose world is open to join without the password, or one who is in no world to invite them.\s
+= Ниже ваши друзья в Steam, которые сейчас играют с этим модом. Выберите друга, чей мир открыт, чтобы войти без пароля, или друга не в мире, чтобы пригласить его.\s
+
+> They see that you play, whether your world is open, how many are in it and your last site of grace.
+= Они видят, что вы играете, открыт ли ваш мир, сколько в нем игроков и ваше последнее место благодати.
+
+> They see that you play and whether your world is open, nothing more.
+= Они видят, что вы играете и открыт ли ваш мир, и больше ничего.
+
+> %d of %d players
+= игроков: %d из %d
+
+> invites you
+= приглашает вас
+
+> their world is open
+= мир открыт
+
+> their world is full
+= мир заполнен
+
+> This friend invited you to their world. A or Enter joins it now, in your own body. No password is needed.
+= Этот друг пригласил вас в свой мир. A или Enter: войти туда сейчас, в собственном теле. Пароль не нужен.
+
+> This friend's world is open. A or Enter joins it now, in your own body. No password is needed.
+= Мир этого друга открыт. A или Enter: войти туда сейчас, в собственном теле. Пароль не нужен.
+
+> A or Enter opens your world and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= A или Enter: открыть ваш мир и пригласить в него этого друга. Его игра сразу сообщит ему об этом, и он войдет из своих настроек кооператива без пароля.
+
+> To join this friend, leave the session you are in first.
+= Чтобы присоединиться к этому другу, сначала покиньте свой текущий сеанс.
+
+> This friend's world holds no more players at the moment.
+= В мире этого друга сейчас больше нет места для игроков.
+
+> This friend's world lets in players with its password only. Ask them for it, or ask them to invite you or to turn on "Friends join without the password".
+= Мир этого друга впускает только игроков с его паролем. Спросите пароль или попросите друга пригласить вас либо включить «Друзья входят без пароля».
+
+> This friend is in the world of another player. Only the friends of that world's host come in without its password.
+= Этот друг в мире другого игрока. Без пароля туда входят только друзья хозяина того мира.
+
+> This friend has Prepare to Co-op {}, which does not play together with yours. Both games need the same version.
+= У этого друга Prepare to Co-op {}: с вашей версией вместе не сыграть. В обеих играх должна быть одна и та же версия.
+
+> This friend is playing in their own world.
+= Этот друг играет в своем мире.
+
+> Last grace:\s
+= Последнее место благодати:\s
+
+> \srunes left)
+= )
+
+> In a boss fight: you cannot go to them now
+= Сражается с боссом: сейчас туда нельзя
+
+> Loading: you cannot go to them now
+= Идет загрузка: сейчас туда нельзя
+
+> Fallen: you cannot go to them now
+= Пал в бою: сейчас туда нельзя
+
+> A boss fight is going on there: you cannot go there now
+= Там идет битва с боссом: сейчас туда нельзя
+
+> A summon sign cannot be placed here
+= Здесь нельзя оставить знак призыва
+
+> 60 (the game's)
+= 60 (как в игре)
+
+> Your display's fastest
+= Наибольшая для вашего экрана
+
+> 60 Hz (the game's)
+= 60 Hz (как в игре)
+
+> In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
+= В полноэкранном режиме: сколько раз в секунду экран показывает новое изображение. Сама игра всегда переключает экран на 60 Гц.
+
+> Applies when the game next goes to fullscreen
+= Действует при следующем переходе игры в полноэкранный режим
+
+> Vertical sync
+= Вертикальная синхронизация
+
+> On: each frame waits for the display, so that no picture is torn. Off: no wait, and more frames than the display shows.
+= Вкл.: каждый кадр ждет экран, поэтому изображение не рвется. Выкл.: без ожидания, и кадров больше, чем показывает экран.
+
+> Faster loads
+= Быстрые загрузки
+
+> On: loading screens end sooner. The game loads at full speed behind them, also when your PC is busy.
+= Вкл.: экраны загрузки заканчиваются раньше. За ними игра загружается на полной скорости, даже когда ПК занят.
+
+> Field of view
+= Поле зрения
+
+> How wide the camera sees, in percent of the game's own.
+= Насколько широко видит камера, в процентах от значения игры.
+
+> Game speed
+= Скорость игры
+
+> How fast the game runs, in percent. Only while you play alone: in a session it is always the game's own.
+= С какой скоростью идет игра, в процентах. Только пока вы играете без других: в сеансе это всегда скорость самой игры.
+
+> Hearth Bell
+= Колокол очага
+
+> A bronze bell that never quite grows cold. It once hung beside a site of grace, that the lost might find its warmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players who share your password may then join your world at any time, wherever you are.
+= Бронзовый колокол, что никогда не остывает до конца. Когда-то он висел у места благодати, чтобы заблудшие нашли его тепло. В нем до сих пор тлеет уголь.\n\nПозвоните, чтобы создать сеанс совместной игры. Игроки с вашим паролем смогут войти в ваш мир в любое время, где бы вы ни находились.
+
+> Pilgrim's Lantern
+= Фонарь паломника
+
+> An iron lantern carried by pilgrims who walk alone. The pale flame within leans toward the sound of a Hearth Bell, however far away.\n\nRaise it to join the world of a player who shares your password. You travel in your own body and keep all that you gain.
+= Железный фонарь одиноких паломников. Бледное пламя в нем клонится на звук Колокола очага, как бы далеко тот ни был.\n\nПоднимите его, чтобы войти в мир игрока с тем же паролем. Вы странствуете в собственном теле и сохраняете все, что обретете.
+
+> Vesper Crystal
+= Вечерний кристалл
+
+> A dark crystal wrapped in mourning cloth. The last light of day is caught within it.\n\nA guest or an invader uses it to return home. A host uses it to disband the session, but not before an invader has been in the world for three minutes.
+= Темный кристалл в траурной ткани. В нем заключен последний свет дня.\n\nГость или захватчик с его помощью возвращается домой. Хозяин мира распускает им сеанс, но не раньше, чем захватчик пробудет в мире три минуты.
+
+> The Death Knell tolls for those whom grace has left. The faint ringing of this bell brings comfort and closeness to those we most yearn for. The bell longs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that hears it belongs to a friend.\n\nUse in a co-operative session to summon yourself to one's position, or to the summon sign they left.\nBut did it have to be this way?
+= Погребальный колокол звонит по тем, кого покинула благодать. Его тихий звон дарует утешение и близость к тем, по кому мы тоскуем сильнее всего. Колокол жаждет исполнить ваше желание, но не без платы.\n\nОднако звон его разносится далеко, и не всякое ухо, что его слышит, принадлежит другу.\n\nПримените в сеансе совместной игры, чтобы призвать себя к союзнику или к оставленному им знаку призыва. Но неужели иначе было нельзя?
+
+> Pale soapstone bound in the Death Knell's cord and hung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign where you stand. An ally who rings the Death Knell may come to it in place of your side. One sign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a sign cannot choose who answers it.
+= Бледный мелок, обвязанный шнуром Погребального колокола и украшенный перьями с его хвоста.\n\nПримените в сеансе совместной игры, чтобы оставить знак там, где стоите. Союзник, позвонивший в Погребальный колокол, может явиться к знаку, а не к вам самим. Хранится один знак: новый заменяет прежний.\n\nТех, кто несет бдение, колокол находит, но знак не выбирает, кто на него откликнется.
+
+> Baleful Eye Orb
+= Зловещее око
+
+> This eye has never closed. It weeps blood for every world it has looked upon.\n\nUse to invade a co-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into another world, and returns with them after.
+= Это око никогда не закрывалось. Оно плачет кровью о каждом мире, на который взирало.\n\nИспользуйте, чтобы вторгнуться в сеанс совместной игры, открытый для захватчиков.\n\nХозяин мира, применив его, ведет всю группу в чужой мир, а после возвращается вместе с ней.
+
+> A blood-red flower that takes root in its bearer and feeds on them.\n\nOne blooms with each death and saps the bearer's maximum HP. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= Кроваво-красный цветок, что пускает корни в своего носителя и питается им.\n\nС каждой смертью распускается один цветок и отнимает часть максимальных ОЗ. Цветы увядают, когда кто-либо отдыхает в месте благодати или когда пала вся группа.
+
+> A blood-red flower that drinks from every death in the world it grows in.\n\nOne blooms for everyone in the session with each death, and the world's enemies grow hardier. They wither when anyone rests at a site of grace, or when the whole party has fallen.
+= Кроваво-красный цветок, что пьет каждую смерть в мире, где он растет.\n\nС каждой смертью у всех участников сеанса распускается один цветок, а враги этого мира становятся крепче. Цветы увядают, когда кто-либо отдыхает в месте благодати или когда пала вся группа.
+
+> Not used in Prepare to Co-op: the Hearth Bell and the Pilgrim's Lantern take its place.
+= Не используется в Prepare to Co-op: вместо этого есть Колокол очага и Фонарь паломника.
+
+> Not used in Prepare to Co-op.
+= Не используется в Prepare to Co-op.
+
+> In a session it takes only you, and only when you could travel by the map: not in a fight.
+= В сеансе переносит только вас, и только когда можно перемещаться по карте: не в бою.
+
+> Cannot be used in a session. Play alone to use it.
+= Нельзя использовать в сеансе. Чтобы использовать этот предмет, играйте без других.
+
+> No sessions found with your password. It must be the same in both games, letter for letter
+= Сеансов с вашим паролем не найдено. Он должен совпадать в обеих играх до последней буквы
+
+> {}'s world has another password than yours
+= У мира игрока {} другой пароль, не такой, как у вас
+
+> {}'s game has another version or other mods. To play together, both games need the same
+= В игре игрока {} другая версия или другие моды. Чтобы играть вместе, обе игры должны совпадать
+
+> {} has Shadow of the Erdtree and you do not. To play together, both games need the same
+= У игрока {} есть Shadow of the Erdtree, а у вас нет. Чтобы играть вместе, обе игры должны совпадать
+
+> You have Shadow of the Erdtree and {} does not. To play together, both games need the same
+= У вас есть Shadow of the Erdtree, а у игрока {} нет. Чтобы играть вместе, обе игры должны совпадать
+
+> The game is not ready to play together yet. Try again in a moment
+= Игра еще не готова к совместной игре. Повторите попытку чуть позже
+
+> Your level is too high for that world: it takes invaders up to level {}
+= Ваш уровень слишком высок для того мира: он принимает захватчиков до уровня {}
+
+> Your level is too high for the worlds open now: they take invaders up to level {}
+= Ваш уровень слишком высок для открытых сейчас миров: они принимают захватчиков до уровня {}
+
+# Over the lines shared with the other editions: Elden Ring's own words, or a shorter text.
+
+> 72 Hz
+= 72 Hz
+
+> 80 Hz
+= 80 Hz
+
+> 90 Hz
+= 90 Hz
+
+> What you lost on earlier visits is back in your inventory
+= То, что вы потеряли в прошлых посещениях, снова в вашем инвентаре
+
+> Name, level, ping, lerp
+= Имя, уровень, пинг, сглаживание
+
+> Names of other players
+= Имена других игроков
+
+> What stands beside another player's name, over their head and in the list at the left. Lerp: how far behind its newest update your game draws their character.
+= Что стоит рядом с именем другого игрока: над его головой и в списке слева. Сглаживание: насколько ваша игра рисует его персонажа позже последнего обновления.
+
+> deaths: %d
+= смертей: %d
+
+> lerp %d ms
+= сглаж. %d мс
+
+> 15 a second (the game's)
+= 15 в секунду (как в игре)
+
+> Your Crimson Blossoms have withered
+= Ваши Багровые цветки увяли
+
+> Each of your deaths in a session lowers your maximum HP by a tenth, five times at most, until someone rests at a site of grace.
+= Каждая ваша смерть в сеансе снижает ваш максимум здоровья на десятую часть, не более пяти раз, пока кто-либо не отдохнет в месте благодати.
+
+> For you only; applies at once
+= Только для вас; действует сразу
+
+> As host: others may invade your world. This alone decides: neither a password nor a world for your friends alone keeps them out. Off: nobody invades you. Free play is always open to invaders.
+= Для хозяина мира: другие могут вторгаться в ваш мир. Решает только это: ни пароль, ни мир только для друзей их не остановит. Выкл.: никто к вам не вторгается. Свободная игра всегда открыта для вторжений.
+
+> No free play world is open. Use it again to open one
+= Нет открытого мира свободной игры. Используйте предмет снова, чтобы открыть его
+
+> The free play world is full. Use it again to open another
+= Мир свободной игры заполнен. Используйте предмет снова, чтобы открыть другой
+
+> Free play: nothing done here is saved. The Vesper Crystal leaves
+= Свободная игра: здесь ничто не сохраняется. Выход: Вечерний кристалл
+
+> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+= Свободная игра: ничто не сохраняется. Вечерний кристалл: выход на главный экран
+
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+= Этот друг в мире свободной игры, где ничто не сохраняется. Чтобы попасть туда же, выберите «Свободная игра» в строке «Кто может войти» и используйте Фонарь паломника.
+
+> The free play world has room for 64 players. Restart the game once to join it
+= В мире свободной игры есть место для 64 игроков. Перезапустите игру один раз, чтобы войти
+
+> {} is too far away from this sign
+= {}: слишком далеко от этого знака призыва
+
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc/er). Counts only: no names.
+= Кто сейчас играет с Prepare to Co-op, по данным страницы активности (zors.dev/ptc/er). Только числа, без имен.
+
+> The whole picture, in a browser over the game: the worlds, their areas and levels, and invasions. It is zors.dev/ptc/er.
+= Полная картина в браузере поверх игры: миры, их области и уровни, вторжения. Адрес: zors.dev/ptc/er.
+
+> Players in the worlds that are open now: %d, in %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= Игроки в открытых сейчас мирах: %d. Миров: %d%.0s (открытых: %d, свободной игры: %d, с паролем: %d). Захватчиков: %d. Битв с боссами: %d. Данные на %02d:%02d.
+
+> Worlds with no password: anyone may join, and your progress is saved. Set "Who can join" to Open world, then create or join a session.
+= Миры без пароля: войти может любой, а ваш прогресс сохраняется. Выберите «Открытый мир» в строке «Кто может войти», затем создайте сеанс или присоединитесь к нему.
+
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, then join a session.
+= Единый мир без пароля с неизменными правилами, вмещает 64 игроков: войти может любой, и ничто из сделанного там не сохраняется. Выберите «Свободная игра» в строке «Кто может войти», затем присоединитесь к сеансу.
+
+> {} fights elsewhere and will be back
+= {} сражается в другом месте и вернётся
+
+> {} is back from that fight
+= {} возвращается после того боя
+
+> While your world is open to invaders, you and your co-op players have +50 item discovery.
+= Пока ваш мир открыт для захватчиков, у вас и ваших игроков кооператива +50 к шансу найти предметы.
+
+> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+= Ваш мир открыт для союзников и захватчиков: +50 к шансу найти предметы вам и вашей группе
+
+> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+= Ваш мир открыт только для союзников. Впустите захватчиков: +50 к шансу найти предметы вам и группе
+
+> This world is open to invaders: you have +50 item discovery here
+= Этот мир открыт для захватчиков: здесь у вас +50 к шансу найти предметы
+
+> This world is closed to invaders: no item discovery bonus here
+= Этот мир закрыт для захватчиков: бонуса к шансу найти предметы здесь нет
+
+> Free play: everyone here has +300 item discovery
+= Свободная игра: у всех здесь +300 к шансу найти предметы
+
+> {} is fighting a boss: {}. Nobody can rest until it is decided
+= {} сражается с боссом: {}. Никто не может отдохнуть до исхода битвы
+
+> {} is fighting a boss: nobody can rest until it is decided
+= {} сражается с боссом: никто не может отдохнуть до исхода битвы
+
+> Invaders' level
+= Уровень захватчиков
+
+> How far above your world's strongest co-op player an invader's level may be.
+= Насколько уровень захватчика может превышать уровень сильнейшего игрока кооператива в вашем мире.
+
+> For an invader who wins, a Rune Arc for each co-op player defeated. For you and your co-op players, a Rune Arc for each invader who falls. Each player's own setting.
+= Захватчику за победу: Руническая дуга за каждого поверженного игрока кооператива. Вам и вашим игрокам кооператива: Руническая дуга за каждого павшего захватчика. Каждый игрок настраивает это для себя.
+
+> your lost runes halved (
+= потерянные руны уменьшены вдвое (осталось рун:\s
+
+> Your friend {} has a world open to you
+= Мир вашего друга {} открыт для вас
+
+> {} of your friends have worlds open to you
+= Друзей, чьи миры открыты для вас: {}
+
+> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+= Открытые миры (с сохранением): открыто: {}, игроков: {}. Для входа: Фонарь паломника
+
+> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+= Открытые миры (с сохранением): открытых нет. Откройте свой Колоколом очага
+
+> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+= Свободная игра: игроков в мире свободной игры: {}. Чтобы войти, используйте Фонарь паломника
+
+> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+= Свободная игра: в мире свободной игры 1 игрок. Чтобы войти, используйте Фонарь паломника
+
+> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+= Свободная игра: нет открытого мира. Чтобы открыть его, используйте Фонарь паломника
+
+> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+= Миры с паролем: открыто: {}, игроков: {}. «Кто может войти»: «Друзья / Пароль»
+
+> with others. A / Enter: join them
+= с другими. A / Enter: войти к ним
+
+> This friend is in the world of another player, who lets in the friends of everyone there. A or Enter joins that world now, in your own body. No password is needed.
+= Этот друг находится в мире другого игрока, который впускает друзей всех, кто там есть. A или Enter: войти в этот мир сейчас, в собственном теле. Пароль не нужен.
+
+> A book bound in pale hide, warm to the touch. No two readers have found the same words in it.\n\nThe host of a co-operative session turns its pages to change what holds between allies: they cannot harm each other, they can, the host stands against the guests, or everyone against everyone.\n\nIn free play it raises your hand for a duel, and lowers it again. Two whose hands are raised can harm each other.
+= Книга в переплете из бледной кожи, теплая на ощупь. Никогда двое читавших не находили в ней одних и тех же слов.\n\nХозяин мира в сеансе совместной игры листает ее, чтобы изменить закон между союзниками: они не могут ранить друг друга, могут, хозяин мира стоит против гостей или каждый против каждого.\n\nВ свободной игре она поднимает вашу руку в знак готовности к поединку и опускает ее снова. Двое с поднятой рукой могут ранить друг друга.
+
+> In Prepare to Co-op the host of a session uses it to taunt invaders into joining, and again to stop. They find the world more often, and may come again at once after an invasion.
+= В Prepare to Co-op хозяин мира применяет его, чтобы приманивать захватчиков, и повторно, чтобы прекратить. Захватчики чаще находят этот мир и могут прийти снова сразу после вторжения.
+
+> The world {} is in lets in only its host's own friends and players with its password
+= Мир, где находится {}, впускает только друзей своего хозяина и игроков, знающих пароль
+
+> Beware! A band of {} invaders is breaking into this world!
+= Берегитесь! В этот мир врывается отряд захватчиков: {}!
+
+> Another invader is in this world. Mind your blows: you can harm each other
+= В этом мире есть еще один захватчик. Осторожнее с ударами: вы можете ранить друг друга
+
+> {} other invaders are in this world. Mind your blows: you can harm each other
+= Других захватчиков в этом мире: {}. Осторожнее с ударами: вы можете ранить друг друга
+
+> Rune Arcs from golden-eyed enemies
+= Рунические дуги с золотоглазых врагов
+
+> On: an enemy whose eyes glow gold may also drop a Rune Arc. The chance is 50% at 100 item discovery, and more with more.
+= Вкл.: враг, чьи глаза светятся золотом, может оставить и Руническую дугу. Шанс 50 % при Удаче 100 и растёт вместе с ней.
+
+> Bring your characters along?
+= Взять с собой ваших персонажей?
+
+> Characters you play co-op with are kept in a save of their own, and there is none yet. It can begin as a copy of one of your saves, with every character in it. The save that is copied stays as it is.
+= Персонажи, которыми вы играете в кооперативе, хранятся в отдельном сохранении, и его пока нет. Оно может начаться как копия одного из ваших сохранений со всеми персонажами. Скопированное сохранение останется как есть.
+
+> The copy could not be made, and nothing was changed. The log says why.
+= Сделать копию не удалось, ничего не изменено. Причина указана в журнале.
+
+> Copy my normal characters
+= Скопировать моих обычных персонажей
+
+> No normal save was found.
+= Обычное сохранение не найдено.
+
+> The normal save cannot be used: it is damaged, or another program holds it.
+= Обычное сохранение нельзя использовать: оно повреждено или занято другой программой.
+
+> Copy my Seamless Co-op characters
+= Скопировать моих персонажей из Seamless Co-op
+
+> No Seamless Co-op save was found.
+= Сохранение Seamless Co-op не найдено.
+
+> The Seamless Co-op save cannot be used: it is damaged, or another program holds it.
+= Сохранение Seamless Co-op нельзя использовать: оно повреждено или занято другой программой.
+
+> Start fresh
+= Начать с нуля
+
+> This question comes back only when there is no Prepare to Co-op save ({}).
+= Этот вопрос появится снова, только если нет сохранения Prepare to Co-op ({}).

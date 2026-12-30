@@ -1,0 +1,2172 @@
+> off (ShowActivity)
+= オフ (ShowActivity)
+
+> no answer from zors.dev
+= zors.dev から応答なし
+
+> asking...
+= 問い合わせ中…
+
+> none right now
+= 今はなし
+
+> %d world%s, %d player%s
+= 世界 %d%.0s、プレイヤー %d%.0s
+
+> %d playing, %d world%s
+= プレイ中 %d、世界 %d%.0s
+
+> Players with Prepare to Co-op running now: %d in Prepare to Die Edition, %d in Remastered. %d of them share %d world%s: %d open, %d free play, %d with a password. Invaders: %d. Boss fights: %d. Read at %02d:%02d.
+= 現在 Prepare to Co-op を起動中のプレイヤー：Prepare to Die Edition %d 人、Remastered %d 人。うち %d 人が %d%.0s の世界を共有：公開 %d、フリープレイ %d、合言葉あり %d。侵入者：%d。エリアの主との戦い：%d。取得時刻 %02d:%02d。
+
+> Worlds with no password under the usual rules: anyone may join, and your progress is saved. Set "Who can join" to Open world, and your orbs open and join them.
+= 通常のルールで合言葉のない世界です。誰でも参加でき、進行は保存されます。「参加できる相手」を公開世界にすると、オーブで公開世界を開いたり、参加したりできます。
+
+> \sPlayers now:\s
+= \s現在のプレイヤー：
+
+> The one world with no password and fixed rules, with room for 64: anyone may join, and nothing you do there is saved. Set "Who can join" to Free play, and your orbs take you there.
+= 合言葉がなくルールが固定された、64人まで入れる唯一の世界です。誰でも参加でき、そこでの行動は一切保存されません。「参加できる相手」をフリープレイにすると、オーブでそこへ行けます。
+
+> zors.dev/ptc in a browser
+= ブラウザで zors.dev/ptc
+
+> A / Enter: open in Steam (leaves the game's window)
+= A / Enter：Steam で開く (ゲームのウィンドウを離れます)
+
+> A / Enter: open in the Steam overlay
+= A / Enter：Steam オーバーレイで開く
+
+> The Blue Eye Orb answers a world under invasion: not while others are in your world or you are in another's
+= 青い瞳のオーブは侵入されている世界に応えます。他者が自分の世界にいる間や、他の世界にいる間は使えません
+
+> Not while in a session
+= セッション中はできません
+
+> Summon sign placed: the others' Death Knell can bring them here
+= 召喚サインを書きました。仲間は弔いの鐘でここに来られます
+
+> Steam emulator detected
+= Steam エミュレーターを検出しました
+
+> This game's steam_api.dll is a Steam emulator, not the Steam client.
+= このゲームの steam_api.dll は Steam クライアントではなく、Steam エミュレーターです。
+
+> Prepare to Co-op plays online through Steam's Spacewar (app 480),
+= Prepare to Co-op は Steam の Spacewar (アプリ 480) を通じてオンラインで動作しますが、
+
+> which an emulator cannot connect to, so other players cannot be reached.
+= エミュレーターはそこに接続できないため、他のプレイヤーとつながれません。
+
+> Start the Steam version of Dark Souls through the Steam client to play online.
+= オンラインで遊ぶには、Steam クライアントから Steam 版の Dark Souls を起動してください。
+
+> As host; applies at once, or when your current session ends
+= 世界の主として。すぐに、または現在のセッションの終了時に反映されます
+
+> Applies at once; in free play, when you are back at the title screen
+= すぐに反映されます。フリープレイ中は、タイトル画面に戻った時に反映されます
+
+> Covenant summons
+= 誓約による召喚
+
+> As a Forest Hunter or a Blade of the Darkmoon, alone in your own world (closed, or open with nobody in it), you are summoned when a world calls for your covenant, as wearing the covenant's ring did. Off: as with the ring taken off.
+= 森の狩猟者か暗月の剣として、自分の世界に一人でいる時 (閉じているか、開いていて誰もいない時)、誓約を求める世界があれば、誓約の指輪を着けていた時と同じように召喚されます。OFF：指輪を外した時と同じ。
+
+> Applies at once
+= すぐに反映されます
+
+> Co-op
+= 協力プレイ
+
+> Y: Co-op activity and settings
+= Y：協力プレイの状況と設定
+
+> Prepare to Co-op Edition / FPS Unlock Settings
+= Prepare to Co-op Edition / FPS Unlock 設定
+
+> 4 (the game's)
+= 4 (ゲーム本来)
+
+> On
+= ON
+
+> Off
+= OFF
+
+> 5 minutes
+= 5分
+
+> 6 minutes
+= 6分
+
+> 7 minutes
+= 7分
+
+> 8 minutes
+= 8分
+
+> 9 minutes
+= 9分
+
+> 10 minutes
+= 10分
+
+> 1 minute
+= 1分
+
+> 2 minutes
+= 2分
+
+> 3 minutes
+= 3分
+
+> 4 minutes
+= 4分
+
+> 10% + 20 levels
+= 10% + 20レベル
+
+> 10% + 30 levels
+= 10% + 30レベル
+
+> 10% + 40 levels
+= 10% + 40レベル
+
+> 10% + 60 levels
+= 10% + 60レベル
+
+> 10% + 100 levels
+= 10% + 100レベル
+
+> No limit
+= 制限なし
+
+> Co-op players + 1
+= 協力プレイヤー数 + 1
+
+> Co-op players + 2
+= 協力プレイヤー数 + 2
+
+> Co-op players + 3
+= 協力プレイヤー数 + 3
+
+> Co-op players + 4
+= 協力プレイヤー数 + 4
+
+> Co-op players + 8
+= 協力プレイヤー数 + 8
+
+> As many as fit
+= 入れるだけ
+
+> None
+= なし
+
+> Name, level, ping, smoothing
+= 名前、レベル、ping、補間
+
+> Name, level and ping
+= 名前、レベル、ping
+
+> Name and level
+= 名前とレベル
+
+> Name and ping
+= 名前と ping
+
+> Name and deaths
+= 名前と死亡回数
+
+> Name only
+= 名前のみ
+
+> 60 a second
+= 毎秒60回
+
+> 30 a second
+= 毎秒30回
+
+> 15 a second
+= 毎秒15回
+
+> 6 a second (the game's)
+= 毎秒6回 (ゲーム本来)
+
+> Playing now
+= 現在のプレイ状況
+
+> Who is playing with Prepare to Co-op now, from the activity page (zors.dev/ptc). Counts only: no names.
+= 今 Prepare to Co-op で遊んでいる人数です。状況ページ (zors.dev/ptc) から取得します。人数のみで、名前は含みません。
+
+> Open worlds (progress saved)
+= 公開世界 (進行は保存)
+
+> Free play (progress not saved)
+= フリープレイ (進行は保存なし)
+
+> Activity page
+= 状況ページ
+
+> The whole picture, in a browser over the game: the worlds, their areas and soul levels, covenants and invasions. It is zors.dev/ptc.
+= ゲーム上のブラウザで全体を表示します：世界、そのエリアとソウルレベル、誓約、侵入。アドレスは zors.dev/ptc です。
+
+> Who can join
+= 参加できる相手
+
+> Password
+= 合言葉
+
+> Optional. Players with the same password find each other, Steam friends or not. Leave it empty for a world of your Steam friends alone. Press A or Enter, type it, then Enter. Avoid #.
+= 任意です。同じ合言葉のプレイヤー同士は、Steam フレンドでなくても出会えます。空欄にすると Steam フレンドだけの世界になります。A か Enter を押して入力し、Enter で確定します。# は使わないでください。
+
+> Players in a session
+= セッションの人数
+
+> How many players your world holds as host: you, your guests and invaders together.
+= 世界の主として、あなたの世界に入れる人数です。あなた、ゲスト、侵入者の合計。
+
+> Invaders
+= 侵入者
+
+> Others may invade your session as evil spirits. Free play is always open to invaders.
+= 他のプレイヤーが、悪霊としてあなたのセッションに侵入できます。フリープレイには常に侵入できます。
+
+> Invasion bonus
+= 侵入ボーナス
+
+> While your world is open to invaders, you and your co-op players have +50 item discovery.
+= あなたの世界が侵入者に開かれている間、あなたと協力プレイヤーのアイテム発見力が +50 されます。
+
+> Invasion cooldown
+= 侵入の間隔
+
+> After an invasion of your world, no other invader can come in for this long.
+= あなたの世界への侵入の後、この時間は他の侵入者が入れません。
+
+> Invaders' soul level
+= 侵入者のソウルレベル
+
+> How far above your world's strongest co-op player an invader's soul level may be. A blade of the Darkmoon may be 10% + 60 levels above, or this if more.
+= 侵入者のソウルレベルが、あなたの世界で最も強い協力プレイヤーをどれだけ上回ってよいかです。暗月の剣は 10% + 60レベルまで、この設定がそれより大きければこの設定まで。
+
+> Invaders at once
+= 同時に入る侵入者
+
+> How many invaders your world takes at the same time: as many as its co-op players (you and your guests), plus this many.
+= あなたの世界に同時に入れる侵入者の数です。協力プレイヤー (あなたとゲスト) の人数に、この数を加えた数まで。
+
+> Blades of the Darkmoon
+= 暗月の剣
+
+> How many blades of the Darkmoon may come to your aid while an invader is in your world.
+= 侵入者があなたの世界にいる間、助けに来られる暗月の剣の人数です。
+
+> Invasion rewards
+= 侵入の報酬
+
+> Humanity for the side that wins an invasion of your world: the invader, or you and your co-op players.
+= あなたの世界への侵入で勝った側が人間性を得ます。侵入者、またはあなたと協力プレイヤー。
+
+> Boss fogs shut during invasions
+= 侵入中はエリアの主の霧を封鎖
+
+> While an invader is in your world, boss fog stays shut for you and your guests, so a fight with an invader cannot be ended by walking into a boss.
+= 侵入者があなたの世界にいる間、あなたとゲストはエリアの主の霧に入れません。エリアの主の元へ入って侵入者との戦いを終わらせることはできなくなります。
+
+> Health bars over players
+= プレイヤー頭上のHPバー
+
+> What the floating health bar over another co-op player shows besides the name.
+= 他の協力プレイヤーの頭上の HP バーに、名前のほかに表示するものです。
+
+> Players' feet on the ground
+= プレイヤーの足の接地
+
+> The other players' characters place their feet on stairs and slopes, as yours does.
+= 他のプレイヤーのキャラクターが、自分のキャラクターと同じく階段や坂に足を合わせます。
+
+> Players' light
+= プレイヤーの光
+
+> The other players' characters, human or hollow, carry the light around them that the game gives only yours.
+= 他のプレイヤーのキャラクターも、生者でも亡者でも、ゲームが自分のキャラクターだけに与える周囲の光をまといます。
+
+> Phantoms' light
+= 霊体の光
+
+> The same light on another player drawn as a phantom: white, gold, blue, red or black.
+= 霊体として表示される他のプレイヤーにも同じ光を与えます：白、金、青、赤、黒。
+
+> Crimson Blossoms
+= 深紅の花
+
+> Each death in a session lowers your maximum HP until someone rests at a bonfire.
+= セッション中に死ぬたびに、誰かが篝火で休息するまで最大HPが下がります。
+
+> Bloody Mary
+= ブラッディ・マリー
+
+> Each co-op death makes the world's enemies hardier until someone rests at a bonfire.
+= 協力プレイ中に誰かが死ぬたびに、誰かが篝火で休息するまで世界の敵が強くなります。
+
+> Enemies scaled by nearby players
+= 近くの人数で敵を調整
+
+> Each enemy is scaled for the co-op players near it rather than for the whole session.
+= 敵の強さを、セッション全体ではなく、その敵の近くにいる協力プレイヤーの人数に合わせます。
+
+> Network updates
+= 通信の更新頻度
+
+> How often your session's games send where their players are. Lower it if someone's upload is slow.
+= セッションの各ゲームがプレイヤーの位置を送る頻度です。誰かのアップロードが遅い場合は下げてください。
+
+> Shared drops
+= 落としたアイテムの共有
+
+> An item a co-op player drops lies on everyone's floor; the first to pick it up has it.
+= 協力プレイヤーが落としたアイテムは全員の地面に現れ、最初に拾った人のものになります。
+
+> Way of White
+= 白教
+
+> Princess's Guard
+= 王女の守り
+
+> Warrior of Sunlight
+= 太陽の戦士
+
+> Darkwraith
+= ダークレイス
+
+> Path of the Dragon
+= 古竜への道
+
+> Gravelord Servant
+= 墓王の眷属
+
+> Forest Hunter
+= 森の狩猟者
+
+> Blade of the Darkmoon
+= 暗月の剣
+
+> Chaos Servant
+= 混沌の従者
+
+> no covenant
+= 誓約なし
+
+> Humanity
+= 人間性
+
+> Souvenir of Reprisal
+= 復讐の証
+
+> Souvenirs of Reprisal
+= 復讐の証
+
+> Eye of Death
+= 死の瞳
+
+> Eyes of Death
+= 死の瞳
+
+> Dragon Scale
+= 竜のウロコ
+
+> Dragon Scales
+= 竜のウロコ
+
+> Sunlight Medal
+= 太陽のメダル
+
+> Sunlight Medals
+= 太陽のメダル
+
+> item
+= アイテム
+
+> items
+= アイテム
+
+> Added to your inventory:\s
+= 所持品に追加：
+
+> From a kill you missed:\s
+= 見逃した撃破の戦利品：
+
+> From a kill you missed
+= 見逃した撃破の戦利品
+
+> A gift you missed:\s
+= 受け取り損ねた贈り物：
+
+> A gift you missed
+= 受け取り損ねた贈り物
+
+> No room in your inventory for\s
+= 所持品に空きがありません：
+
+> ; it comes once there is room
+= \s(空きができ次第届きます)
+
+> You were indicted
+= あなたは告罪されました
+
+> Blessed Eye Orb
+= 祝福の瞳のオーブ
+
+> Create a co-operative session
+= 協力セッションを作る
+
+> A small, pale eye orb, warm in the hand.\n\nUse it to create a co-operative session. Players\nwho share your password may then join your world at any\ntime, wherever you are.
+= 温かな手触りの、小さく淡い瞳のオーブ\n\n使用すると、協力セッションを作る\n合言葉を同じくする者たちは、その後\nあなたがどこにいても、いつでも\nその世界に入ることができる
+
+> Crystal Eye Orb
+= 結晶の瞳のオーブ
+
+> Join a co-operative session
+= 協力セッションに参加する
+
+> A small blue eye orb of clouded crystal that hums faintly.\n\nUse it to join the world of a player who shares your\npassword. You travel in your own body and keep all\nthat you gain.
+= かすかに鳴り響く、曇った結晶の\n小さく青い瞳のオーブ\n\n使用すると、合言葉を同じくする者の\n世界に入る。自らの体のままで渡り\n得たものは全て自分のものとなる
+
+> Chaos Eye Orb
+= 混沌の瞳のオーブ
+
+> Invade a co-operative session
+= 協力セッションに侵入する
+
+> A small eye orb, red with heat and spite.\n\nUse it to invade, as an evil spirit, a\nco-operative session that welcomes invaders.\n\nA host who uses it leads the whole party into\nanother world, and returns with them after.
+= 熱と悪意で赤く染まった、小さな瞳のオーブ\n\n使用すると、悪霊となり\n侵入者を受け入れる協力セッションに侵入する\n\n世界の主が使用すれば、一行を率いて\n別世界に侵入し、その後共に帰還する
+
+> Abyssal Eye Orb
+= 深淵の瞳のオーブ
+
+> Leave or disband a co-operative session
+= 協力セッションを離れる／解散する
+
+> A small black eye orb whose gaze never wavers.\n\nA guest or an invader uses it to return home. A host\nuses it to disband the session, but not before an\ninvader has been in the world for three minutes.
+= 決して視線の揺らがない、小さく黒い瞳のオーブ\n\nゲストや侵入者が使用すると、元の世界に戻る\n世界の主が使用すると、セッションを解散する\nただし、侵入者が世界に入ってから\n三分が過ぎるまでは解散できない
+
+> Ominous Tome
+= 不吉な書
+
+> Change the world rules
+= 世界のルールを変える
+
+> Loose pages of faded writing that describe a rite to\nlay bare one's true nature before one's allies.\n\nThe host changes the rules of the world with each use.
+= 色褪せた文字が記された、ばらばらの頁\n仲間の前で己の本性を晒す儀式が\n記されている\n\n世界の主が使用するたびに\n世界のルールが変わる
+
+> Dried Fingers
+= 干からびた五指
+
+> Taunt invaders into joining
+= 侵入者を挑発し、誘い込む
+
+> Withered fingers.\n\nThe host uses them to taunt invaders into joining,\nand again to stop.\n\nInvaders find the world more often, and may come\nagain at once after an invasion, until the world\nis closed or the taunt is stopped.
+= 干からびた五本の指\n\n世界の主が使用すると、侵入者を挑発して\n誘い込み、もう一度使用すると止める\n\n世界が閉じられるか、挑発を止めるまで\n侵入者はその世界を見つけやすくなり\n侵入の直後でも、すぐにまた侵入できる
+
+> Cursed Pendant
+= 呪われたペンダント
+
+> Cause disasters in one's own world
+= 自分の世界に災厄をもたらす
+
+> An old pendant, scratched and dull. Some say it was\ntaken from the tomb of the Gravelord.\n\nUse it in one's own world to bring disaster upon it,\nalone or as host, and again to lift the curse.\n\nIn a cursed world the dark spirits come for the\nhollow as well as for the living.
+= 傷だらけで輝きを失った、古いペンダント\n墓王の墓から持ち出されたともいわれる\n\n自分の世界で、一人の時か世界の主として\n使用すると、世界に災厄をもたらし\nもう一度使用すると、呪いを解く\n\n呪われた世界では、闇霊たちは\n生者だけでなく亡者の元にも現れる
+
+> Crimson Blossom
+= 深紅の花
+
+> Accrues curse
+= 呪いが積もる
+
+> A blood-red flower rooted in the Darksign, feeding\non its bearer.\n\nOne blooms with each death and saps the bearer's\nmaximum HP. They wither when anyone rests at a\nbonfire, or when the whole party has fallen.
+= ダークリングに根を張り、持ち主を糧とする\n血のように赤い花\n\n死ぬたびに一輪咲き、持ち主の\n最大HPを奪う\n誰かが篝火で休息するか\n一行が全滅すると枯れる
+
+> Parchment of Deliverance
+= 救済の羊皮紙
+
+> No longer used
+= 今は使われていない
+
+> A parchment that once called back certain allies of\nthe world who had fallen.\n\nIts words have faded. It crumbles to dust once\ncarried.
+= かつて、倒れた世界の味方を\n呼び戻したという羊皮紙\n\nその文字は既に薄れており\n手にすれば、塵となって崩れ去る
+
+> Death Knell
+= 弔いの鐘
+
+> Summon yourself to a co-operator
+= 協力者の元に自分を召喚する
+
+> The Death Knell tolls for those who have gone\nhollow. The faint ringing of this bell brings comfort\nand closeness to those we most yearn for. The bell\nlongs to answer your wish, but not without a price.\n\nUse in a co-operative session to summon yourself\nto one's position, or to the summon sign they left.\nBut did it have to be this way?\n\nYet its toll carries far, and not every ear that\nhears it belongs to a friend.
+= 弔いの鐘は、亡者となった者のために鳴る\nそのかすかな音色は、最も焦がれる者との\n安らぎと近さをもたらす\n鐘はあなたの願いに応えたがっているが\n代償なしには叶わない\n\n協力セッションで使用すると\n仲間の元か、仲間の残した召喚サインに\n自分を召喚する\nだが、こうなるしかなかったのだろうか？\n\nその音は遠くまで届き、それを聞く耳が\n友のものとは限らない
+
+> Strengthens the world's enemies
+= 世界の敵を強くする
+
+> A blood-red flower that drinks from every death in the\nworld it grows in.\n\nOne blooms for everyone in the session with each\ndeath, and the world's enemies grow hardier. They\nwither when anyone rests at a bonfire, or when the\nwhole party has fallen.
+= 根を張った世界のあらゆる死を\n吸い上げる、血のように赤い花\n\n誰かが死ぬたびに、セッションの全員に\n一輪ずつ咲き、世界の敵が強くなる\n誰かが篝火で休息するか\n一行が全滅すると枯れる
+
+> Vigil Soapstone
+= 通夜のろう石
+
+> Leave a sign for the Death Knell
+= 弔いの鐘のためのサインを書く
+
+> Pale soapstone bound in the Death Knell's cord and\nhung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign\nwhere you stand. An ally who rings the Death Knell\nmay come to it, for less than to your side. One\nsign is kept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a\nsign cannot choose who answers it.
+= 弔いの鐘の紐で縛られ、鐘の尾の\n羽根を下げた、淡い色のろう石\n\n協力セッションで使用すると\n今いる場所にサインを書く\n弔いの鐘を鳴らした仲間は\nあなたの傍らに来るよりも少ない代償で\nそこに来ることができる\nサインは一つだけ残り\n新しいものが古いものに置き換わる\n\n通夜を守る者は鐘に見つけられる\nだが、サインは応える者を選べない
+
+> Open the free play world?\nNothing done there is saved.
+= フリープレイの世界を開きますか？\nそこでの行動は一切保存されません
+
+> Open your world to everyone without a password?\nYour progress is saved as usual.
+= 合言葉なしで、あなたの世界を全員に公開しますか？\n進行は通常どおり保存されます
+
+> Prepare to Co-op items added to your inventory
+= Prepare to Co-op のアイテムを所持品に追加しました
+
+> Jolly cooperation!
+= 愉快な協力だ！
+
+> Jolly cooperation with\s
+= 愉快な協力だ、
+
+> \s(the Sun's warmth again in\s
+= \s(次の太陽の温もりまで\s
+
+> yourself
+= 自分自身
+
+> a Crimson Blossom
+= 深紅の花
+
+> the enemies grow hardier
+= 敵の強化
+
+> your bloodstain halved (
+= 血痕の半減 (残りソウル\s
+
+> \ssouls,\s
+= 、人間性\s
+
+> \shumanity left)
+= )
+
+> a soul level
+= ソウルレベル 1
+
+> The Death Knell's price:\s
+= 弔いの鐘の代償：
+
+> \s(far away, in\s
+= \s(遠方：
+
+> \s(far away)
+= \s(遠方)
+
+> 's summon sign
+= \sの召喚サイン
+
+> \sm away
+= \sm 先
+
+> \sm above you
+= \sm 上
+
+> \sm below you
+= \sm 下
+
+> \s(the sign glowing gold)
+= \s(金色に光るサイン)
+
+> Far away
+= 遠方
+
+> Far away, in\s
+= 遠方：
+
+> Watching\s
+= 観察中：
+
+> Summon yourself to\s
+= 召喚先：
+
+> Left / Right:\s
+= 左 / 右：
+
+> \sof\s
+= \s/\s
+
+> A or Enter: go\s\s\s\s\s\s\s\s
+= A か Enter：行く\s\s\s\s\s\s\s\s
+
+> B or Esc: back
+= B か Esc：戻る
+
+> The Death Knell falls silent
+= 弔いの鐘が鳴りやみました
+
+> The Death Knell finds no one there
+= 弔いの鐘は、そこに誰も見つけられませんでした
+
+> \sis in a boss fight
+= \sはエリアの主と戦っています
+
+> \sis in a cutscene
+= \sはムービー中です
+
+> \sis travelling
+= \sは移動中です
+
+> The summon sign is gone
+= 召喚サインが消えました
+
+> The Death Knell cannot find the summon sign
+= 弔いの鐘は召喚サインを見つけられません
+
+> The Death Knell cannot find\s
+= 弔いの鐘が見つけられない相手：
+
+> ! SOUL LEVEL DRAINED !
+= ソウルレベルを奪われた！
+
+> ! DEBUFFED !
+= 弱体化！
+
+> {} has joined!
+= {} が参加しました！
+
+> Evil spirit {} has invaded!
+= 悪霊 {} に侵入されました！
+
+> Beware! A band of {} evil spirits is breaking into this world!
+= 警告！ 悪霊 {} 体の一団がこの世界に侵入してきます！
+
+> Your Death Knell tolls uneasily... an invader is spying on you!
+= 弔いの鐘が不穏に鳴っています… 侵入者があなたを覗き見ています！
+
+> Another evil spirit is in this world. Mind your blows: you can harm each other
+= この世界には他の悪霊もいます。攻撃は互いに当たるので注意してください
+
+> {} other evil spirits are in this world. Mind your blows: you can harm each other
+= この世界には他に {} 体の悪霊がいます。攻撃は互いに当たるので注意してください
+
+> {} has left
+= {} が元の世界に戻りました
+
+> Evil spirit {} has left
+= 悪霊 {} が元の世界に戻りました
+
+> {} lost the connection
+= {} の接続が切れました
+
+> Evil spirit {} lost the connection
+= 悪霊 {} の接続が切れました
+
+> Lost the connection to the host. Returning to your world...
+= 世界の主との接続が切れました。元の世界に戻ります
+
+> World rules: allies cannot harm each other
+= 世界のルール：味方同士の攻撃は当たりません
+
+> World rules: allies can harm each other
+= 世界のルール：味方同士の攻撃が当たります
+
+> World rules: the host against the guests
+= 世界のルール：世界の主 対 ゲスト
+
+> World rules: free for all
+= 世界のルール：乱闘
+
+> Free for all needs every player on 1.4.0 or newer
+= 乱闘には、全員が 1.4.0 以降である必要があります
+
+> Invaders are taunted into this world
+= 侵入者をこの世界に誘い込んでいます
+
+> Invaders are no longer taunted into this world
+= 侵入者の誘い込みを止めました
+
+> This world is cursed
+= この世界は呪われました
+
+> The curse on this world is lifted
+= この世界の呪いが解かれました
+
+> The curse on this world has faded
+= この世界の呪いが消えました
+
+> {} has died
+= {} が死にました
+
+> Evil spirit {} has died
+= 悪霊 {} が消滅しました
+
+> Joining another world as a guest...
+= ゲストとして、別世界に入ります
+
+> Joined another world!
+= 別世界に入りました！
+
+> The power of the homeward bone consumes you...
+= 帰還の骨片の力に包まれます…
+
+> The Darksign consumes your souls and humanity...
+= ダークリングがソウルと人間性を奪います…
+
+> The power of Homeward consumes you...
+= 家路の力に包まれます…
+
+> {}'s Homeward Bone: its power consumes you...
+= {} の帰還の骨片の力に包まれます…
+
+> {}'s Darksign consumes your souls and humanity...
+= {} のダークリングがあなたのソウルと人間性を奪います…
+
+> {}'s Homeward consumes you...
+= {} の家路の力に包まれます…
+
+> {} wants to go home: close the menu to take everyone
+= {} が帰還しようとしています。全員で戻るため、メニューを閉じてください
+
+> Everyone needs a Homeward Bone: {} has none
+= 全員に帰還の骨片が必要です。{} は持っていません
+
+> Everyone needs a Homeward Bone
+= 全員に帰還の骨片が必要です
+
+> The Darksign was used in this world. Returning to your world...
+= この世界でダークリングが使われました。元の世界に戻ります
+
+> The Darksign sends the invader away
+= ダークリングが侵入者を送り返しました
+
+> Invading another world as an evil spirit
+= 悪霊となり、別世界に侵入します
+
+> Invaded another world! Defeat {} players
+= 別世界に侵入しました！ {} 人のプレイヤーを倒してください
+
+> Invasion success! Returning to your world
+= 侵入に成功しました！ 元の世界に戻ります
+
+> Invasion failed... Returning to your world
+= 侵入は失敗しました… 元の世界に戻ります
+
+> Invasion reward: {}
+= 侵入の報酬：{}
+
+> The invader is defeated. Reward: {}
+= 侵入者を倒しました。報酬：{}
+
+> The invaders are defeated. Reward: {}
+= 侵入者たちを倒しました。報酬：{}
+
+> The forest is defended: your standing with Alvina rises
+= 森を守りました。アルヴィナとの絆が深まりました
+
+> Jolly co-operation! Reward: {}
+= 愉快な協力だ！ 報酬：{}
+
+> Reward (now that there is room): {}
+= 報酬 (空きができました)：{}
+
+> {} has cursed this world with the Eye of Death
+= {} が死の瞳でこの世界を呪いました
+
+> A Gravelord Servant has cursed your world
+= 墓王の眷属があなたの世界を呪いました
+
+> Indicted by {}: your world is cursed and must stay open to invaders for {} minutes
+= {} に告罪されました。あなたの世界は呪われ、{} 分間は侵入者に開かれたままになります
+
+> You were indicted: your world is cursed and open to invaders for another {}
+= 告罪されています。あなたの世界は呪われ、あと {} は侵入者に開かれたままです
+
+> Black phantoms walk it for {} minutes
+= {} 分間、黒い霊体たちが徘徊します
+
+> The curse on your world has passed
+= あなたの世界の呪いが過ぎ去りました
+
+> This world takes no curses
+= この世界は呪えません
+
+> The Eye of Death seeks out other worlds...
+= 死の瞳が他の世界を探しています…
+
+> The Eye of Death found no world to curse
+= 死の瞳は呪う世界を見つけられませんでした
+
+> The Eye of Death has cursed {} world(s)
+= 死の瞳が呪った世界：{}
+
+> The Eye of Death is still seeking
+= 死の瞳はまだ探しています
+
+> The Gravelord Servant who cursed you is found
+= あなたを呪った墓王の眷属を見つけました
+
+> {} is indicted: their world is cursed and must stay open to invaders for {} minutes
+= {} を告罪しました。その世界は呪われ、{} 分間は侵入者に開かれたままになります
+
+> The invader you indicted is found
+= あなたが告罪した侵入者を見つけました
+
+> The Gravelord Servant is defeated
+= 墓王の眷属は敗れました
+
+> Seeking a world under invasion...
+= 侵入されている世界を探しています
+
+> A trespasser is in the forest: summoned as a Forest Hunter
+= 森に侵入者がいます。森の狩猟者として召喚されます
+
+> No world calls for a blade of the Darkmoon
+= 暗月の剣を求める世界はありません
+
+> A world under invasion calls for a blade of the Darkmoon
+= 侵入されている世界が暗月の剣を求めています
+
+> Summoned as a blade of the Darkmoon! Defeat the invader
+= 暗月の剣として召喚されました！ 侵入者を倒してください
+
+> No invader is left. Returning to your world
+= 侵入者はもういません。元の世界に戻ります
+
+> You fell in another's defense. Returning to your world
+= 他者を守って倒れました。元の世界に戻ります
+
+> {}, a blade of the Darkmoon, has come to your aid
+= 暗月の剣 {} が助けに来ました
+
+> Trespassers walk the Darkroot Garden
+= 黒い森の庭に侵入者がいます
+
+> The Darkmoon hunts the guilty
+= 暗月が罪人を狩ります
+
+> {}, a blade of the Darkmoon, has come to hunt you
+= 暗月の剣 {} があなたを狩りに来ました
+
+> Forest Hunter {} has invaded: you trespass in the Darkroot Garden!
+= 森の狩猟者 {} に侵入されました！ あなたは黒い森の庭の侵入者です
+
+> Summoned as a Forest Hunter! Defeat {} trespassers
+= 森の狩猟者として召喚されました！ {} 人の森の侵入者を倒してください
+
+> {}, whose world your Eye of Death cursed, has invaded for vengeance!
+= あなたの死の瞳に世界を呪われた {} が、復讐のために侵入しました！
+
+> Blade of the Darkmoon {} has invaded to punish your sin!
+= 暗月の剣 {} に侵入されました！ あなたの罪が罰せられます
+
+> Blade of the Darkmoon {} has invaded to punish the host's sin!
+= 暗月の剣 {} に侵入されました！ 世界の主の罪が罰せられます
+
+> Invaded a sinner's world as a blade of the Darkmoon! Defeat {} players
+= 暗月の剣として罪人の世界に侵入しました！ {} 人のプレイヤーを倒してください
+
+> The sinner is punished! Returning to your world
+= 罪人は罰せられました！ 元の世界に戻ります
+
+> Blade of the Darkmoon {} has left
+= 暗月の剣 {} が元の世界に戻りました
+
+> Blade of the Darkmoon {} lost the connection
+= 暗月の剣 {} の接続が切れました
+
+> Blade of the Darkmoon {} has died
+= 暗月の剣 {} が消滅しました
+
+> Punished by the Darkmoon: one of your sins is atoned for ({} left)
+= 暗月に罰せられました：罪がひとつ贖われました（残り {}）
+
+> A Gravelord Servant has cursed this world with the Eye of Death
+= 墓王の眷属が死の瞳でこの世界を呪いました
+
+> Your world must be open to use the Eye of Death
+= 死の瞳を使うには、あなたの世界を開いている必要があります
+
+> The Eye of Death marks you: your world stays open to invaders for {} minutes
+= 死の瞳の印を受けました。あなたの世界は {} 分間、侵入者に開かれたままです
+
+> Your world must stay open to invaders for another {}
+= あなたの世界は、あと {} は侵入者に開かれたままです
+
+> Your world is open to invaders: it must stay open for another {}
+= あなたの世界は侵入者に開かれています。あと {} は閉じられません
+
+> Your world may be closed again
+= あなたの世界を再び閉じられるようになりました
+
+> Your world must still stay open for {}: that time waits until you are back
+= あなたの世界はまだ {} は閉じられません。この時間は戻るまで進みません
+
+> The invaders have done what they came for: your world is free again
+= 侵入者たちは目的を果たしました。あなたの世界は再び自由です
+
+> The curse laid on your world by another holds for another {}
+= 他者があなたの世界にかけた呪いは、あと {} 続きます
+
+> The curse laid on your world still holds: {} left
+= あなたの世界にかけられた呪いは続いています。残り {}
+
+> Failed to create session
+= セッション作成に失敗しました
+
+> Failed to find session
+= セッションが見つかりませんでした
+
+> Failed to find session to invade
+= 侵入するセッションが見つかりませんでした
+
+> Failed to connect
+= 接続に失敗しました
+
+> No sessions found
+= セッションが見つかりません
+
+> A player in that world needs Prepare to Co-op 2.9.0 to play with your edition
+= その世界のプレイヤーは、あなたのエディションと遊ぶには Prepare to Co-op 2.9.0 が必要です
+
+> A Remastered player is in that world, and your CrossPlay is off
+= その世界には Remastered のプレイヤーがいますが、あなたの CrossPlay はオフです
+
+> A player in that world has CrossPlay off, so they can't play with your edition
+= その世界に CrossPlay がオフのプレイヤーがいるため、あなたのエディションとは遊べません
+
+> That world is in a boss fight. Try again when it is over
+= その世界はエリアの主と戦闘中です。終わってからもう一度試してください
+
+> That world was invaded recently. Invaders can enter again in {}
+= その世界は侵入されたばかりです。侵入者が再び入れるまで {}
+
+> That world is full
+= その世界は満員です
+
+> The host is busy, try again in a moment
+= 世界の主は取り込み中です。少し待ってもう一度試してください
+
+> That world takes no invaders right now
+= その世界は今、侵入者を受け入れていません
+
+> No world can take an invader right now: {}
+= 今、侵入者を受け入れられる世界はありません：{}
+
+> No world can take you right now: {}
+= 今、あなたを受け入れられる世界はありません：{}
+
+> The next one takes invaders again in {}
+= 次の世界が再び侵入者を受け入れるまで {}
+
+> Your soul level is too high for that world: it takes invaders up to soul level {}
+= その世界にはソウルレベルが高すぎます。侵入者はソウルレベル {} まで受け入れます
+
+> Your soul level is too high for the worlds open now: they take invaders up to soul level {}
+= 今開いている世界にはソウルレベルが高すぎます。侵入者はソウルレベル {} まで受け入れます
+
+> Use a lower-level character to invade that world
+= その世界に侵入するには、レベルの低いキャラクターを使ってください
+
+> Use a lower-level character to invade these worlds
+= これらの世界に侵入するには、レベルの低いキャラクターを使ってください
+
+> The worlds too low in level for you take invaders up to soul level {}. Use a lower-level character for them
+= レベルが低すぎる世界は、侵入者をソウルレベル {} まで受け入れます。レベルの低いキャラクターを使ってください
+
+> Too high in soul level for the worlds open now: {}
+= 今開いている世界にはソウルレベルが高すぎます：{}
+
+> They take invaders up to soul level {}. Invade with lower-level characters
+= 侵入者はソウルレベル {} まで受け入れます。レベルの低いキャラクターで侵入してください
+
+> Your soul level is too high to aid the worlds under invasion now: they take blades up to soul level {}
+= 今侵入されている世界を助けるにはソウルレベルが高すぎます。暗月の剣はソウルレベル {} まで受け入れます
+
+> Use a lower-level character to answer their call
+= 呼びかけに応えるには、レベルの低いキャラクターを使ってください
+
+> The connection fell through. Trying again...
+= 接続に失敗しました。もう一度試しています
+
+> Trying another world...
+= 別の世界を試しています
+
+> Returning to your world...
+= 元の世界に戻ります
+
+> The host closed their world. Returning to your world...
+= 世界の主が世界を閉じました。元の世界に戻ります
+
+> This world's journey has ended. Returning to your world...
+= この世界の旅は終わりました。元の世界に戻ります
+
+> Your world is closed. Guests return to their worlds
+= あなたの世界を閉じました。ゲストは元の世界に戻ります
+
+> Your world is closed
+= あなたの世界を閉じました
+
+> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+= あなたの世界は協力者と侵入者に開かれています。あなたと一行のアイテム発見力 +50
+
+> Your world is open to co-operators and invaders
+= あなたの世界は協力者と侵入者に開かれています
+
+> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+= あなたの世界は協力者のみに開かれています。侵入者を許可すると、あなたと一行のアイテム発見力 +50
+
+> Your world is open to co-operators only
+= あなたの世界は協力者のみに開かれています
+
+> This world is open to invaders: you have +50 item discovery here
+= この世界は侵入者に開かれています。ここではアイテム発見力 +50
+
+> This world is open to invaders
+= この世界は侵入者に開かれています
+
+> This world is closed to invaders: no item discovery bonus here
+= この世界は侵入者に閉じられています。アイテム発見力のボーナスはありません
+
+> This world is closed to invaders
+= この世界は侵入者に閉じられています
+
+> Free play: this world is cursed, and everyone here has +300 item discovery
+= フリープレイ：この世界は呪われており、全員のアイテム発見力 +300
+
+> This is the free play world: anyone may walk in, and nothing its players do here is saved
+= ここはフリープレイの世界です。誰でも入ることができ、ここでの行動は一切保存されません
+
+> In one minute the host's party may rest at a bonfire to send you home
+= 1分後から、世界の主の一行は篝火での休息であなたを送還できます
+
+> The host's party may now rest at a bonfire to send you home
+= 世界の主の一行は、篝火での休息であなたを送還できるようになりました
+
+> You may now rest at a bonfire, while out of combat, to end the invasion
+= 戦闘中でなければ、篝火での休息で侵入を終わらせられるようになりました
+
+> The bonfire's rest sends the invaders home
+= 篝火での休息により、侵入者を送還しました
+
+> The host's party rested at a bonfire. Returning to your world...
+= 世界の主の一行が篝火で休息しました。元の世界に戻ります
+
+> Waiting for the other players...
+= 他のプレイヤーを待っています
+
+> {} is fighting a boss: no resting or travel until it is decided
+= {} がエリアの主と戦っています。決着がつくまで休息も転送もできません
+
+> {} is taking everyone to a bonfire
+= {} が全員を篝火に連れていきます
+
+> {} wants to travel: close the menu to take everyone
+= {} が転送しようとしています。全員で移動するため、メニューを閉じてください
+
+> The others are travelling: close the menu to follow
+= 他のプレイヤーが転送中です。メニューを閉じるとついていきます
+
+> The others are travelling: leave the bonfire to follow
+= 他のプレイヤーが転送中です。篝火を離れるとついていきます
+
+> Waiting for {} to close the menu...
+= {} がメニューを閉じるのを待っています
+
+> The host's world has no Lordvessel yet: no travel
+= 世界の主の世界にはまだ王の器がないため、転送できません
+
+> The host has not rested at that bonfire yet
+= 世界の主はまだその篝火で休息していません
+
+> The host cannot travel right now
+= 世界の主は今、転送できません
+
+> No travel right now
+= 今は転送できません
+
+> The host did not close the menu: no travel
+= 世界の主がメニューを閉じなかったため、転送できません
+
+> The host's game cannot travel for guests (Prepare to Co-op 1.2.0 can)
+= 世界の主のゲームはゲストの転送に対応していません (Prepare to Co-op 1.2.0 から対応)
+
+> You fell before reaching the other world: the join is called off
+= 別世界に着く前に倒れたため、参加を取りやめました
+
+> Looking for a world your group of {} can invade...
+= {} 人のグループで侵入できる世界を探しています
+
+> Looking for a world to invade. Your world stays open
+= 侵入する世界を探しています。あなたの世界は開いたままです
+
+> {} is looking for a world to invade with everyone
+= {} が全員で侵入する世界を探しています
+
+> {} found no world your group can invade
+= {} はグループで侵入できる世界を見つけられませんでした
+
+> No world can take your group right now
+= 今、グループを受け入れられる世界はありません
+
+> No world can take your group right now: {}
+= 今、グループを受け入れられる世界はありません：{}
+
+> No world can take an invader right now
+= 今、侵入者を受け入れられる世界はありません
+
+> The search for a world to invade is called off
+= 侵入する世界の探索を取りやめました
+
+> The connection to Steam dropped: the search is called off. Use the orb again
+= Steamとの接続が切れたため、探索を取りやめました。もう一度オーブを使ってください
+
+> You cannot invade from your world right now
+= 今はあなたの世界から侵入できません
+
+> Not while an invader is in your world
+= 侵入者があなたの世界にいる間はできません
+
+> Not during a boss fight
+= エリアの主との戦闘中はできません
+
+> Not while the party travels
+= 一行の転送中はできません
+
+> Not while you are fallen
+= 倒れている間はできません
+
+> {} needs Prepare to Co-op 1.6.0 to invade together
+= 一緒に侵入するには、{} に Prepare to Co-op 1.6.0 が必要です
+
+> Wait until {} stands in your world
+= {} があなたの世界に現れるまで待ってください
+
+> A group invasion takes up to eight players (yours has {})
+= グループでの侵入は8人までです (現在 {} 人)
+
+> Your group invades another world. Your world closes for now
+= グループで別世界に侵入します。あなたの世界は一時的に閉じます
+
+> Invading another world. Your world closes for now
+= 別世界に侵入します。あなたの世界は一時的に閉じます
+
+> Your group invades another world. Going home first...
+= グループで別世界に侵入します。まず元の世界に戻ります
+
+> Joining your group's invasion...
+= グループの侵入に加わります
+
+> Your group's invasion is called off
+= グループの侵入を取りやめました
+
+> Your world is open again: your group is coming back
+= あなたの世界が再び開きました。グループが戻ってきます
+
+> Your world is open again
+= あなたの世界が再び開きました
+
+> Waiting for {} to open their world again...
+= {} が再び世界を開くのを待っています
+
+> Returning to {}'s world...
+= {} の世界に戻ります
+
+> {} did not open their world again
+= {} は再び世界を開きませんでした
+
+> Your group is still on its way back
+= グループはまだ戻る途中です
+
+> Not while invaders are on their way to your world
+= 侵入者があなたの世界に向かっている間はできません
+
+> An invader came into your world: the search is called off
+= 侵入者があなたの世界に入ったため、探索を取りやめました
+
+> Invaders are on their way to your world: the search is called off
+= 侵入者があなたの世界に向かっているため、探索を取りやめました
+
+> A test machine: no test host is named (testhosts HOST), so no world is searched
+= テスト機：テスト用の世界の主が指定されていないため (testhosts HOST)、世界を探しません
+
+> Prepare to Co-op\s
+= Prepare to Co-op\s
+
+> Prepare to Co-op 1.0.0
+= Prepare to Co-op 1.0.0
+
+> a newer Prepare to Co-op
+= より新しい Prepare to Co-op
+
+> an older Prepare to Co-op
+= より古い Prepare to Co-op
+
+> You have\s
+= あなたは\s
+
+> Can't join: the host has\s
+= 参加できません。世界の主のバージョン：
+
+> . Please update to join this host
+= \sです。この世界に参加するには更新してください
+
+> . The host needs to update
+= \sです。世界の主の更新が必要です
+
+> Can't invade: these worlds have\s
+= 侵入できません。これらの世界のバージョン：
+
+> . Please update to invade them
+= \sです。侵入するには更新してください
+
+> . Their hosts need to update
+= \sです。各世界の主の更新が必要です
+
+> Can't invade: this world has\s
+= 侵入できません。この世界のバージョン：
+
+> . Its host needs to update
+= \sです。その世界の主の更新が必要です
+
+> An evil spirit with\s
+= 悪霊 (
+
+> \scan't invade
+= )\sは侵入できません
+
+> A player with\s
+= プレイヤー (
+
+> \scan't join
+= )\sは参加できません
+
+> . Please update to play with them
+= \sです。一緒に遊ぶには更新してください
+
+> Please update to play with\s
+= あなたの更新が必要です。相手：
+
+> . They need to update
+= \sです。相手の更新が必要です
+
+> \sneeds to update, you have\s
+= \sは更新が必要です。あなたのバージョン：
+
+> Looking for the free play world
+= フリープレイの世界を探しています
+
+> No free play world is open. Use the orb again to open one
+= 開いているフリープレイの世界はありません。もう一度オーブを使うと開きます
+
+> The free play world is full. Use the orb again to open another
+= フリープレイの世界は満員です。もう一度オーブを使うと、別の世界を開きます
+
+> The free play world is open. Nothing done here is saved
+= フリープレイの世界を開きました。ここでの行動は一切保存されません
+
+> Free play: nothing done here is saved. The Abyssal Eye Orb leaves
+= フリープレイ：ここでの行動は一切保存されません。深淵の瞳のオーブで退出します
+
+> The free play world closed. Looking for the next one
+= フリープレイの世界が閉じました。次の世界を探しています
+
+> The free play world is yours now. The others are on their way
+= フリープレイの世界の主になりました。他のプレイヤーが向かっています
+
+> Leaving free play for the title screen. Nothing was saved
+= フリープレイを離れ、タイトル画面に戻ります。何も保存されていません
+
+> Choose Quit Game to finish leaving free play. Nothing is saved
+= 「ゲームの終了」を選ぶと、フリープレイからの退出が完了します。何も保存されません
+
+> Free play: nothing is saved. The Abyssal Eye Orb leaves for the title screen
+= フリープレイ：何も保存されません。深淵の瞳のオーブでタイトル画面に戻ります
+
+> An older free play world has room. Everyone moves there
+= 先に開いたフリープレイの世界に空きがあります。全員でそこへ移動します
+
+> Not in free play
+= フリープレイ中はできません
+
+> Free play is not available: the save file could not be protected
+= セーブデータを保護できなかったため、フリープレイは利用できません
+
+> You are open to duels. Use the Ominous Tome again to stand down
+= 決闘を受け付けています。もう一度不吉な書を使うと取り下げます
+
+> You stand down from duels
+= 決闘の受け付けを取り下げました
+
+> {} is open to duels
+= {} が決闘を受け付けています
+
+> {} is open to duels. Use the Ominous Tome to accept
+= {} が決闘を受け付けています。不吉な書を使うと応じます
+
+> {} stands down from duels
+= {} が決闘の受け付けを取り下げました
+
+> A test machine: free play needs a FreePlayRealm of its own in the INI
+= テスト機：フリープレイには、INI に専用の FreePlayRealm が必要です
+
+> Open worlds (progress saved): {} open, {} playing. Use the Crystal Eye Orb to join
+= 公開世界 (進行は保存)：{} 個、{} 人がプレイ中。結晶の瞳のオーブで参加できます
+
+> Open worlds (progress saved): {} open, {} playing. To join, set "Who can join" to Open world
+= 公開世界 (進行は保存)：{} 個、{} 人がプレイ中。「参加できる相手」を公開世界にして参加
+
+> Open worlds (progress saved): none is open. Use the Blessed Eye Orb to open yours
+= 公開世界 (進行は保存)：開いていません。祝福の瞳のオーブで自分の世界を開けます
+
+> Open worlds (progress saved): none is open. To open yours, set "Who can join" to Open world
+= 公開世界 (進行は保存)：開いていません。「参加できる相手」を公開世界にすると開けます
+
+> Free play: {} players are in the free play world. Use the Crystal Eye Orb to join
+= フリープレイ：世界に {} 人のプレイヤーがいます。結晶の瞳のオーブで参加できます
+
+> Free play: 1 player is in the free play world. Use the Crystal Eye Orb to join
+= フリープレイ：世界に 1 人のプレイヤーがいます。結晶の瞳のオーブで参加できます
+
+> Free play: no free play world is open. Use the Crystal Eye Orb to open one
+= フリープレイ：開いている世界はありません。結晶の瞳のオーブで開けます
+
+> Free play: {} players are in the free play world. To join, set "Who can join" to Free play
+= フリープレイ：世界に {} 人います。「参加できる相手」をフリープレイにして参加
+
+> Free play: 1 player is in the free play world. To join, set "Who can join" to Free play
+= フリープレイ：世界に 1 人います。「参加できる相手」をフリープレイにして参加
+
+> Free play: no free play world is open. To open one, set "Who can join" to Free play
+= フリープレイ：開いていません。「参加できる相手」をフリープレイにすると開けます
+
+> The host's party rested at a bonfire: the invasion is over
+= 世界の主の一行が篝火で休息したため、侵入は終わりました
+
+> The Darksign was used in that world: the invasion is over
+= その世界でダークリングが使われたため、侵入は終わりました
+
+> Remastered
+= Remastered
+
+> An evil spirit from {} can't invade
+= {} の悪霊は侵入できません
+
+> A {} player can't join
+= {} のプレイヤーは参加できません
+
+> Your CrossPlay is off
+= あなたの CrossPlay はオフです
+
+> They
+= 相手
+
+> Invaders need Prepare to Co-op 2.9.0 while a Remastered player is here
+= Remastered のプレイヤーがいる間、侵入者には Prepare to Co-op 2.9.0 が必要です
+
+> \sneeds Prepare to Co-op 2.9.0 while a Remastered player is here
+= \sは、Remastered のプレイヤーがいる間は Prepare to Co-op 2.9.0 が必要です
+
+> They need Prepare to Co-op 2.9.0 while a Remastered player is here
+= Remastered のプレイヤーがいる間、相手には Prepare to Co-op 2.9.0 が必要です
+
+> A player here
+= ここにいるプレイヤー
+
+> An evil spirit from Remastered can't invade
+= Remastered の悪霊は侵入できません
+
+> A Remastered player can't join
+= Remastered のプレイヤーは参加できません
+
+> \sneeds Prepare to Co-op 2.9.0 to play with Remastered players
+= \sが Remastered のプレイヤーと遊ぶには Prepare to Co-op 2.9.0 が必要です
+
+> A player here needs Prepare to Co-op 2.9.0 to play with Remastered players
+= ここにいるプレイヤーが Remastered のプレイヤーと遊ぶには Prepare to Co-op 2.9.0 が必要です
+
+> Prepare to Die Edition
+= Prepare to Die Edition
+
+> , and a\s
+= で、ここには\s
+
+> \splayer is here
+= \sのプレイヤーがいます
+
+> An evil spirit with CrossPlay off can't invade
+= CrossPlay がオフの悪霊は侵入できません
+
+> A player with CrossPlay off can't join
+= CrossPlay がオフのプレイヤーは参加できません
+
+> Their CrossPlay is off
+= 相手は CrossPlay がオフ
+
+> \shas CrossPlay off
+= \sは CrossPlay がオフ
+
+> \shas CrossPlay off, so no\s
+= \sは CrossPlay がオフのため、
+
+> \splayer can come in
+= \sのプレイヤーは入れません
+
+> Nothing interesting happens
+= 何も起こりませんでした
+
+> \s(soul level\s
+= \s(ソウルレベル\s
+
+> invaded recently
+= 侵入直後
+
+> in a boss fight
+= エリアの主と戦闘中
+
+> full
+= 満員
+
+> busy
+= 取り込み中
+
+> closed to invaders
+= 侵入不可
+
+> refused
+= 拒否
+
+> too low in level for you
+= レベルが低すぎる
+
+> on an older version
+= 旧バージョン
+
+> on a newer version
+= 新バージョン
+
+> without room for you all
+= 全員分の空きなし
+
+> not answering
+= 応答なし
+
+> A player with an older Prepare to Co-op can't join
+= より古い Prepare to Co-op のプレイヤーは参加できません
+
+> \sneeds to update
+= \sは更新が必要です
+
+> \sknocked without the password and was turned away
+= \sは合言葉なしで訪れたため、断られました
+
+> No travel while a boss fight is on
+= エリアの主との戦闘中は転送できません
+
+> No travel while an invader is in the world
+= 侵入者が世界にいる間は転送できません
+
+> No travel while the world starts over after a lost boss fight
+= エリアの主に敗れ、世界がやり直される間は転送できません
+
+> No travel while a teammate is down
+= 仲間が倒れている間は転送できません
+
+> (%ls, %ls)
+= (%ls, %ls)
+
+> (%ls, SL: %d)
+= (%ls, SL: %d)
+
+> (%ls, deaths: %d)
+= (%ls, 死亡: %d)
+
+> (%ls, SL: %d, %ls)
+= (%ls, SL: %d, %ls)
+
+> (%ls, SL: %d, %ls, lerp %dms)
+= (%ls, SL: %d, %ls, 補間 %dms)
+
+> Prepare to Co-op: hosting
+= Prepare to Co-op：世界の主
+
+> Prepare to Co-op: closing...
+= Prepare to Co-op：終了中…
+
+> Prepare to Co-op: creating session...
+= Prepare to Co-op：セッション作成中…
+
+> Invading\s
+= 侵入中：
+
+> In\s
+= 滞在中：
+
+> 's world
+= \sの世界
+
+> Returning home...
+= 元の世界に戻ります
+
+> Prepare to Co-op: invading...
+= Prepare to Co-op：侵入中…
+
+> Prepare to Co-op: joining...
+= Prepare to Co-op：参加中…
+
+> \s\s(limbo)
+= \s\s(狭間)
+
+> \s\s(spectating)
+= \s\s(観戦中)
+
+> Allies hostile\s\s
+= 味方攻撃あり\s\s
+
+> Allies in teams\s\s
+= 世界の主 対 ゲスト\s\s
+
+> Free for all\s\s
+= 乱闘\s\s
+
+> Cursed world\s\s
+= 呪われた世界\s\s
+
+> Invaders taunted
+= 侵入者を挑発中
+
+> \s\s%ls ms
+= \s\s%ls ms
+
+> \s\sSL %d
+= \s\sSL %d
+
+> \s\sdeaths %d
+= \s\s死亡 %d
+
+> \s\sSL %d  %ls ms
+= \s\sSL %d  %ls ms
+
+> You
+= あなた
+
+> \s(invader)
+= \s(侵入者)
+
+> \s(dead)
+= \s(死亡)
+
+> Spectating\s
+= 観戦中：
+
+> Waiting for the fight to be decided
+= 戦いの決着を待っています
+
+> Prepare to Co-op Edition\s
+= Prepare to Co-op Edition\s
+
+> \sis available
+= \sが公開されました
+
+> . Download the new version from NexusMods or GitHub:
+= \sです。新しいバージョンは NexusMods か GitHub で入手できます：
+
+> Vanilla summons are off: use the Blessed or Crystal Eye Orb
+= 通常の召喚は無効です。祝福の瞳のオーブか結晶の瞳のオーブを使ってください
+
+> Vanilla invasions are off: use the Chaos Eye Orb
+= 通常の侵入は無効です。混沌の瞳のオーブを使ってください
+
+> Another player rested at a bonfire: the enemies are back
+= 他のプレイヤーが篝火で休息しました。敵が復活しました
+
+> Another player rested at a bonfire: the enemies are back, your Crimson Blossoms withered
+= 他のプレイヤーが篝火で休息しました。敵が復活し、深紅の花は枯れました
+
+> Crimson Blossom received: maximum HP lowered until anyone rests
+= 深紅の花を受けました。誰かが休息するまで最大HPが下がります
+
+> The other players are waiting for you to leave the bonfire
+= 他のプレイヤーが、あなたが篝火を離れるのを待っています
+
+> The other players are waiting for you to close the menu
+= 他のプレイヤーが、あなたがメニューを閉じるのを待っています
+
+> The boss fight was lost: the world starts over
+= エリアの主に敗れました。世界がやり直されます
+
+> The boss fogs are sealed while an invader is in this world
+= 侵入者がこの世界にいる間、エリアの主の霧は封じられています
+
+> Messages stay as long as on PTDE
+= メッセージ表示時間を PTDE に合わせる
+
+> Each showing of a message at the bottom of the screen lasts 2.2 seconds, as on Prepare to Die Edition. Off: Remastered's 1.7 seconds.
+= 画面下部のメッセージの1回の表示が、Prepare to Die Edition と同じ 2.2 秒になります。OFF：Remastered の 1.7 秒。
+
+> A Prepare to Die Edition player is in that world, and your CrossPlay is off
+= その世界には Prepare to Die Edition のプレイヤーがいますが、あなたの CrossPlay はオフです
+
+> Applies at once, or when your current session ends
+= すぐに、または現在のセッションの終了時に反映されます
+
+> As host; applies at once
+= 世界の主として。すぐに反映されます
+
+> Friends / Password (progress saved)
+= フレンド / 合言葉 (進行は保存)
+
+> Open world (progress saved)
+= 公開世界 (進行は保存)
+
+> Steam friends
+= Steam フレンド
+
+> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual. Free play: one world for all, room for 64, nothing is saved.
+= フレンド / 合言葉：Steam フレンド、招待したプレイヤー、合言葉 (下の行) を設定した場合はその合言葉を持つプレイヤー。公開世界：誰でも。どちらも通常どおり保存されます。フリープレイ：全員共通の世界、64人まで、保存されません。
+
+> Friends join without the password
+= フレンドは合言葉なしで参加
+
+> As host: your Steam friends, and the Steam friends of the players in your world, join from the Steam friends lines of their Co-op settings, without the password. Off: friends need the password too. Players you invite come in either way.
+= 世界の主として：あなたの Steam フレンドと、あなたの世界にいるプレイヤーの Steam フレンドは、自分の協力プレイの設定にある Steam フレンドの行から、合言葉なしで参加できます。オフ：フレンドにも合言葉が必要です。あなたが招待したプレイヤーは、どちらの場合も入れます。
+
+> To join: the Co-op settings (F1, or Y in the start menu), then their name
+= 参加するには：協力プレイの設定 (F1、またはスタートメニューで Y) で相手の名前を選びます
+
+> Your friend {} is playing: invite them from the Co-op settings
+= フレンドの {} がプレイ中です。協力プレイの設定から招待できます
+
+> Your friend {} is playing Prepare to Co-op
+= フレンドの {} が Prepare to Co-op をプレイ中です
+
+> {} of your friends are playing: see the Co-op settings (F1, or Y in the start menu)
+= フレンド {} 人がプレイ中です。協力プレイの設定 (F1、またはスタートメニューで Y) をご覧ください
+
+> Your friend {} opened a world
+= フレンドの {} が世界を開きました
+
+> Your friend {} is playing in {}
+= フレンドの {} が {} でプレイ中です
+
+> {} invites you to their world
+= {} があなたを自分の世界に招待しています
+
+> not available with this steam_api.dll
+= この steam_api.dll では利用できません
+
+> off (ShowFriends)
+= オフ (ShowFriends)
+
+> none playing right now
+= 今はプレイ中なし
+
+> %d playing
+= プレイ中 %d
+
+> Your Steam friends who are playing Prepare to Co-op, on either edition, are listed below this line. Choose a friend who is in a world to join it without the password; as host, choose one who is not to invite them. Only your Steam friends see where you play (ShowFriends).
+= どちらのエディションでも、Prepare to Co-op をプレイ中の Steam フレンドがこの行の下に並びます。世界にいるフレンドを選ぶと、合言葉なしでその世界に参加します。世界の主として、世界にいないフレンドを選ぶと招待します。あなたがどこでプレイしているかは、Steam フレンドにだけ見えます (ShowFriends)。
+
+> %d players
+= プレイヤー %d
+
+> invites you. A / Enter: join
+= 招待あり。A / Enter：参加
+
+> A / Enter: join
+= A / Enter：参加
+
+> needs their password
+= 合言葉が必要
+
+> in free play
+= フリープレイ中
+
+> on another version of the mod
+= MOD のバージョンが別
+
+> in a world
+= 世界に参加中
+
+> A / Enter: invite to your world
+= A / Enter：自分の世界に招待
+
+> A / Enter: open your world and invite
+= A / Enter：世界を開いて招待
+
+> invited
+= 招待済み
+
+> playing, in no world
+= プレイ中、世界には不在
+
+> This friend invited you to their world. A or Enter joins it now, as the Crystal Eye Orb does: you arrive at the host's last bonfire, in your own body. No password is needed.
+= このフレンドがあなたを自分の世界に招待しました。A か Enter で、結晶の瞳のオーブと同じように今すぐ参加します。自分の体のまま、世界の主が最後に休息した篝火に着きます。合言葉は不要です。
+
+> This friend is in {}'s world.\s
+= このフレンドは {} の世界にいます。
+
+> A or Enter joins this world now, as the Crystal Eye Orb does: you arrive at the host's last bonfire, in your own body. No password is needed.
+= A か Enter で、結晶の瞳のオーブと同じように今すぐこの世界に参加します。自分の体のまま、世界の主が最後に休息した篝火に着きます。合言葉は不要です。
+
+> Its host lets in players with its password only. Ask for the password, or ask the host to invite you or to turn on "Friends join without the password".
+= この世界の主は、合言葉を持つプレイヤーだけを受け入れます。合言葉を聞くか、世界の主に招待してもらうか、「フレンドは合言葉なしで参加」をオンにしてもらってください。
+
+> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Crystal Eye Orb.
+= このフレンドは、何も保存されないフリープレイの世界にいます。そこへ行くには、「参加できる相手」をフリープレイにして、結晶の瞳のオーブを使ってください。
+
+> This friend's Prepare to Co-op speaks another version of the co-op: update both games to play together.
+= このフレンドの Prepare to Co-op は、協力プレイのバージョンが異なります。一緒に遊ぶには、両方のゲームを更新してください。
+
+> This friend is in a world. What it is and whether you can join shows here in a moment.
+= このフレンドは世界にいます。どんな世界か、参加できるかは、まもなくここに表示されます。
+
+> A or Enter invites this friend to your world. Their game tells them at once, and they join from their own Co-op settings without the password.
+= A か Enter で、このフレンドをあなたの世界に招待します。相手のゲームにすぐ通知され、相手は自分の協力プレイの設定から合言葉なしで参加します。
+
+> A or Enter opens your world, as the Blessed Eye Orb does, and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+= A か Enter で、祝福の瞳のオーブと同じようにあなたの世界を開き、このフレンドを招待します。相手のゲームにすぐ通知され、相手は自分の協力プレイの設定から合言葉なしで参加します。
+
+> You invited this friend. They join from their own Co-op settings; the invitation stands while your world is open.
+= このフレンドを招待しました。相手は自分の協力プレイの設定から参加します。招待は、あなたの世界が開いている間有効です。
+
+> This friend is playing in their own world. To invite them, set "Who can join" to Friends / Password and choose this line again, or wait for them to open their world.
+= このフレンドは自分の世界でプレイ中です。招待するには、「参加できる相手」をフレンド / 合言葉にして、もう一度この行を選んでください。または、相手が世界を開くのを待ってください。
+
+> The friends list is off (ShowFriends): no friend's world can be found
+= フレンド一覧がオフです (ShowFriends)。フレンドの世界は見つけられません
+
+> No friend's world is open to you right now
+= 今、参加できるフレンドの世界はありません
+
+> Your friends who play are listed in the Co-op settings (F1, or Y in the start menu)
+= プレイ中のフレンドは、協力プレイの設定 (F1、またはスタートメニューで Y) に並びます
+
+> Joining {}'s world
+= {} の世界に参加します
+
+> {} did not let you in: their world asks friends for its password
+= {} の世界に入れませんでした。この世界はフレンドにも合言葉が必要です
+
+> {}'s world is no longer open
+= {} の世界はもう開いていません
+
+> Leave your session first to join a friend
+= フレンドに参加するには、先にセッションを離れてください
+
+> Load your character first to join a friend
+= フレンドに参加するには、先にキャラクターをロードしてください
+
+> Invited {}
+= {} を招待しました
+
+# ---- Dark Souls III only (tools/lang_ds3.py) ----
+# Lines for Dark Souls III alone, which Dark Souls 1's tools and builds skip: first the texts only it shows, then texts
+# both games show in Dark Souls III's own words. The names of its items and places are the game's own in this language
+# (its message files); all else is Prepare to Co-op's own translation.
+
+DS3> This game's steam_api64.dll is a Steam emulator, not the Steam client.
+DS3= このゲームの steam_api64.dll は Steam クライアントではなく、Steam エミュレーターです。
+
+DS3> Prepare to Co-op plays online through Steam itself,
+DS3= Prepare to Co-op は Steam そのものを通じてオンラインで動作しますが、
+
+DS3> Start Dark Souls III through the Steam client to play online.
+DS3= オンラインで遊ぶには、Steam クライアントから Dark Souls III を起動してください。
+
+DS3> Friends / Password: your Steam friends, players you invite and, with a password set (the row below), anyone who has it. Open world: anyone. Both save as usual.
+DS3= フレンド / 合言葉：Steam フレンド、招待したプレイヤー、合言葉 (下の行) を設定した場合はその合言葉を持つプレイヤー。公開世界：誰でも。どちらも通常どおり保存されます。
+
+DS3> Y: Co-op settings
+DS3= Y: 協力プレイの設定
+
+DS3> Prepare to Co-op Settings
+DS3= Prepare to Co-op 設定
+
+DS3> 6 (the game's)
+DS3= 6 (ゲーム本来)
+
+DS3> 12 a second (the game's)
+DS3= 毎秒12回 (ゲーム本来)
+
+DS3> Others may invade your session as dark spirits. Free play is always open to invaders.
+DS3= 他のプレイヤーが、闇霊としてあなたのセッションに侵入できます。フリープレイには常に侵入できます。
+
+DS3> How far above your world's strongest co-op player an invader's soul level may be.
+DS3= 侵入者のソウルレベルが、あなたの世界で最も強い協力プレイヤーをどれだけ上回ってよいかです。
+
+DS3> The other players' characters, embered or not, carry the light around them that the game gives only yours.
+DS3= 他のプレイヤーのキャラクターも、残り火の力の有無にかかわらず、ゲームが自分のキャラクターだけに与える周囲の光をまといます。
+
+DS3> The same light on another player drawn as a phantom, whatever its colour.
+DS3= 霊体として表示される他のプレイヤーにも、その色を問わず同じ光を与えます。
+
+DS3> Dark spirit {} has invaded!
+DS3= 闇霊 {} に侵入されました！
+
+DS3> Beware! A band of {} dark spirits is breaking into this world!
+DS3= 警告！ 闇霊 {} 体の一団がこの世界に侵入してきます！
+
+DS3> Another dark spirit is in this world. Mind your blows: you can harm each other
+DS3= この世界には他の闇霊もいます。攻撃は互いに当たるので注意してください
+
+DS3> {} other dark spirits are in this world. Mind your blows: you can harm each other
+DS3= この世界には他に {} 体の闇霊がいます。攻撃は互いに当たるので注意してください
+
+DS3> Dark spirit {} has left
+DS3= 闇霊 {} が元の世界に戻りました
+
+DS3> Dark spirit {} lost the connection
+DS3= 闇霊 {} の接続が切れました
+
+DS3> Dark spirit {} has died
+DS3= 闇霊 {} が消滅しました
+
+DS3> The power of the Homeward Bone consumes you...
+DS3= 帰還の骨片の力に包まれます…
+
+DS3> The Darksign consumes all your souls...
+DS3= ダークリングがあなたの全てのソウルを奪います…
+
+DS3> A homeward power consumes you...
+DS3= 帰還の力に包まれます…
+
+DS3> {}'s Darksign consumes all your souls...
+DS3= {} のダークリングがあなたの全てのソウルを奪います…
+
+DS3> {}'s homeward power consumes you...
+DS3= {} の帰還の力に包まれます…
+
+DS3> Invading another world as a dark spirit
+DS3= 闇霊となり、別世界に侵入します
+
+DS3> The host cannot travel between bonfires yet
+DS3= 世界の主はまだ篝火間を転送できません
+
+DS3> {} needs a newer Prepare to Co-op to invade together
+DS3= 一緒に侵入するには、{} により新しい Prepare to Co-op が必要です
+
+DS3> A dark spirit with\s
+DS3= 闇霊 (
+
+DS3> Pale Tongue
+DS3= 青ざめた舌
+
+DS3> Pale Tongues
+DS3= 青ざめた舌
+
+DS3> Ember
+DS3= 残り火
+
+DS3> Embers
+DS3= 残り火
+
+DS3> A dark spirit from {} can't invade
+DS3= {} の闇霊は侵入できません
+
+DS3> A dark spirit with CrossPlay off can't invade
+DS3= CrossPlay がオフの闇霊は侵入できません
+
+DS3> An old pendant, scratched and dull. Some say it was\ntaken from the tomb of High Lord Wolnir.\n\nUse it in one's own world to bring disaster upon it,\nalone or as host, and again to lift the curse.\n\nIn a cursed world the dark spirits come for the\nhollow as well as for the living.
+DS3= 傷だらけで輝きを失った、古いペンダント\n覇王ウォルニールの墓から持ち出されたともいわれる\n\n自分の世界で、一人の時か世界の主として\n使用すると、世界に災厄をもたらし\nもう一度使用すると、呪いを解く\n\n呪われた世界では、闇霊たちは\n生者だけでなく亡者の元にも現れる
+
+DS3> The Death Knell tolls for those who have gone\nHollow. The faint ringing of this bell brings comfort\nand closeness to those we most yearn for. The bell\nlongs to answer your wish, but not without a price.\n\nYet its toll carries far, and not every ear that\nhears it belongs to a friend.\n\nUse in a co-operative session to summon yourself\nto one's position, or to the summon sign they left.\nBut did it have to be this way?
+DS3= 弔いの鐘は、亡者となった者のために鳴る\nそのかすかな音色は、最も焦がれる者との\n安らぎと近さをもたらす\n鐘はあなたの願いに応えたがっているが\n代償なしには叶わない\n\nその音は遠くまで届き、それを聞く耳が\n友のものとは限らない\n\n協力セッションで使用すると\n仲間の元か、仲間の残した召喚サインに自分を召喚する\nだが、こうなるしかなかったのだろうか？
+
+DS3> Pale soapstone bound in the Death Knell's cord and\nhung with feathers of the bell's tail.\n\nUse in a co-operative session to leave a sign\nwhere you stand. An ally who rings the Death Knell\nmay come to it in place of your side. One sign is\nkept; a new one replaces the last.\n\nThose who keep vigil are found by the bell, but a\nsign cannot choose who answers it.
+DS3= 弔いの鐘の紐で縛られ、鐘の尾の\n羽根を下げた、淡い色のろう石\n\n協力セッションで使用すると\n今いる場所にサインを書く\n弔いの鐘を鳴らした仲間は\nあなたの傍らの代わりに、そこに来ることができる\nサインは一つだけ残り\n新しいものが古いものに置き換わる\n\n通夜を守る者は鐘に見つけられる\nだが、サインは応える者を選べない
+
+DS3> A withered finger with many knuckles.\n\nThe host of a co-operative session uses it to taunt invaders into joining, and again to stop.\n\nInvaders find the world more often, and may come again at once after an invasion, until the world is closed or the taunt is stopped.
+DS3= 干からびた、節の多い指\n\n協力セッションの世界の主が使用すると\n侵入者を挑発して誘い込み\nもう一度使用すると止める\n\n世界が閉じられるか、挑発を止めるまで\n侵入者はその世界を見つけやすくなり\n侵入の直後でも、すぐにまた侵入できる
+
+DS3> not available with this steam_api64.dll
+DS3= この steam_api64.dll では利用できません
+
+DS3> Your Steam friends who are playing Prepare to Co-op for Dark Souls III are listed below this line. Choose a friend who is in a world to join it without the password; as host, choose one who is not to invite them. Only your Steam friends see where you play (ShowFriends).
+DS3= Dark Souls III 版をプレイ中の Steam フレンドが下に並びます。世界にいるフレンドを選ぶと合言葉なしで参加し、世界の主がそれ以外のフレンドを選ぶと招待します。居場所はフレンドにだけ見えます (ShowFriends)。
+
+DS3> \ssouls left)
+DS3= )
+
+DS3> Consumed King's Garden
+DS3= 妖王の庭
+
+DS3> Lothric Castle
+DS3= ロスリック城
+
+DS3> Farron Keep
+DS3= ファランの城塞
+
+DS3> Anor Londo
+DS3= アノール・ロンド
+
+DS3> Smouldering Lake
+DS3= 燻りの湖
+
+DS3> the Profaned Capital
+DS3= 罪の都
+
+DS3> the Untended Graves
+DS3= 無縁墓地
+
+DS3> Firelink Shrine
+DS3= 火継ぎの祭祀場
+
+DS3> the Cemetery of Ash
+DS3= 灰の墓所
+
+DS3> the High Wall of Lothric
+DS3= ロスリックの高壁
+
+DS3> the Undead Settlement
+DS3= 不死街
+
+DS3> Archdragon Peak
+DS3= 古竜の頂
+
+DS3> the Road of Sacrifices
+DS3= 生贄の道
+
+DS3> the Grand Archives
+DS3= 大書庫
+
+DS3> the Cathedral of the Deep
+DS3= 深みの聖堂
+
+DS3> Irithyll of the Boreal Valley
+DS3= 冷たい谷のイルシール
+
+DS3> the Catacombs of Carthus
+DS3= カーサスの地下墓
+
+DS3> Irithyll Dungeon
+DS3= イルシールの地下牢
+
+DS3> the Kiln of the First Flame
+DS3= 最初の火の炉
+
+DS3> the Painted World of Ariandel
+DS3= アリアンデル絵画世界
+
+DS3> the Grand Roof
+DS3= 大屋根
+
+DS3> the Kiln of Flame
+DS3= 火の炉
+
+DS3> the Dreg Heap
+DS3= 吹き溜まり
+
+DS3> the Ringed City
+DS3= 輪の都
+
+DS3> Filianore's Rest
+DS3= フィリアノールの寝所
+
+DS3> the Dragon Ruins
+DS3= 古竜遺跡
+
+DS3> the Round Plaza
+DS3= 円舞台
+
+# Of the shared texts:
+
+DS3> As host: your Steam friends, and the Steam friends of the players in your world, join from the Steam friends lines of their Co-op settings, without the password. Off: friends need the password too. Players you invite come in either way.
+DS3= 世界の主として：あなたと、あなたの世界にいるプレイヤーの Steam フレンドは、Steam フレンドの行から合言葉なしで参加できます。オフ：フレンドにも合言葉が必要です。招待した相手は常に入れます。
+
+DS3> While your world is open to invaders, you and your co-op players have +50 item discovery.
+DS3= あなたの世界が侵入者に開かれている間、あなたと協力プレイヤーの発見力が +50 されます。
+
+DS3> Your world is open to co-operators and invaders: +50 item discovery for you and your party
+DS3= あなたの世界は協力者と侵入者に開かれています。あなたと一行の発見力 +50
+
+DS3> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
+DS3= あなたの世界は協力者のみに開かれています。侵入者を許可すると、あなたと一行の発見力 +50
+
+DS3> This world is open to invaders: you have +50 item discovery here
+DS3= この世界は侵入者に開かれています。ここでは発見力 +50
+
+DS3> This world is closed to invaders: no item discovery bonus here
+DS3= この世界は侵入者に閉じられています。発見力のボーナスはありません
+
+DS3> That place needs the DLC {}, which you do not have
+DS3= その場所には、あなたが持っていない DLC「{}」が必要です
+
+DS3> That place needs the DLC {}, which the host does not have
+DS3= その場所には、世界の主が持っていない DLC「{}」が必要です
+
+DS3> The connection to Steam dropped: the search is called off. Use the Baleful Eye Orb again
+DS3= Steamとの接続が切れたため、探索を取りやめました。もう一度、禍々しい瞳のオーブを使ってください
+
+DS3> No free play world is open. Use it again to open one
+DS3= 開いているフリープレイの世界はありません。もう一度使うと開きます
+
+DS3> The free play world is full. Use it again to open another
+DS3= フリープレイの世界は満員です。もう一度使うと、別の世界を開きます
+
+DS3> Free play: nothing done here is saved. The Vesper Crystal leaves
+DS3= フリープレイ：ここでの行動は一切保存されません。晩祷の水晶で退出します
+
+DS3> Free play: nothing is saved. The Vesper Crystal leaves for the title screen
+DS3= フリープレイ：何も保存されません。晩祷の水晶でタイトル画面に戻ります
+
+DS3> Open worlds (progress saved): {} open, {} playing. Use the Pilgrim's Lantern to join
+DS3= 公開世界 (進行は保存)：{} 個、{} 人がプレイ中。巡礼のランタンで参加できます
+
+DS3> Open worlds (progress saved): none is open. Use the Hearth Bell to open yours
+DS3= 公開世界 (進行は保存)：開いていません。炉辺の鐘で自分の世界を開けます
+
+DS3> Free play: {} players are in the free play world. Use the Pilgrim's Lantern to join
+DS3= フリープレイ：世界に {} 人のプレイヤーがいます。巡礼のランタンで参加できます
+
+DS3> Free play: 1 player is in the free play world. Use the Pilgrim's Lantern to join
+DS3= フリープレイ：世界に 1 人のプレイヤーがいます。巡礼のランタンで参加できます
+
+DS3> Free play: no free play world is open. Use the Pilgrim's Lantern to open one
+DS3= フリープレイ：開いている世界はありません。巡礼のランタンで開けます
+
+DS3> Hearth Bell
+DS3= 炉辺の鐘
+
+DS3> A bronze bell that never quite grows cold. It once\nhung above a bonfire, that the lost might find its\nwarmth. The ember in it still burns.\n\nRing it to create a co-operative session. Players\nwho share your password may then join your world at any\ntime, wherever you are.
+DS3= 決して冷えきることのない、青銅の鐘\nかつては篝火の上に吊るされ、迷い人を\nその温もりへと導いた。火種は今も残る\n\n鳴らすと、協力セッションを作る\n合言葉を同じくする者たちは、その後\nあなたがどこにいても、いつでも\nその世界に入ることができる
+
+DS3> Pilgrim's Lantern
+DS3= 巡礼のランタン
+
+DS3> An iron lantern carried by pilgrims who walk alone.\nThe pale flame within leans toward the sound of a\nHearth Bell, however far away.\n\nRaise it to join the world of a player who shares\nyour password. You travel in your own body and keep\nall that you gain.
+DS3= 独り歩む巡礼者が携えた、鉄のランタン\n内なる青白い炎は、どれほど遠くとも\n炉辺の鐘の音へと傾く\n\n掲げると、合言葉を同じくする者の\n世界に入る。自らの体のままで渡り\n得たものは全て自分のものとなる
+
+DS3> Baleful Eye Orb
+DS3= 禍々しい瞳のオーブ
+
+DS3> Kin to the Red Eye Orb, but this eye has never\nclosed. It weeps blood for every world it has looked\nupon.\n\nUse to invade, as a dark spirit, a co-operative\nsession that welcomes invaders.\n\nA host who uses it leads the whole party into\nanother world, and returns with them after.
+DS3= 赤い瞳のオーブに似て、決して閉じぬ瞳\n覗き見た世界の数だけ、血の涙を流す\n\n使用すると、闇霊となり\n侵入者を受け入れる協力セッションに侵入する\n\n世界の主が使えば、一行を率いて\n別世界に侵入し、その後共に帰還する
+
+DS3> Vesper Crystal
+DS3= 晩祷の水晶
+
+DS3> A dark crystal wrapped in mourning cloth, kin to the\nBlack Separation Crystal. The last light of day is\ncaught within it.\n\nA guest or an invader uses it to return home. A host\nuses it to disband the session, but not before an\ninvader has been in the world for three minutes.
+DS3= 喪の布に包まれた、暗い水晶\n決別の黒水晶に近しく\n一日の最後の光が閉じ込められている\n\nゲストや侵入者が使うと、元の世界に戻る\n世界の主が使うと、セッションを解散する\nただし、侵入者が世界に入ってから\n三分が過ぎるまでは解散できない
+
+DS3> This friend invited you to their world. A or Enter joins it now, as the Pilgrim's Lantern does: you arrive at the host's last bonfire, in your own body. No password is needed.
+DS3= このフレンドがあなたを自分の世界に招待しました。A か Enter で、巡礼のランタンと同じように今すぐ参加します。自分の体のまま、世界の主が最後に休息した篝火に着きます。合言葉は不要です。
+
+DS3> A or Enter joins this world now, as the Pilgrim's Lantern does: you arrive at the host's last bonfire, in your own body. No password is needed.
+DS3= A か Enter で、巡礼のランタンと同じように今すぐこの世界に参加します。自分の体のまま、世界の主が最後に休息した篝火に着きます。合言葉は不要です。
+
+DS3> This friend is in the free play world, where nothing is saved. To go there too, set "Who can join" to Free play and use the Pilgrim's Lantern.
+DS3= このフレンドは、何も保存されないフリープレイの世界にいます。そこへ行くには、「参加できる相手」をフリープレイにして、巡礼のランタンを使ってください。
+
+DS3> A or Enter opens your world, as the Hearth Bell does, and invites this friend to it. Their game tells them at once, and they join from their own Co-op settings without the password.
+DS3= A か Enter で、炉辺の鐘と同じようにあなたの世界を開き、このフレンドを招待します。相手のゲームにすぐ通知され、相手は自分の協力プレイの設定から合言葉なしで参加します。
+
+DS3> Vanilla summons are off: use the Hearth Bell or the Pilgrim's Lantern
+DS3= 通常の召喚は無効です。炉辺の鐘か巡礼のランタンを使ってください
+
+DS3> Vanilla invasions are off: use the Baleful Eye Orb
+DS3= 通常の侵入は無効です。禍々しい瞳のオーブを使ってください
+
+DS3> Free play: everyone here has +300 item discovery
+DS3= フリープレイ：全員の発見力 +300
+
+DS3> Covenant protectors
+DS3= 誓約による守護者
+
+DS3> How many Blades of the Darkmoon and Blue Sentinels may come to your aid while an invader is in your world.
+DS3= 侵入者があなたの世界にいる間、助けに来られる暗月の剣と青の守護者の人数です。
+
+DS3> Alone in your own world, your covenant summons you: Blades of the Darkmoon and Blue Sentinels to a world under invasion, Watchdogs of Farron and Aldrich Faithful to invade a trespasser on their ground.
+DS3= 自分の世界に一人でいると、誓約があなたを召喚します。暗月の剣と青の守護者は侵入されている世界へ、ファランの番人と神喰らいの守り手は、その地に踏み入った者の世界への侵入に。
+
+DS3> For an invader who wins, a Pale Tongue for each co-op player defeated. For you and your co-op players, an Ember for each invader who falls. Your covenant's own reward comes on top.
+DS3= 侵入者が勝つと、倒した協力プレイヤー一人につき青ざめた舌を一つ得ます。あなたと協力プレイヤーは、侵入者が一人倒れるごとに残り火を一つ得ます。誓約の報酬はこれに加わります。
+
+DS3> Mad dark spirit {}
+DS3= 狂った闇霊 {}
+
+DS3> Watchdog of Farron {}
+DS3= ファランの番人 {}
+
+DS3> Aldrich Faithful {}
+DS3= 神喰らいの守り手 {}
+
+DS3> Blade of the Darkmoon {}
+DS3= 暗月の剣 {}
+
+DS3> Blue Sentinel {}
+DS3= 青の守護者 {}
+
+DS3> {} has invaded!
+DS3= {} に侵入されました！
+
+DS3> A trespasser is in the woods of Farron: summoned as a Watchdog of Farron
+DS3= ファランの森に踏み入った者がいます。ファランの番人として召喚されます
+
+DS3> A trespasser is in the ruined cathedral: summoned as an Aldrich Faithful
+DS3= 廃聖堂に踏み入った者がいます。神喰らいの守り手として召喚されます
+
+DS3> Summoned as a Watchdog of Farron! Defeat {} trespassers
+DS3= ファランの番人として召喚されました！ 踏み入った {} 人を倒してください
+
+DS3> Summoned as an Aldrich Faithful! Defeat {} trespassers
+DS3= 神喰らいの守り手として召喚されました！ 踏み入った {} 人を倒してください
+
+DS3> Invaded another world as a mad dark spirit! Defeat {} players
+DS3= 狂った闇霊として別世界に侵入しました！ {} 人のプレイヤーを倒してください
+
+DS3> Everyone here is your foe, invaders too. Each player who falls earns you a Vertebra Shackle
+DS3= ここでは侵入者も含め、全員が敵です。プレイヤーが一人倒れるごとに枷の椎骨を一つ得ます
+
+DS3> Trespassers walk the woods of Farron
+DS3= ファランの森に踏み入った者がいます
+
+DS3> Trespassers walk the ruined cathedral
+DS3= 廃聖堂に踏み入った者がいます
+
+DS3> Summoned as a Blue Sentinel! Defeat the invader
+DS3= 青の守護者として召喚されました！ 侵入者を倒してください
+
+DS3> {} has come to your aid
+DS3= {} が助けに来ました
+
+DS3> {} has come to hunt you
+DS3= {} があなたを狩りに来ました
+
+DS3> Proof of a Concord Kept
+DS3= 約定の証
+
+DS3> Proofs of a Concord Kept
+DS3= 約定の証
+
+DS3> Wolf's Blood Swordgrass
+DS3= 狼血の剣草
+
+DS3> Human Dregs
+DS3= 人の澱み
+
+DS3> Vertebra Shackle
+DS3= 枷の椎骨
+
+DS3> Vertebra Shackles
+DS3= 枷の椎骨
+
+DS3> A world under invasion calls for your aid
+DS3= 侵入されている世界があなたの助けを求めています
+
+DS3> \smin)
+DS3= \s分)
+
+DS3> Password worlds: {} open, {} playing. To join, set "Who can join" to Friends / Password
+DS3= 合言葉の世界：{} 個、{} 人がプレイ中。「参加できる相手」をフレンド / 合言葉にして参加
+
+DS3> Your friend {} has a world open to you
+DS3= フレンドの {} の世界に参加できます
+
+DS3> {} of your friends have worlds open to you
+DS3= フレンド {} 人の世界に参加できます
