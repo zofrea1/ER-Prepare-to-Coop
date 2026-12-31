@@ -24,6 +24,7 @@
 #include "scaling.h"
 #include "spectate.h"
 #include "team.h"
+#include "unread.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -174,7 +175,7 @@ bool remote(const char* line, char* reply, size_t size) {
     const std::string first(line, std::strcspn(line, " "));
     if (first != "cooldowns" && first != "team" && first != "scale" && first != "spectate" && first != "knell" && first != "mount" &&
         first != "memory" && first != "parries" && first != "runners" && first != "parry" && first != "boss" && first != "arrivals" &&
-        first != "jolly" && first != "blossom" && first != "samespot") {
+        first != "jolly" && first != "blossom" && first != "samespot" && first != "late") {
         return false;
     }
     const std::lock_guard<std::mutex> lock(g_mutex);
@@ -212,6 +213,7 @@ void tick() {
                           : w[0] == "runners" && w.size() == 3 && w[1] == "minds" && (w[2] == "0" || w[2] == "1") ? (runners::set_minds(w[2] == "1"), true)
                           : w[0] == "parries" && w.size() == 2 && (w[1] == "0" || w[1] == "1") ? (parries::set_on(w[1] == "1"), true)
                           : w[0] == "samespot" && w.size() == 2 && (w[1] == "0" || w[1] == "1") ? (samespot::set_on(w[1] == "1"), true)
+                          : w[0] == "late" && w.size() == 2 ? (unread::answer_late(std::atof(w[1].c_str())), true)
                           : w[0] == "runners" || w[0] == "parry" || w[0] == "boss" ? runnercmd::command(w)
                           : w[0] == "jolly"    ? jolly::command(w)
                           : w[0] == "blossom"  ? blossoms::command(w)

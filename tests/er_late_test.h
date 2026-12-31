@@ -405,6 +405,73 @@ inline int run_queue() {
     return failed;
 }
 
+// ---------------------------------------------------------------- who is drawn
+// The game: a guest's character is made with its drawing off. `load_end` switches on whoever is here then, and `event` (once,
+// when they arrive) whoever is here then. The rule runs each frame once our load is over.
+struct Showing {
+    double made = 0, event = -1;  // seconds from our load's end; -1 no event reaches us
+    bool came = false;            // we have seen them arrive
+    double stands = 0, look = 0;  // their word, their parts (seconds after they were made)
+};
+struct Shown {
+    double at = -1;  // drawn from here on
+    int by_us = 0;
+};
+inline Shown play(const Showing& s) {
+    Drawn d;
+    Shown r;
+    bool drawn = s.made <= 0;  // (502A10)
+    for (double t = 0; t < 20; t += 1.0 / 60) {
+        const bool here = t >= s.made;
+        if (here && s.event >= 0 && t >= s.event && t < s.event + 0.02) drawn = true;  // (59D2C0; before it was made it is lost)
+        if (d.next({here ? 7u : 0u, here && t >= s.made + 0.1, drawn, t >= s.stands, s.came, t >= s.made + s.look}, t)) {
+            drawn = true;
+            ++r.by_us;
+        }
+        if (here && drawn && r.at < 0) r.at = t;
+    }
+    return r;
+}
+inline int run_drawn() {
+    int failed = 0;
+    const auto check = [&](bool ok, const char* what) {
+        if (!ok) {
+            ++failed;
+            std::printf("  FAIL (who is drawn): %s\n", what);
+        }
+    };
+    Shown r = play({-0.2});
+    check(r.at == 0 && !r.by_us, "made before our load's end: the game's own work");
+    r = play({1.0});
+    check(r.by_us == 1 && r.at < 1.15, "made one second after it, and here before us: at once (the report of 12-31)");
+    r = play({1.0, 0.5});
+    check(r.by_us == 1 && r.at < 1.15, "their event came before their character: it is lost");
+    r = play({5.0, 5.4, true, 5.1});
+    check(!r.by_us && r.at > 5.39 && r.at < 5.45, "somebody new: their own event, not we");
+    r = play({5.0, -1, true, 5.1});
+    check(r.by_us == 1 && r.at > 7.0 && r.at < 7.3, "somebody new whose event is lost: after the patience");
+    r = play({1.0, -1, false, 0, 0.6});
+    check(r.by_us == 1 && r.at > 1.59 && r.at < 1.75, "not before their look is read");
+    r = play({1.0, -1, false, 0, 90});
+    check(r.by_us == 1 && r.at < 3.3, "a look that is never read keeps nobody unseen");
+    r = play({1.0, -1, false, 4});
+    check(r.by_us == 1 && r.at > 3.99 && r.at < 4.1, "not while they are still loading");
+    r = play({1.0, -1, false, 90});
+    check(!r.by_us && r.at < 0, "somebody who never stands is left alone");
+    {   // what the game hides later stays hidden, and another character begins anew
+        Drawn d;
+        check(!d.next({7, true, true, true, false, true}, 1) && d.done(), "drawn");
+        for (double t = 1; t < 9; t += 0.1) check(!d.next({7, true, false, true, false, true}, t), "hidden by the game: not ours");
+        check(!d.next({}, 9) && !d.done(), "gone");
+        check(d.next({7, true, false, true, false, true}, 9.1), "the same place in memory, another character");
+        check(!d.next({7, true, false, true, false, true}, 9.2), "once");
+        check(d.next({8, true, false, true, false, true}, 9.3), "at once another one");
+        check(!d.next({8, false, false, true, false, true}, 9.4) && !d.done(), "made anew without a frame between");
+        check(d.next({8, true, false, true, false, true}, 9.5), "... and seen again");
+    }
+    return failed;
+}
+
 inline int run() {
     int failed = 0;
     const auto check = [&](bool ok, const char* what) {
@@ -444,7 +511,7 @@ inline int run() {
             check(!w.hurry(t), "who is only held loaded hurries nobody");
         }
     }
-    return failed + run_orders() + run_sharing() + run_queue();
+    return failed + run_orders() + run_sharing() + run_queue() + run_drawn();
 }
 
 }  // namespace late_test

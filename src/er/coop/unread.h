@@ -94,5 +94,6 @@ uint32_t count(uintptr_t way, uint32_t id);
 // The packet that the game has just read on this thread: true if it is not to have it any more (skips in unreadstore.h).
 bool skip(uint32_t id, const void* packet, uint32_t size);
 extern void (*gone)(uintptr_t way, uint32_t id);  // one was dropped. Under the library's lock
+void answer_late(double seconds);  // diagnostics, `late SECONDS`: who asks for our data waits so long. 0: the game's own way
 
 }  // namespace coop::unread

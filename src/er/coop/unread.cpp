@@ -2,6 +2,7 @@
 // Copyright (C) 2026 zofrea1. Prepare to Co-op Edition; see LICENSE and NOTICE.md.
 #include "unread.h"
 
+#include "fpsu_buildcfg.h"
 #include "game.h"
 #include "log.h"
 #include "packetrows.h"
@@ -56,8 +57,29 @@ bool is_ours(const uint8_t* handle) {
 // How long was the packet that take() gave last one of ours, in ms? -1: it came out of the library.
 thread_local int64_t t_kept = -1;
 uint64_t id_of(uintptr_t member) { return peek::value<uint64_t>(member + 0x10, 0); }
+#if FPSU_DIAGNOSTICS
+// `late SECONDS`: whoever asks us for our data (packet A, once at the end of their load) waits so long for it, as with a friend whose
+// game stalls or whose line is slow: their game then makes our character in the middle of play.
+std::atomic<uint64_t> g_late{0};
+bool asks_too_early(uintptr_t member, uint32_t id) {
+    static std::map<uintptr_t, uint64_t> asked;  // (the thread that reads)
+    if (id != 0x0A || !g_late) return false;
+    if (!reinterpret_cast<bool (*)(uintptr_t, uint32_t)>(va(addr::kMemberHas))(member, id)) {
+        asked.erase(member);  // (who has left meanwhile)
+        return false;
+    }
+    const uint64_t now = GetTickCount64(), since = asked.try_emplace(member, now).first->second;
+    if (now - since < g_late) return true;
+    asked.erase(member);
+    LOG_INFO("[cmd] late: our data goes out now, %.1f s after it was asked for", (now - since) / 1000.0);
+    return false;
+}
+#endif
 uint32_t __fastcall take(uintptr_t member, uint32_t id, void* buffer, uint32_t room, uint8_t* how) {
     const Way way(member);
+#if FPSU_DIAGNOSTICS
+    if (asks_too_early(member, id)) return 0;
+#endif
     const WayLock lock(way);  // (look_after() may be at work on another thread)
     uint32_t size = 0;
     uint64_t age = 0;
@@ -184,6 +206,10 @@ void watch_reading(double now, bool reads) {
 }  // namespace
 
 void (*gone)(uintptr_t way, uint32_t id) = nullptr;
+
+#if FPSU_DIAGNOSTICS
+void answer_late(double seconds) { g_late = static_cast<uint64_t>(seconds * 1000); }
+#endif
 
 void look_after(uintptr_t man, uintptr_t member) {
     const Way way(member);

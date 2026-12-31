@@ -10,7 +10,12 @@
 // there is, and behind the loading screen alone loadspeed.cpp lifts it. While a friend's character is on the way, those
 // threads run at the usual priority too, for ten seconds at most.
 //
-// The rule has no game code: tests/er_late_test.h plays it.
+// And it is seen there. The game makes the character of a guest or an invader with its drawing switched off (B09282). Whoever
+// is here when our own load ends is switched on then (502A10); whoever comes later by an event that each player sends once, to
+// all who are in the session, when they arrive (OnEnableDraw, 59D220). So a friend who was here before us, and whose data
+// came only after our load's end (a slow line), had neither, and stayed unseen for as long as we were together.
+//
+// The rules have no game code: tests/er_late_test.h plays them.
 
 #include <cstdint>
 
@@ -63,6 +68,49 @@ private:
     bool there_ = false;
     int seen_ = -1;
     double since_ = -1, wanted_ = -1;
+};
+
+// Whether a player's character is to be switched on by us. Once for each character: what the game hides later stays hidden.
+class Drawn {
+public:
+    // For somebody whose arrival we saw: their own event switches them on. And for a look that is not read yet.
+    static constexpr double kPatience = 2.0;  // seconds
+
+    struct Sight {
+        uintptr_t chr = 0;
+        bool there = false;   // in the world, and not switched off as a whole
+        bool drawn = false;
+        bool stands = false;  // by their own word
+        bool came = false;    // ... and we have seen them come
+        bool look = false;    // the parts of its look are read
+    };
+    // True: switch it on.
+    bool next(const Sight& s, double now) {
+        // (another one, or the same place in memory made anew)
+        if (s.chr != chr_ || (!s.there && !s.drawn)) {
+            *this = Drawn{};
+            chr_ = s.chr;
+        }
+        if (!s.chr || done_) return false;
+        if (s.drawn) {
+            done_ = true;
+            return false;
+        }
+        if (!s.there || !s.stands) {
+            since_ = -1;
+            return false;
+        }
+        if (since_ < 0) since_ = now;
+        if (now - since_ < (s.came || !s.look ? kPatience : 0)) return false;
+        return done_ = true;
+    }
+    bool done() const { return done_; }
+    double waited(double now) const { return since_ < 0 ? 0 : now - since_; }
+
+private:
+    uintptr_t chr_ = 0;
+    bool done_ = false;
+    double since_ = -1;
 };
 
 // ---------------------------------------------------------------- in the game

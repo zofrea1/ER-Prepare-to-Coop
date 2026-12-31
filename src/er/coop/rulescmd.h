@@ -50,6 +50,7 @@
 //   runners often 0         our bids for enemies go out by the game's 5 s clock; 1 as before (each half second)
 //   runners minds 0         we bid in full for an enemy whose mind the scripts have switched off here; 1 as before (next to nothing)
 //   runners take | give | free | log, parry log | now     who runs one enemy, and what becomes of a parry (runnercmd.h)
+//   late SECONDS           whoever joins next has our data only so much later, as over a slow line (unread.h); 0: at once
 //   samespot 0              two players on one point push each other along, as in the game (samespot.h); 1 as before. In every
 //                           game of the session
 //   mount queue 1           players and horses go into the world after the enemies, as in the game; 0 as before
