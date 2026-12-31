@@ -189,7 +189,7 @@ A summon sign shows on the ground as in the game, with its owner's name when you
 - **Whoever falls watches**, the host too, whatever killed them. If one of you wins, everybody has won, with the reward. If all fall, everybody is back beside the sign and nobody loses any runes; you can try again.
 - No invader comes along. The host's meeting with Ensha is the host's alone.
 
-**The story's own invaders** come for any of you, also for a guest who walks alone, once for all of you. The host must not be too far away for it: the place has to be loaded in the host's game. Everybody gets the reward once.
+**The story's own invaders** come for any of you, also for a guest who walks alone, once for all of you. The host must not be too far away for it: the place has to be loaded in the host's game. Everybody gets the reward once. When anyone rests, the invader goes, and comes again when one of you walks into that place.
 
 **Enemies.** Each enemy gets more health and is harder to stagger for every extra co-op player near it, by the host's settings. By default an ordinary enemy has 80% more health for each extra player, and a boss 140% more; damage stays as it is. The story's own invaders, such as Recusant Henricus, the opponents of the fights at a sign, and Leda and her companions stand half way between the two: 110% more health. The game's own scaling for co-op is left out. A player counts for the enemies within 100 m of them, and for a boss or one of those people within 120 m or when they are in the fight (`VicinityScaling`), so players who split up each fight enemies made for those who are there. The game cannot count a boss's health above 524,000: a boss that would have more is held there and takes less damage instead.
 

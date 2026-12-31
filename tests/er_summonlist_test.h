@@ -30,7 +30,8 @@ struct Game {
     int banners = 0, falls = 0;
 
     void packet_joins(uint64_t h, bool copy) {
-        if (words.comes(h) && list.count(h)) list.erase(h);
+        const bool open = words.comes(h);
+        if (old_one_goes(list.count(h) ? &list[h].entry : nullptr, open)) list.erase(h);
         if (list.count(h)) return;  // "it is in the list"
         list[h] = {{copy ? kComes : kWaits, copy ? 100 : 0}, copy, 0};
     }
@@ -195,6 +196,68 @@ inline int run() {
         g.our_load();
         g.run(1);
         check(g.list.empty() && g.words.empty() && g.banners == 0, "a load of ours: nothing is left");
+    }
+    {
+        Game g;  // a load of ours reads "he comes" before "he goes home", and then the host names him once more
+        g.packet_joins(kHenricus, true);
+        g.packet_left(kHenricus);
+        g.run(0.3);
+        g.packet_joins(kHenricus, true);
+        g.run(5);
+        check(g.list.count(kHenricus) == 1 && g.list[kHenricus].entry.state == kHere, "named again while he fades: he stays");
+        const Entry stands{kHere, 1}, fades{kLeaves, 1};
+        check(!old_one_goes(nullptr, true) && !old_one_goes(&stands, false) && old_one_goes(&stands, true) && old_one_goes(&fades, false),
+              "an entry that stands is not touched");
+    }
+    {   // A rest while an invader is here, in the host's game and a friend's (Nerijus by the river, 30 December 2026: 22:12 to 22:13).
+        // The flag "is here" comes on with the entry's third step; the script has him awake while it is on, and begins anew at a rest.
+        struct Side {
+            Game g;
+            bool here = false, gone = false, seen = false;
+            void told(uint64_t h) { g.packet_joins(h, true), seen = true; }
+            void frame() {
+                const auto was = g.list;
+                g.frame(0.1);
+                for (const auto& [h, s] : g.list) {
+                    const auto it = was.find(h);
+                    if (it != was.end() && it->second.entry.state == kShows && s.entry.state == kHere) here = true;
+                }
+            }
+            void rest(bool mended) {
+                if (mended && !g.list.empty()) g.list.clear(), gone = true;
+                here = gone = seen = false;  // the flags of the moment go, and the script switches him off
+            }
+            void load(const Side& host) {
+                g.our_load();
+                here = host.here, gone = host.gone, seen = false;
+                for (const auto& [h, s] : host.g.list) told(h);
+            }
+        };
+        for (const bool mended : {false, true}) {
+            Side host, guest;
+            double called = -1;
+            int came = 0;
+            const auto run = [&](double seconds, bool in_his_place) {
+                for (double t = 0; t < seconds; t += 0.1) {
+                    if (called < 0 && in_his_place && !host.here && !host.gone && host.g.list.empty()) called = 0;
+                    if (called >= 0 && (called += 0.1) >= 10) host.told(kHenricus), guest.told(kHenricus), called = -1, ++came;
+                    host.frame(), guest.frame();
+                }
+            };
+            run(12, true);
+            check(came == 1 && host.seen && guest.seen && host.here && guest.here, "he comes for both");
+            guest.load(host);
+            run(3, false);
+            check(host.seen && guest.seen, "a friend's load takes him from nobody");
+            host.rest(mended), guest.rest(mended);
+            run(3, false);
+            check(!host.seen && !guest.seen && host.g.list.empty() == mended, "a rest: to be seen in no game, and in no list");
+            guest.load(host);
+            run(3, false);
+            check(!host.seen && guest.seen == !mended, "a friend who loads after the rest has him alone, or not at all");
+            run(12, true);
+            check(came == (mended ? 2 : 1) && host.seen == mended && guest.seen, "somebody walks into his place: he comes again, for both");
+        }
     }
     {
         // Our look can come between the blow and the game's own frame: no health left, and the entry says "here" still.

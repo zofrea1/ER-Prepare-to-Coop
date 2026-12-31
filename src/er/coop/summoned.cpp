@@ -2,7 +2,8 @@
 // Copyright (C) 2026 zofrea1. Prepare to Co-op Edition; see LICENSE and NOTICE.md.
 //
 // The list of the game's own summoned characters (summonlist.h). Read in the game's code of 2.7.2.0: 9FD460 (the list's
-// frame), B08780 (a guest's three packets), 9FC150 (a load empties it), 9FCF70 (the host names them all to one player), 6F4470 (the places for them).
+// frame), B08780 (a guest's three packets), 9FC150 (a load empties it), 9FCF70 (the host names them all to one player), 6F4470 (the places for them),
+// 9FBD00 (an entry goes at once, and its flag for "has gone" comes on), 9FD200 (packet 33). A rest (5F48C0) does not look at the list.
 #include "summoned.h"
 
 #include "../addr.h"
@@ -90,6 +91,10 @@ uint64_t handle_in(const void* packet) {
     coop::at<uint64_t* __fastcall(const void*, uint64_t*)>(addr::kPacketHandle)(packet, &handle);
     return handle;
 }
+bool invades(uintptr_t entry) { return coop::at<bool __fastcall(uintptr_t)>(addr::kTypeInvades)(entry + kEntryType); }
+void drop(uintptr_t record, uint64_t handle) {
+    coop::at<uint64_t __fastcall(uintptr_t, uint64_t, int)>(addr::kPartyDrop)(record, handle, 0);
+}
 unsigned high(uint64_t handle) { return static_cast<unsigned>(handle >> 32); }
 unsigned low(uint64_t handle) { return static_cast<unsigned>(handle); }
 
@@ -120,7 +125,9 @@ bool __fastcall hk_joins(uintptr_t record, uint64_t handle, int type, int kind, 
         open = g_words.comes(handle);
     }
     // The same one again, while the last entry is still on its way out.
-    if (open && entry_of(handle)) coop::at<uint64_t __fastcall(uintptr_t, uint64_t, int)>(addr::kPartyDrop)(record, handle, 0);
+    const uintptr_t old = entry_of(handle);
+    const Entry was{old ? peek::value<int>(old + kEntryState, 0) : 0, 0};
+    if (old_one_goes(old ? &was : nullptr, open)) drop(record, handle);
     return coop::at<bool __fastcall(uintptr_t, uint64_t, int, int, const int*, const int*, int, int, uint8_t, uint8_t)>(
         addr::kPartyAdd)(record, handle, type, kind, on, off, a, text, b, c);
 }
@@ -128,8 +135,7 @@ bool __fastcall hk_joins(uintptr_t record, uint64_t handle, int type, int kind, 
 // far from him. He is the host's: the host's game says when he goes.
 void __fastcall hk_script_sends_home(uintptr_t record, uint64_t handle, int by_menu) {
     const uintptr_t entry = entry_of(handle);
-    if (rules::together_as_guest() && entry && !with_a_person() &&
-        coop::at<bool __fastcall(uintptr_t)>(addr::kTypeInvades)(entry + kEntryType)) {
+    if (rules::together_as_guest() && entry && !with_a_person() && invades(entry)) {
         LOG_INFO("[coop] Summoned: our scripts would send the invader %08X/%08X home: the host's game says when", high(handle), low(handle));
         return;
     }
@@ -286,6 +292,25 @@ void host_tick() {
 int invaders() {
     const uintptr_t record = party();
     return record ? peek::value<int>(record + kInvaders, 0) : 0;
+}
+
+void world_put_back() {
+    const uintptr_t record = party();
+    if (!record || with_a_person()) return;
+    std::vector<uint64_t> invaders;  // (the list closes up as one goes)
+    each_summoned([&](uintptr_t entry, uint64_t handle) {
+        if (invades(entry)) invaders.push_back(handle);
+    });
+    for (const uint64_t handle : invaders) {
+        LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X is here: he goes, and may come again", high(handle), low(handle));
+        drop(record, handle);
+        // Every game does this for itself. The word is for who has just been told of him, and for older versions of the mod.
+        if (rules::together() && rules::state().host) {
+            coop::at<void __fastcall(uintptr_t, uint64_t, int, uint32_t, uint8_t)>(addr::kTellSummonedLeft)(record, handle, -1, ~0u, 0);
+        }
+        const std::lock_guard<std::mutex> hold(g_lock);
+        g_words.comes(handle);
+    }
 }
 
 void tick() {

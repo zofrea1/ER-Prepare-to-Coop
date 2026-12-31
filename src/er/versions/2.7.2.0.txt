@@ -1076,3 +1076,4 @@ kLockTgtMan 3D71298
 kGraceTouched 1C9B30
 kGraceLevel 1C8FB0
 kGraceTouchCall 5AB0B3 E878EAC1FF
+kTellSummonedLeft 9FD200

@@ -16,7 +16,12 @@
 //   - a load of a friend's empties the friend's: the host's game names them once more;
 //   - a friend's scripts would send an invader home because the friend is far from him: that is the host's game's to say;
 //   - the other way round, the host is far away when one falls by a friend's hand: the host's copy never hears of it either, or is
-//     not loaded, and the host's list keeps them, for everybody. The friend's game says it.
+//     not loaded, and the host's list keeps them, for everybody. The friend's game says it;
+//   - a rest. In the game nobody rests while one of them is out; in a session anyone may. The flags of the moment go, and the
+//     script begins anew, switches the invader off and waits for "is here", but the list keeps him: he was to be seen in no game,
+//     and the host's called him no more. Only a friend who loaded meanwhile was told of him, and had him alone, awake, beside the
+//     grace, for as long as the host's list had him. So a rest takes every invader out of the list, in every game, before the
+//     flags go: he comes again when somebody walks into his place. (The helpers stay through a rest: helpsigns.h.)
 // This file holds the rules without the game (tests/er_summonlist_test.h).
 
 #include <cstdint>
@@ -60,6 +65,11 @@ constexpr Do next(Word word, const Entry* e) {  // null: the list does not have 
     // (one who dies in this moment dies: the game sees it out, and ours looks again if the copy goes meanwhile)
     return here && !(e->state == kHere && e->health <= 0) ? Do::Leave : Do::Wait;
 }
+
+// They come (again), and the list may still have them from the last time. The game takes nobody in twice, and one who fades would be
+// gone two seconds later, for good. `open`: a word of the host's about them was not carried out yet. True: the old entry goes first.
+// (A load reads all that has come meanwhile, those who come before those who go home, whatever the order was.)
+constexpr bool old_one_goes(const Entry* e, bool open) { return e && (open || e->state == kLeaves); }
 
 // The host's words that are not carried out yet, by the character's handle.
 template <typename Packet>

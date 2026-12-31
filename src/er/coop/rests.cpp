@@ -28,6 +28,7 @@
 #include "session.h"
 #include "signfight.h"
 #include "steam.h"
+#include "summoned.h"
 #include "team.h"
 #include "text.h"
 #include "unread.h"
@@ -418,6 +419,7 @@ void start_reset() {
     coop::team::world_put_back();
     coop::blossoms::world_put_back();
     coop::helpsigns::world_put_back();
+    coop::summoned::world_put_back();
     coop::deadbook::world_put_back();
     g_flags_wait = true;
     g_reset();
