@@ -21,7 +21,11 @@
 //     script begins anew, switches the invader off and waits for "is here", but the list keeps him: he was to be seen in no game,
 //     and the host's called him no more. Only a friend who loaded meanwhile was told of him, and had him alone, awake, beside the
 //     grace, for as long as the host's list had him. So a rest takes every invader out of the list, in every game, before the
-//     flags go: he comes again when somebody walks into his place. (The helpers stay through a rest: helpsigns.h.)
+//     flags go: he comes again when somebody walks into his place. (The helpers stay through a rest: helpsigns.h.) Who has just
+//     been beaten does not come again, the script has noted it at once; the banner and the runes come at the end of his fall, for
+//     which the rest leaves no time: so his fall ends first (fell_before_rest);
+//   - a friend who loads while the others rest puts the world back after the load, and the list with it: the host's game names
+//     them when that is done, not before (may_hear).
 // This file holds the rules without the game (tests/er_summonlist_test.h).
 
 #include <cstdint>
@@ -71,6 +75,16 @@ constexpr Do next(Word word, const Entry* e) {  // null: the list does not have 
 // (A load reads all that has come meanwhile, those who come before those who go home, whatever the order was.)
 constexpr bool old_one_goes(const Entry* e, bool open) { return e && (open || e->state == kLeaves); }
 
+// A rest begins. True: this invader is beaten already, and only the end of his fall is missing. `said`: another game has told so.
+// `copy`: his character is here (without it he has no health either).
+constexpr bool fell_before_rest(const Entry& e, bool copy, bool said) {
+    return said || e.state == kFalls || (e.state == kHere && copy && e.health <= 0);
+}
+
+// The host: this player is owed the list. They hear it in the world that ours is: `theirs`, `ours`: the last reset that is done there
+// and here, `begun`: the last one that has begun here.
+constexpr bool may_hear(bool stands, uint32_t theirs, uint32_t ours, uint32_t begun) { return stands && theirs == ours && ours == begun; }
+
 // The host's words that are not carried out yet, by the character's handle.
 template <typename Packet>
 class Words {
@@ -85,6 +99,11 @@ public:
     bool comes(uint64_t handle) { return all_.erase(handle) != 0; }
     void clear() { all_.clear(); }
     bool empty() const { return all_.empty(); }
+    // They are said to have fallen: the packet. Null: not so.
+    const Packet* fallen(uint64_t handle) const {
+        const auto it = all_.find(handle);
+        return it != all_.end() && it->second.word == Word::Fell ? &it->second.packet : nullptr;
+    }
     // `look(handle)`: the entry, null when there is none. `act(handle, one, what)`.
     template <typename Look, typename Act>
     void tick(Look&& look, Act&& act) {
@@ -122,6 +141,11 @@ class Heard {
 public:
     void add(uint64_t handle, const Packet& p, double now) { all_.try_emplace(handle, One{now, p}); }
     void clear() { all_.clear(); }
+    const Packet* fallen(uint64_t handle) const {
+        const auto it = all_.find(handle);
+        return it != all_.end() ? &it->second.packet : nullptr;
+    }
+    void forget(uint64_t handle) { all_.erase(handle); }
     template <typename Fn>
     void tick(double now, Fn&& fn) {  // fn(handle, packet)
         for (auto it = all_.begin(); it != all_.end();) {

@@ -259,6 +259,34 @@ inline int run() {
             check(came == (mended ? 2 : 1) && host.seen == mended && guest.seen, "somebody walks into his place: he comes again, for both");
         }
     }
+    {   // A rest in the seconds of an invader's fall: beaten is beaten.
+        check(fell_before_rest({kFalls, 0}, true, false) && fell_before_rest({kFalls, 0}, false, false), "he falls: his end comes first");
+        check(fell_before_rest({kHere, 0}, true, false), "the blow has just hit");
+        check(!fell_before_rest({kHere, 0}, false, false), "no character here says nothing of his health");
+        check(!fell_before_rest({kHere, 100}, true, false) && !fell_before_rest({kWaits, 0}, false, false) &&
+                  !fell_before_rest({kLeaves, 100}, true, false),
+              "alive, far away, on his way home: he only goes");
+        check(fell_before_rest({kWaits, 0}, false, true) && fell_before_rest({kHere, 100}, true, true), "another game saw him fall");
+        Words<int> w;
+        w.left(kHenricus);
+        check(!w.fallen(kHenricus), "who goes home has not fallen");
+        w.fell(kHenricus, 7);
+        check(w.fallen(kHenricus) && *w.fallen(kHenricus) == 7 && w.comes(kHenricus) && !w.fallen(kHenricus), "the word, once");
+        Heard<int> h;
+        h.add(kHenricus, 5, 0);
+        check(h.fallen(kHenricus) && *h.fallen(kHenricus) == 5, "a friend's word that still waits counts");
+        h.forget(kHenricus);
+        int carried = 0;
+        h.tick(100, [&](uint64_t, int) { ++carried; });
+        check(!h.fallen(kHenricus) && carried == 0, "... and is carried out once");
+    }
+    {   // A friend loads while the others rest: they hear of who is here in the new world, after their own reset.
+        check(may_hear(true, 4, 4, 4), "both worlds are the same");
+        check(!may_hear(false, 4, 4, 4), "they load");
+        check(!may_hear(true, 3, 4, 4), "their reset is still to come: it would take him out again");
+        check(!may_hear(true, 4, 3, 4) && !may_hear(true, 3, 3, 4), "ours is under way");
+        check(!may_hear(true, 5, 4, 4), "theirs is done, ours has not begun: who is here goes in a moment");
+    }
     {
         // Our look can come between the blow and the game's own frame: no health left, and the entry says "here" still.
         const Entry dying = {kHere, 0}, stands = {kHere, 1};

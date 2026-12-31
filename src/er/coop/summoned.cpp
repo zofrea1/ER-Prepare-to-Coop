@@ -16,6 +16,7 @@
 #include "session.h"
 #include "sessionpart.h"
 #include "summonlist.h"
+#include "team.h"
 
 #include "log.h"
 
@@ -191,20 +192,36 @@ void do_words() {
     }
     for (const Task& t : tasks) carry_out(t.handle, t.one, t.what);
 }
+// What a fall is worth, as the game takes it (9FDDB0).
+Packet worth(uint64_t handle) {
+    int32_t level = 0;
+    uint8_t pays = 0;
+    if (const uintptr_t chr = chr_of(handle)) {
+        const uintptr_t vtable = peek::ptr_at(chr);
+        if (reinterpret_cast<bool(__fastcall*)(uintptr_t)>(peek::ptr_at(vtable + 0x118))(chr)) {
+            pays = 1;
+            const uintptr_t data = reinterpret_cast<uintptr_t(__fastcall*)(uintptr_t)>(peek::ptr_at(vtable + 0x168))(chr);
+            level = data ? peek::value<int32_t>(data + 0x68, 0) : 0;
+        }
+    }
+    Packet p;
+    std::memcpy(p.bytes.data(), &handle, sizeof(handle));
+    std::memcpy(p.bytes.data() + kPacketLevel, &level, sizeof(level));
+    p.bytes[kPacketPays] = pays;
+    return p;
+}
+int32_t level_in(const Packet& p) {
+    int32_t level = 0;
+    std::memcpy(&level, p.bytes.data() + kPacketLevel, sizeof(level));
+    return level;
+}
 // One of them falls where we are, and the host may be far away.
 void tell_the_host() {
     if (with_a_person()) return;
     each_summoned([](uintptr_t entry, uint64_t handle) {
         if (!g_falls.begins(handle, peek::value<int>(entry + kEntryState, 0))) return;
-        FellMsg m{{proto::kMagic, proto::kSummonedFell}, handle, 0, 0};
-        if (const uintptr_t chr = chr_of(handle)) {  // (their level as the game takes it, 9FDDB0)
-            const uintptr_t vtable = peek::ptr_at(chr);
-            if (reinterpret_cast<bool(__fastcall*)(uintptr_t)>(peek::ptr_at(vtable + 0x118))(chr)) {
-                m.pays = 1;
-                const uintptr_t data = reinterpret_cast<uintptr_t(__fastcall*)(uintptr_t)>(peek::ptr_at(vtable + 0x168))(chr);
-                m.level = data ? peek::value<int32_t>(data + 0x68, 0) : 0;
-            }
-        }
+        const Packet p = worth(handle);
+        const FellMsg m{{proto::kMagic, proto::kSummonedFell}, handle, level_in(p), p.bytes[kPacketPays]};
         LOG_INFO("[coop] Summoned: %08X/%08X falls here (level %d): the host's game is told", high(handle), low(handle), m.level);
         coop::session::send(coop::session::host_id(), &m, sizeof(m));
     });
@@ -272,7 +289,10 @@ void host_tick() {
         const std::lock_guard<std::mutex> hold(g_lock);
         for (const coop::session::PeerInfo& p : coop::session::peers()) {
             if (g_loads.tick(p.id, p.loading) == Loads::Edge::Ends && p.arrived) g_owed.insert(p.id);
-            if (!p.loading && p.arrived && g_owed.count(p.id)) now.push_back(p.id);
+            const teamlogic::Team& team = team::logic();
+            const teamlogic::Status* const s = team.status(p.id);
+            const uint32_t ours = team.own().reset;
+            if (g_owed.count(p.id) && may_hear(!p.loading && p.arrived, s ? s->reset : ours, ours, team.begun())) now.push_back(p.id);
         }
         if (now.empty()) return;
     }
@@ -297,19 +317,41 @@ int invaders() {
 void world_put_back() {
     const uintptr_t record = party();
     if (!record || with_a_person()) return;
+    const bool tells = rules::together() && rules::state().host;
     std::vector<uint64_t> invaders;  // (the list closes up as one goes)
     each_summoned([&](uintptr_t entry, uint64_t handle) {
         if (invades(entry)) invaders.push_back(handle);
     });
     for (const uint64_t handle : invaders) {
+        const uintptr_t entry = entry_of(handle), chr = chr_of(handle);
+        const Entry e{peek::value<int>(entry + kEntryState, 0), peek::health(chr, 0)};
+        Packet said;
+        bool told = false;
+        {
+            const std::lock_guard<std::mutex> hold(g_lock);
+            const Packet* p = g_words.fallen(handle);
+            if (!p) p = g_heard.fallen(handle);
+            if (p) said = *p, told = true;
+            g_words.comes(handle);
+        }
+        g_heard.forget(handle);
+        if (fell_before_rest(e, chr != 0, told)) {
+            const Packet p = told ? said : worth(handle);
+            const int waits = kWaits;  // (the game's end of a fall that is told, 9FC6B0, looks for an entry whose character is not here)
+            if (coop::write(entry + kEntryState, &waits, sizeof(waits))) {
+                LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X falls: his end comes now", high(handle), low(handle));
+                coop::at<void __fastcall(uintptr_t, const uint8_t*)>(addr::kSummonedFell)(record, p.bytes.data());
+                if (tells) {
+                    coop::at<void __fastcall(uintptr_t, uint64_t, int32_t, uint8_t)>(addr::kTellSummonedFell)(record, handle, level_in(p),
+                                                                                                            p.bytes[kPacketPays]);
+                }
+                continue;
+            }
+        }
         LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X is here: he goes, and may come again", high(handle), low(handle));
         drop(record, handle);
         // Every game does this for itself. The word is for who has just been told of him, and for older versions of the mod.
-        if (rules::together() && rules::state().host) {
-            coop::at<void __fastcall(uintptr_t, uint64_t, int, uint32_t, uint8_t)>(addr::kTellSummonedLeft)(record, handle, -1, ~0u, 0);
-        }
-        const std::lock_guard<std::mutex> hold(g_lock);
-        g_words.comes(handle);
+        if (tells) coop::at<void __fastcall(uintptr_t, uint64_t, int, uint32_t, uint8_t)>(addr::kTellSummonedLeft)(record, handle, -1, ~0u, 0);
     }
 }
 
