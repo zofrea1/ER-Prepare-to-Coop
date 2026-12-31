@@ -25,6 +25,7 @@
 #include "aiwatch.h"
 #include "arrivals.h"
 #include "blossoms.h"
+#include "camerafx.h"
 #include "coopmenu.h"
 #include "guesttalks.h"
 #include "mapscreen.h"
@@ -285,6 +286,7 @@ void tick_body() {
     coop::people::tick();
     coop::jolly::tick();
     coop::blossoms::tick();
+    coop::camerafx::tick();
     coop::nameplate::tick();
     vicinity_tick();
     coop::spirits::tick();
