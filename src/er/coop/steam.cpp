@@ -885,6 +885,14 @@ const char* link_kind(uint64_t peer) {
     if (!g_net || !g_flat.GetP2PSessionState(g_net, peer, &s)) return "no link";
     return !s.m_bConnectionActive ? s.m_bConnecting ? "not up yet" : "down" : s.m_bUsingRelay ? "over Steam's relay" : "direct";
 }
+std::string link_queue(uint64_t peer) {
+    P2PSessionState_t s{};
+    if (!g_net || !g_flat.GetP2PSessionState(g_net, peer, &s)) return "no link";
+    char text[160];
+    std::snprintf(text, sizeof(text), "%s, %d piece(s) with %d bytes not delivered yet, Steam's last error %u", link_kind(peer), s.m_nPacketsQueuedForSend,
+                  s.m_nBytesQueuedForSend, s.m_eP2PSessionError);
+    return text;
+}
 void on_p2p_failed(std::function<void(uint64_t, int)> fn) { g_failed_fn = std::move(fn); }
 
 // ---------------------------------------------------------------- friends

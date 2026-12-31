@@ -83,6 +83,7 @@ void set_accept_check(std::function<bool(uint64_t peer)> fn);
 void accept_waiting();
 void close(uint64_t peer);  // our channel with this player
 const char* link_kind(uint64_t peer);  // for the log: "direct", "over Steam's relay", ...
+std::string link_queue(uint64_t peer);  // ... and what of ours still lies there. A join can fail because nothing large gets through
 void on_p2p_failed(std::function<void(uint64_t peer, int error)> fn);
 
 // ---------------------------------------------------------------- friends

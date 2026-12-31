@@ -142,6 +142,7 @@ bool in_lobby(uint64_t lobby) {
 bool say_in_lobby(uint64_t lobby, const void* data, uint32_t size) { return w->say_in_lobby(me, lobby, data, size); }
 void on_lobby_word(std::function<void(uint64_t, uint64_t, const uint8_t*, uint32_t)> fn) { w->lobby_words(me, std::move(fn)); }
 const char* link_kind(uint64_t) { return "direct"; }
+std::string link_queue(uint64_t) { return "direct"; }
 bool send(uint64_t to, const void* data, uint32_t size, bool reliable) { return w->send(me, to, data, size, reliable); }
 void poll(const std::function<void(uint64_t, const uint8_t*, uint32_t)>& fn) { w->poll(me, fn); }
 void set_accept_check(std::function<bool(uint64_t)> fn) { w->accept_check(me, std::move(fn)); }

@@ -853,6 +853,7 @@ void remove_peer(uint64_t id, Gone how, const char* why) {
     if (it == g_peers.end()) return;
     const Peer p = *it;
     LOG_INFO("[coop] Session: %s is out (%s)", who(id).c_str(), why);
+    if (!p.arrived) LOG_INFO("[coop] Session: they never got in; our link to them: %s", steam::link_queue(id).c_str());
     g_peers.erase(it);
     show_out(id);
     g_links_to_close[id] = now() + kLinkCloseAfter;
@@ -2465,7 +2466,8 @@ void prepare() {
     if (game::down()) return knock_again(kFellInJoin, false);
     const char* waits = part_not_ready(&Part::ready);
     if (waits && in_step() > kReadyMax) {
-        LOG_ERROR("[coop] Session: \"%s\" did not get what it needs of the host in %.0f s", waits, kReadyMax);
+        LOG_ERROR("[coop] Session: \"%s\" did not get what it needs of the host in %.0f s; our link to them: %s", waits, kReadyMax,
+                  steam::link_queue(g_host).c_str());
         return knock_again("a part was not ready", true);
     }
     const int signed_in = cutoff::sign_in_state();
