@@ -20,7 +20,7 @@ It is the Elden Ring edition of Prepare to Co-op, the co-op mod for [Dark Souls:
 
 ## What has been tested
 
-This edition is new. It has been played by two players on PCs with Windows 11: joining, travel, riding, treasure, boss fights won and lost, begun by the host or by the guest, deaths, rests, invasions, free play, and the way home with what was gained. Two co-op players far apart in the world have been tried for several hours. Three players have been together for shorter sessions, with travel, boss fights, free play and an invader, also far from one another, and a guest has played from a Steam Deck. Sessions of four and more real players, whole playthroughs, other mods and Linux on a PC have not been tested.
+This edition is new. It has been played by two players on PCs with Windows 11: joining, travel, riding, treasure, boss fights won and lost, begun by the host or by the guest, deaths, rests, invasions, free play, and the way home with what was gained. Two co-op players far apart in the world have been tried for several hours. Three players have been together for shorter sessions, with travel, boss fights, free play and an invader, also far from one another, and a guest has played from a Steam Deck. Since the release, four and five players who met in an open world have played together for about half an hour at a time. Sessions of six and more real players, whole playthroughs, other mods and Linux on a PC have not been tested.
 
 ## Offline from FromSoftware's servers
 
@@ -49,7 +49,7 @@ Besides Steam, the mod itself contacts two addresses. At each start it asks GitH
 
 - Elden Ring on Steam, version 2.7.2.0 of `eldenring.exe` (right-click the file, *Properties* > *Details*). With any other version the co-op does not start and says so.
 - Steam running, signed in with an account that owns the game. The mod asks Steam, and closes the game when the answer is no. Everyone needs their own copy.
-- Everyone in a session has the same version of Prepare to Co-op and the same version of the game's data.
+- Everyone in a session has the same version of the game's data, and versions of Prepare to Co-op that fit each other: best the newest for all. 1.0.0 and 1.1.0 can play together. A join that does not fit is refused, and the message says who has to update.
 - Shadow of the Erdtree is not required, but it has to be the same for everyone in a session: all have it, or nobody has it. If not, the join is refused, and who wanted to join is told why.
 - No Furlcalling Finger Remedy, no Tarnished's Furled Finger and no other item of the game is needed to host, join or invade.
 
@@ -402,7 +402,7 @@ A guest has played sessions from a Steam Deck, at about 40 frames a second; more
 ## Help, logs and bug reports
 
 - **The co-op cannot be started, or a box says that it is off**: the box says why. Most often the game has been updated, and the mod needs a new version too.
-- **No session is found**: the password has to be the same in both games, letter for letter, and both need the same version of the mod. The message on the screen says what does not fit, where the mod knows it.
+- **No session is found**: the password has to be the same in both games, letter for letter, and the two versions of the mod have to fit each other: best the newest for both. The message on the screen says what does not fit, where the mod knows it.
 - **"Steam emulator detected"**: the game's own `steam_api64.dll` has been replaced. Other players cannot be reached then.
 - **"Elden Ring is already running"**: an earlier copy of the game hangs. End `eldenring.exe` in the Task Manager and start again.
 
