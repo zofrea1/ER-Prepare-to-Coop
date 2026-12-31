@@ -27,6 +27,7 @@
 #include "signfight.h"
 #include "spectate.h"
 #include "steam.h"
+#include "summoned.h"
 #include "text.h"
 #include "waits.h"
 
@@ -155,6 +156,7 @@ struct Side : Game {
     void reset_world() override {
         if (!closing || !(coop::game::quit_asked() || coop::endings::held())) coop::rests::start_reset();
     }
+    bool reset_waits() override { return !closing && coop::summoned::falls_end_first(); }
     bool closing = false;  // our session ends
     bool mark(uint32_t n) override { return coop::rests::send_marker(n); }
     void death_goes_on(Release why) override { coop::deaths::goes_on(why); }

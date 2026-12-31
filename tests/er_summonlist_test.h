@@ -280,6 +280,16 @@ inline int run() {
         h.tick(100, [&](uint64_t, int) { ++carried; });
         check(!h.fallen(kHenricus) && carried == 0, "... and is carried out once");
     }
+    {   // ... and the world waits for that end: the game's list and the scripts have some frames for it.
+        EndsFirst e;
+        check(!e.waits(false) && !e.begun(), "nobody falls: the rest begins at once");
+        int frames = 0;
+        while (e.waits(frames < 2)) ++frames;  // (the list takes him out in the third frame)
+        check(frames >= 5 && frames <= 8, "some frames more after he is out of the list");
+        check(!e.begun() && !e.waits(false), "over, and nothing is left of it");
+        for (frames = 0; e.waits(true) && frames < 1000;) ++frames;
+        check(frames >= 20 && frames <= 60, "a fall that does not end does not hold the rest for long");
+    }
     {   // A friend loads while the others rest: they hear of who is here in the new world, after their own reset.
         check(may_hear(true, 4, 4, 4), "both worlds are the same");
         check(!may_hear(false, 4, 4, 4), "they load");

@@ -115,6 +115,7 @@ struct Game {
     virtual bool in_world() = 0;                          // our character is in a loaded world, alive or dead
     virtual bool resetting() = 0;                         // a reset of the world is under way in our game
     virtual void reset_world() = 0;                       // start one now
+    virtual bool reset_waits() { return false; }          // ... but not in this frame: something of the old world ends first
     // Our reset n is done: sends the marker behind everything our game has sent about the world before it, on the game's
     // own way (our messages travel apart from it). False: the game's session does not send now; asked again.
     virtual bool mark(uint32_t n) = 0;

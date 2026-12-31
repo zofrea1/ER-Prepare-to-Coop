@@ -861,7 +861,8 @@ void Team::run_reset() {
         g_.log(text("reset %u is done here", started_));
         send_state(0);
     }
-    if (wanted_ > started_ && own_.phase != Phase::Loading && g_.in_world() && !g_.resetting() && !own_.fight.sign && !sign_) {
+    if (wanted_ > started_ && own_.phase != Phase::Loading && g_.in_world() && !g_.resetting() && !own_.fight.sign && !sign_ &&
+        !g_.reset_waits()) {
         started_ = wanted_;
         scene_since_ = -1;  // whoever it was for: all scripts begin anew
         g_.log(text("reset %u starts here (%s)", started_, why_name(wanted_why_)));

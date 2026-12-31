@@ -10,6 +10,8 @@ namespace coop::summoned {
 // From rules::install. Returns how many of its hooks did not go in; each is named in the log.
 int install();
 void tick();  // each frame, the game's main thread
+// A reset of the world is to begin. True: not in this frame, an invader's fall ends first.
+bool falls_end_first();
 // A rest begins here, in every game of a session for itself, before the flags of the moment go: the invaders leave the list.
 void world_put_back();
 

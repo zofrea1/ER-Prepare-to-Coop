@@ -1078,6 +1078,7 @@
     X(kGraceLevel) \
     X(kGraceTouchCall) \
     X(kTellSummonedLeft) \
+    X(kDeathDone) \
 
 #ifdef ER_ADDRESS_TABLES
 static const uint8_t kCode0[] = {
@@ -2382,6 +2383,7 @@ static const Entry kEntries0[] = {
     {0x1C8FB0, 0, false},  // kGraceLevel
     {0x5AB0B3, 5, false},  // kGraceTouchCall
     {0x9FD200, 0, false},  // kTellSummonedLeft
+    {0x3EDA70, 0, false},  // kDeathDone
 };
 static const Table kTables[] = {
     {"2.7.2.0", 0x6AABF7E7, 0x5DFD600, kEntries0, kCode0},

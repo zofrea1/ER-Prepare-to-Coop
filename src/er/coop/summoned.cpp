@@ -61,6 +61,7 @@ std::set<uint64_t> g_owed;  // the host: whom the list is still to be told to
 Falls g_falls;              // a friend's, the game's main thread alone, as the next
 Heard<Packet> g_heard;      // the host's
 Loads g_loads;
+EndsFirst g_ends;
 
 uintptr_t party() {
     const uintptr_t man = peek::global(addr::kGameMan);
@@ -314,6 +315,24 @@ int invaders() {
     return record ? peek::value<int>(record + kInvaders, 0) : 0;
 }
 
+bool falls_end_first() {
+    std::vector<uint64_t> falling;
+    if (party() && !with_a_person()) {
+        each_summoned([&](uintptr_t entry, uint64_t handle) {
+            const uintptr_t chr = invades(entry) ? chr_of(handle) : 0;
+            if (!chr) return;
+            const std::lock_guard<std::mutex> hold(g_lock);
+            const bool told = g_words.fallen(handle) || g_heard.fallen(handle);
+            if (fell_before_rest({peek::value<int>(entry + kEntryState, 0), peek::health(chr, 0)}, true, told)) falling.push_back(handle);
+        });
+    }
+    for (const uint64_t handle : falling) {
+        if (!g_ends.begun()) LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X falls: his end comes first", high(handle), low(handle));
+        if (const uintptr_t chr = chr_of(handle)) coop::at<void __fastcall(uintptr_t)>(addr::kDeathDone)(chr);
+    }
+    return g_ends.waits(!falling.empty());
+}
+
 void world_put_back() {
     const uintptr_t record = party();
     if (!record || with_a_person()) return;
@@ -339,7 +358,7 @@ void world_put_back() {
             const Packet p = told ? said : worth(handle);
             const int waits = kWaits;  // (the game's end of a fall that is told, 9FC6B0, looks for an entry whose character is not here)
             if (coop::write(entry + kEntryState, &waits, sizeof(waits))) {
-                LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X falls: his end comes now", high(handle), low(handle));
+                LOG_INFO("[coop] Summoned: a rest while the invader %08X/%08X falls, and is not here: the game's end for that", high(handle), low(handle));
                 coop::at<void __fastcall(uintptr_t, const uint8_t*)>(addr::kSummonedFell)(record, p.bytes.data());
                 if (tells) {
                     coop::at<void __fastcall(uintptr_t, uint64_t, int32_t, uint8_t)>(addr::kTellSummonedFell)(record, handle, level_in(p),

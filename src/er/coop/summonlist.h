@@ -22,8 +22,9 @@
 //     and the host's called him no more. Only a friend who loaded meanwhile was told of him, and had him alone, awake, beside the
 //     grace, for as long as the host's list had him. So a rest takes every invader out of the list, in every game, before the
 //     flags go: he comes again when somebody walks into his place. (The helpers stay through a rest: helpsigns.h.) Who has just
-//     been beaten does not come again, the script has noted it at once; the banner and the runes come at the end of his fall, for
-//     which the rest leaves no time: so his fall ends first (fell_before_rest);
+//     been beaten would come again all the same: the script notes it when he counts as dead, at the end of his fall, six seconds
+//     after the blow, and the banner and the runes come then too. So his fall ends first (fell_before_rest), and the world is put
+//     back some frames later (EndsFirst);
 //   - a friend who loads while the others rest puts the world back after the load, and the list with it: the host's game names
 //     them when that is done, not before (may_hear).
 // This file holds the rules without the game (tests/er_summonlist_test.h).
@@ -80,6 +81,24 @@ constexpr bool old_one_goes(const Entry* e, bool open) { return e && (open || e-
 constexpr bool fell_before_rest(const Entry& e, bool copy, bool said) {
     return said || e.state == kFalls || (e.state == kHere && copy && e.health <= 0);
 }
+
+// The world is to be put back, and somebody's fall was cut short for it: the game shows its end in the next frames, and the
+// scripts note it. Asked in each frame until it says no.
+class EndsFirst {
+public:
+    bool waits(bool falls) {
+        if (falls) quiet_ = kScripts;
+        const bool more = quiet_ > 0 && held_ < kMost;
+        if (more) --quiet_, ++held_;
+        else quiet_ = held_ = 0;
+        return more;
+    }
+    bool begun() const { return held_ > 0; }
+
+private:
+    static constexpr int kScripts = 4, kMost = 40;  // frames: after the end; for all of it, should the game not end it
+    int quiet_ = 0, held_ = 0;
+};
 
 // The host: this player is owed the list. They hear it in the world that ours is: `theirs`, `ours`: the last reset that is done there
 // and here, `begun`: the last one that has begun here.
