@@ -665,6 +665,25 @@ inline int run() {
         check(!anew.next(true, 2, 3.6) && anew.next(false, 2, 3.75) && !anew.next(false, 2, 4.1), "and sooner when an enemy has come to us, once");
         check(Anew::every(8) == 0.5 && Anew::every(64) == 4, "with 64 players each 4 s");
     }
+    {   // the black screen of a rest (12-30): not for what only another player's word is missing to
+        using coop::runners::black_enough;
+        using coop::runners::BlackTime;
+        using coop::runners::Nearest;
+        check(!black_enough(1.9f, false, {5, 5, 0}) && black_enough(2.0f, false, {5, 5, 0}), "two seconds for the others' word");
+        check(!black_enough(3, false, {5, 4, 1}) && !black_enough(3, false, {5, 4, 0}), "... our own files and makings are waited for");
+        check(!black_enough(3, true, {5, 5, 0}) && !black_enough(3, false, {}), "... and what else the game waits for");
+        Rounds rounds;
+        rounds.waits(7, 1.0);
+        check(rounds.waiting(7, 1.05) && !rounds.waiting(7, 1.2) && !rounds.waiting(8, 1.0), "it waits as long as its load step asks");
+        BlackTime t;
+        t.add(0.25f, false, {});
+        t.add(0.5f, true, {3, 3, 0});
+        t.add(1, false, {3, 1, 2});
+        t.add(2, false, {2, 1, 0});
+        t.add(4, false, {1, 1, 0});
+        t.add(0.25f, false, {});
+        check(t.all == 8 && t.events == 0.5f && t.reading == 1 && t.making == 2 && t.word == 4 && t.rest() == 0.5f && t.last.late == 1, "each second counts for one thing");
+    }
     return failed;
 }
 

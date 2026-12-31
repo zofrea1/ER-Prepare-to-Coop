@@ -126,6 +126,36 @@ constexpr bool may_bid(bool game, bool invader) { return game || !invader; }
 // its own 10 s. With all of the above it goes sooner by itself: this is for a line or a PC on which it does not.
 constexpr float kBlackGame = 10, kBlackOurs = 5;
 
+// And what of the nearest is only waiting for another player's word is not waited for longer than kBlackWord: that is a matter of
+// the line and of their PC, not of ours. Measured (30 December 2026, Agheel Lake North): 1.8 s of black alone, 1.2 of them the
+// grace's own event; 5.1 when nobody's word comes, our limit; 2.1 with this. Such an enemy comes a moment after the picture, as it
+// does on a walk. What our own game still reads or puts together is waited for as ever: without it the place would be bare.
+constexpr float kBlackWord = 2;
+struct Nearest {
+    int late = 0;     // of the nearest 40 (CSChrDebug+FCh), whom the game's black waits for: not there yet
+    int word = 0;     // ... of these: nobody runs them yet, by the last sharing-out
+    int reading = 0;  // ... of these: files of theirs are not there yet
+};
+// `seconds`: since the fade, as the game counts. `busy`: the step waits for something else too (an event, the clock's picture).
+constexpr bool black_enough(float seconds, bool busy, const Nearest& n) {
+    return !busy && seconds >= kBlackWord && n.late > 0 && n.word >= n.late;
+}
+
+// What a rest's black was for, for the log: its seconds, each counted for one thing.
+struct BlackTime {
+    float all = 0, events = 0, reading = 0, word = 0, making = 0;
+    Nearest last;
+    void add(float step, bool event, const Nearest& n) {
+        all += step;
+        if (event) events += step;
+        else if (n.reading) reading += step;
+        else if (n.late > n.word) making += step;
+        else if (n.word) word += step;
+        if (n.late) last = n;
+    }
+    float rest() const { return all - events - reading - word - making; }
+};
+
 // When to ask for a round. Some enemies are never given to anybody (nobody bids: too far away for all): so an enemy is asked
 // for at the times kAt after it began to wait, and is then left to the game's clock. One round serves all who wait.
 class Rounds {
@@ -133,6 +163,7 @@ public:
     static constexpr double kAt[] = {0, 0.25, 0.5, 1.0, 2.0};
     static constexpr double kLeast = 0.25;  // seconds between two rounds that we ask for
     static constexpr double kGone = 0.5;    // not waiting for so long: the next time it is a new wait
+    static constexpr double kNow = 0.1;     // ... and for the black screen it waits no more
 
     // This enemy waits for somebody to run it, now. True: ask for a round.
     bool waits(uint64_t who, double now) {
@@ -149,6 +180,11 @@ public:
             return true;
         }
         return false;
+    }
+    // It waits for that at this moment (its load step runs in every frame).
+    bool waiting(uint64_t who, double now) const {
+        const auto it = waiting_.find(who);
+        return it != waiting_.end() && now - it->second.seen <= kNow;
     }
     void clear() { *this = Rounds{}; }
     size_t known() const { return waiting_.size(); }
@@ -269,6 +305,8 @@ void came_to_us();
 void set_on(bool on);  // diagnostics, `runners 0|1`: all of this as in the game, or ours
 void set_fallen(bool on);  // diagnostics, `runners fallen 0|1`: the fallen bid as the living, or next to nothing
 void set_minds(bool on);  // diagnostics, `runners minds 0|1`: we bid in full for an enemy whose mind is off here, or next to nothing
+void set_word(int how);   // diagnostics, `runners word 0|1|2`: 0: nobody runs an enemy (we bid for none, as if the others' word stayed
+                          // away), 2: the same, and a rest's black waits for them to its end, as in 1.0.0; 1: as in play
 void set_often(bool on);  // diagnostics, `runners often 0|1`: we bid by the game's 5 s clock, or each half second
 
 }  // namespace coop::runners

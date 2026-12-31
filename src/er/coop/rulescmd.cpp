@@ -208,6 +208,7 @@ void tick() {
                           : w[0] == "runners" && w.size() == 2 && (w[1] == "0" || w[1] == "1") ? (runners::set_on(w[1] == "1"), true)
                           : w[0] == "runners" && w.size() == 3 && w[1] == "fallen" && (w[2] == "0" || w[2] == "1") ? (runners::set_fallen(w[2] == "1"), true)
                           : w[0] == "runners" && w.size() == 3 && w[1] == "often" && (w[2] == "0" || w[2] == "1") ? (runners::set_often(w[2] == "1"), true)
+                          : w[0] == "runners" && w.size() == 3 && w[1] == "word" && (w[2] == "0" || w[2] == "1" || w[2] == "2") ? (runners::set_word(w[2][0] - '0'), true)
                           : w[0] == "runners" && w.size() == 3 && w[1] == "minds" && (w[2] == "0" || w[2] == "1") ? (runners::set_minds(w[2] == "1"), true)
                           : w[0] == "parries" && w.size() == 2 && (w[1] == "0" || w[1] == "1") ? (parries::set_on(w[1] == "1"), true)
                           : w[0] == "samespot" && w.size() == 2 && (w[1] == "0" || w[1] == "1") ? (samespot::set_on(w[1] == "1"), true)

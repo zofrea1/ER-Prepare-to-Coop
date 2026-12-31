@@ -121,7 +121,9 @@ size_t mindless_seen() {
 }
 
 int(__fastcall* g_bid)(uintptr_t chr) = nullptr;
+std::atomic<int> g_word{1};  // `runners word`
 int living_bid(uintptr_t chr) {
+    if (FPSU_DIAGNOSTICS && g_word != 1) return 0;
     if (g_invader && g_may_come && !may_bid(g_may_come(chr), true)) return 0;
     const int game = g_bid(chr);
     Moved m{peek::value<int>(chr + kEvery, 0), peek::value<uint8_t>(chr + kDrawn, 0), peek::value<int>(chr + kKind, 4)};
@@ -187,14 +189,86 @@ void bonus() {
     }
 }
 
+// Whom the black screen of a rest waits for, read as the game does (50FC60): the nearest that are to be there, in its own order.
+constexpr uintptr_t kNearList = 0x1F1E8, kNearEnd = 0x1F1F0;  // WorldChrMan+: {ChrIns*, float metres, i32 1: to be there}, nearest first
+constexpr uintptr_t kThere = 0x1C8;                           // ChrIns+: u8, bit 10h: active (3E8240)
+constexpr uint32_t kToBeLoaded = 8;                           // kMarks (3F38E0)
+constexpr int kNearest = 40;
+constexpr size_t kFilesThere = 0x4F8 / 8;                     // ChrIns' vtable: bool (ChrIns*)
+Nearest nearest() {
+    Nearest n;
+    const uintptr_t man = peek::global(addr::kWorldChrMan);
+    const uintptr_t first = man ? peek::ptr_at(man + kNearList) : 0, end = man ? peek::ptr_at(man + kNearEnd) : 0;
+    if (!first || end <= first || end - first > 4000 * 16) return n;
+    const double now = coop::game::now();
+    int asked = 0;
+    for (uintptr_t at = first; at < end && asked < kNearest; at += 16) {
+        const uintptr_t chr = peek::ptr_at(at);
+        if (!chr || peek::value<int>(at + 12, 0) != 1 || !(peek::value<uint32_t>(chr + kMarks, 0) & kToBeLoaded)) continue;
+        ++asked;
+        if (peek::value<uint8_t>(chr + kThere, 0) & 0x10) continue;
+        // (It asks for a few less than forty, its own count of who is there without asking, and wants the last ones not at all.)
+        if (peek::value<uint8_t>(peek::ptr_at(chr + kActive) + kActiveState, 0) != 4) continue;
+        ++n.late;
+        bool word;
+        {
+            const std::lock_guard lock(g_lock);
+            word = g_rounds.waiting(peek::value<uint64_t>(chr + kHandle, 0), now);
+        }
+        if (word) {
+            ++n.word;
+        } else if (const uintptr_t table = peek::ptr_at(chr)) {
+            const uintptr_t files = peek::ptr_at(table + kFilesThere * 8);
+            if (files && !reinterpret_cast<bool(__fastcall*)(uintptr_t)>(files)(chr)) ++n.reading;
+        }
+    }
+    return n;
+}
+
 // How long the screen may stay black at a rest. Only the game's own number is replaced, and only ours taken back; the object is
 // made anew with each return from the title, so it is looked at each frame.
 void black_most() {
+    constexpr uintptr_t kBlackSoFar = 0xF4, kEvent = 0xEC, kClock = 0xC8;  // ... +: float; u8; u8: with the clock's picture,
+    constexpr uintptr_t kClockPicture = 0x82B0, kClockRuns = 0x44;         // which is to be over (610E62): CSFeMan+: ... +: u8
+    static float before = 0, cut = 0;
+    static double rose = 0;
+    static bool shorter = false;
+    static BlackTime time;
     const uintptr_t events = peek::global(addr::kCSEventMan), rest = events ? peek::ptr_at(events + kRest) : 0;
     if (!rest) return;
     const bool ours = g_session && g_on;
+    const float most = peek::value<float>(rest + kBlackMost, 0), so_far = peek::value<float>(rest + kBlackSoFar, 0);
     const float from = ours ? kBlackGame : kBlackOurs, to = ours ? kBlackOurs : kBlackGame;
-    if (peek::value<float>(rest + kBlackMost, 0) == from) coop::write(rest + kBlackMost, &to, sizeof(to));
+    if (most == from || (cut > 0 && most == cut && so_far <= before)) {  // (cut short: until its step is over)
+        coop::write(rest + kBlackMost, &to, sizeof(to));
+        cut = 0;
+    }
+    const double now = coop::game::now();
+    if (so_far > before) {  // the screen is black, and the game waits
+        rose = now;
+        if (ours) {
+            const bool event = peek::value<uint8_t>(rest + kEvent, 0) != 0;
+            const Nearest n = nearest();
+            const Nearest last = time.last;
+            time.add(so_far - before, event, n);
+            if (shorter) time.last = last;  // (whom we gave up on)
+            const bool clock = peek::value<uint8_t>(rest + kClock, 0) != 0 &&
+                               peek::value<uint8_t>(peek::ptr_at(peek::global(addr::kCSFeMan) + kClockPicture) + kClockRuns, 0) != 0;
+            if (cut == 0 && !(FPSU_DIAGNOSTICS && g_word == 2) && black_enough(so_far, event || clock, n)) {
+                cut = so_far * 0.5f;
+                shorter = true;
+                coop::write(rest + kBlackMost, &cut, sizeof(cut));
+            }
+        }
+    } else if (time.all > 0 && (so_far < before || now - rose > 0.5)) {  // (between two of its steps it stands for a frame)
+        LOG_INFO("[coop] Rests: the screen was black for %.1f s: %.1f for events, %.1f for files, %.1f for enemies in the making, %.1f for others' "
+                 "word on who runs them, %.1f for the rest; the last we waited for: %d (%d for files, %d for a word)%s",
+                 time.all, time.events, time.reading, time.making, time.word, time.rest(), time.last.late, time.last.reading, time.last.word,
+                 shorter ? "; for those we waited no longer" : "");
+        time = {};
+        shorter = false;
+    }
+    before = so_far;
 }
 
 }  // namespace
@@ -308,6 +382,10 @@ void set_fallen(bool on) {
 void set_minds(bool on) {
     g_minds = on;
     LOG_INFO("[cmd] runners: %s", on ? "an enemy whose mind is off here goes to another game first" : "we bid in full for an enemy whose mind is off here");
+}
+void set_word(int how) {
+    g_word = how;
+    LOG_INFO("[cmd] runners: %s", how == 1 ? "we bid for enemies as in play" : how == 0 ? "we bid for no enemy" : "we bid for no enemy, and a rest waits for them");
 }
 void set_often(bool on) {
     g_often = on;
