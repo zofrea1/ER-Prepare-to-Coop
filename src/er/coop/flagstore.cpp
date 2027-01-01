@@ -752,18 +752,21 @@ int forget_own_place() {
     return off;
 }
 
-int forget_the_moment() {
+static int forget_moments(bool (*takes)(uint32_t flag, uint32_t map), uint32_t map) {
     const uintptr_t man = manager();
     const int state = visiting();
     if (g_alarm || !man || !shape_is_known(man) || session_role() != kGameGuest || (state != 1 && state != 3)) return 0;
     const std::vector<uintptr_t> visited = visited_buffers(man, kVisitedTree);
     int off = 0;
     for (const Node& n : all_nodes(man, kTree)) {
-        if (static_cast<uint32_t>(n.value) != 2 || flagtable::saved(n.key * flagtable::kFlagsPerBlock)) continue;
+        const uint32_t first = n.key * flagtable::kFlagsPerBlock;
+        if (static_cast<uint32_t>(n.value) != 2 || flagtable::saved(first) || (takes && !takes(first, map))) continue;
         if (std::binary_search(visited.begin(), visited.end(), n.where)) off += empty_block(n.where);
     }
     return off;
 }
+int forget_the_moment() { return forget_moments(nullptr, 0); }
+int forget_the_moment_of(uint32_t map) { return forget_moments(&flagtable::of_map, map); }
 
 bool set_counted(uint32_t flag, bool on) {
     const uintptr_t man = manager();

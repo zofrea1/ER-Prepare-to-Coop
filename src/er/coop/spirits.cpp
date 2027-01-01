@@ -106,6 +106,7 @@ int g_said = -1;                  // what the log last said about the monuments
 
 std::mutex g_lock;
 std::vector<uint32_t> g_called;   // the monuments' flags that a call of our own set (under g_lock)
+uint32_t g_used = 0;              // ... the last of them that the log has said so of (under g_lock)
 
 // The others see our spirits, and we theirs (TestSpiritsSeen = 0 turns this half off alone).
 bool g_seen = true;
@@ -199,6 +200,9 @@ void on_flag_asked(coop::Regs& r) {
         if (at != g_called.end()) g_called.erase(at);  // a rest or a load has cleared it
     } else if (at == g_called.end() && ours() && allowed_here()) {
         r.rax = 0xFFFFFFFF;
+    } else if (at != g_called.end() && ours() && g_used != flag) {
+        g_used = flag;
+        LOG_INFO("[coop] Spirit ashes: we have called at this monument (flag %u): not again before a rest or a load", flag);
     }
 }
 
@@ -499,6 +503,13 @@ void flush() {
 
 // A load: our world goes, our spirits and the copies with it. Asked each frame, from the moment the load is asked for.
 void world_goes() {
+    {
+        // A load puts a monument's flag off. On a visit the owner's word may have it on again before the script looks: then it is
+        // somebody else's call, and ours are still to come.
+        std::lock_guard<std::mutex> hold(g_lock);
+        g_called.clear();
+        g_used = 0;
+    }
     std::lock_guard<std::mutex> hold(g_book_lock);
     if (g_seen && ours() && !g_mine.list().empty()) queue(0, kNone);
     g_mine.clear();

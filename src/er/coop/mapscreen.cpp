@@ -37,7 +37,8 @@ constexpr uintptr_t kModelPins = 0x2D8;  // the view model's graces: a list obje
 constexpr uintptr_t kPinSize = 0x350;
 constexpr uintptr_t kPinVisible = 0x0C;  // u8: lit, and to be seen on the map
 constexpr uintptr_t kPinGrace = 0x238;   // {int id, row*} of BonfireWarpParam
-constexpr uintptr_t kRowEntity = 0x08;   // BonfireWarpParam: the grace's entity
+constexpr uintptr_t kRowFlag = 0x04;     // BonfireWarpParam: the grace's mark, an event flag
+constexpr uintptr_t kRowEntity = 0x08;   // ... and its entity
 
 constexpr uintptr_t kScreenModel = 0xA48;
 constexpr uintptr_t kScreenCursor = 0x2DB0;
@@ -186,7 +187,7 @@ std::wstring plain(const std::wstring& s) {
 // The game has a way to say that somebody is at a grace: a portrait on the grace's icon, and their name under the grace's
 // when the cursor is on it. (It does so for merchants and the like: up to eight lines a grace, each with a flag of its
 // own.) A teammate whose last grace it is gets the same: the portrait, and the next line that is free.
-enum { kPinLineShown = 6, kPinLine = 7, kPinIcon = 12 };  // CS::WorldMapWarpPinData's slots
+enum { kPinLineShown = 6, kPinLine = 7, kPinIcon = 12, kPinOpen = 13 };  // CS::WorldMapWarpPinData's slots
 constexpr int kLines = 8;                                 // the first is the grace's own name
 
 struct Mark {
@@ -259,6 +260,26 @@ const int* hk_icon(uint8_t* pin) {
     return kPortrait[*icon - 1];
 }
 
+// ---------------------------------------------------------------- the graces of living bosses
+// "Is it lit?" is asked of every pin in each of the map's updates, and a pin that is not is in no place of the map: not on it, not in
+// the list, not under a tab. So a shut one (homegraces.h) says no.
+using OpenFn = bool(uint8_t*);
+OpenFn* g_open = nullptr;
+bool (*g_shut)(uint32_t flag) = nullptr;
+std::atomic<int> g_kept_shut{0};
+bool hk_open(uint8_t* pin) {
+    if (!g_open(pin)) return false;
+    const uint8_t* const row = pin ? reinterpret_cast<Handle*>(pin + kPinGrace)->row : nullptr;
+    const uint32_t flag = row ? *reinterpret_cast<const uint32_t*>(row + kRowFlag) : 0;
+    if (!flag || !g_shut || !g_shut(flag)) return true;
+    static std::set<uint32_t> told;  // (the map's updates: one thread)
+    if (told.insert(flag).second) {
+        LOG_INFO("[map] The grace %u (flag %u) is not on our map: the boss of its room lives in the host's world", pin_grace(pin), flag);
+    }
+    ++g_kept_shut;
+    return false;
+}
+
 bool install_marks() {
     if (!addr::kGracePinVtable || !addr::kGracePinLineShown || !addr::kGracePinLine || !addr::kGracePinIcon) return false;
     g_line_shown = fn<LineShownFn>(addr::kGracePinLineShown);
@@ -267,6 +288,10 @@ bool install_marks() {
     const auto take = [](int slot, const addr::Site& expected, const void* ours) {
         return coop::swap_pointer(addr::kGracePinVtable + slot * 8, expected, ours);
     };
+    g_open = fn<OpenFn>(addr::kGracePinOpen);
+    if (!addr::kGracePinOpen || !take(kPinOpen, addr::kGracePinOpen, reinterpret_cast<const void*>(&hk_open))) {
+        LOG_ERROR("[map] HOOK NOT IN: the graces of living bosses stay on a guest's map (%s)", coop::last_error());
+    }
     // A line's text goes in before the line is shown.
     return take(kPinLine, addr::kGracePinLine, reinterpret_cast<const void*>(&hk_line)) &&
            take(kPinLineShown, addr::kGracePinLineShown, reinterpret_cast<const void*>(&hk_line_shown)) &&
@@ -561,6 +586,8 @@ void feed(bool session, bool held, const std::vector<Mate>& mates, uint32_t offe
     if (FPSU_DIAGNOSTICS) run_job();
 }
 
+void set_shut(bool (*shut)(uint32_t flag)) { g_shut = shut; }
+
 std::wstring grace_name(uint32_t grace) {
     if (!grace || !addr::kGraceByEntity) return {};
     // In the first moments of a start the game has neither its tables nor its texts, and panics when asked: a friend's world
@@ -615,10 +642,10 @@ bool remote(const char* line, char* reply, size_t size) {
         std::snprintf(reply, size,
                       "mapscreen: %d maps opened, the last on the grace %u (0: as the game does); our rows went into %d "
                       "lists and were drawn %d times; effect 4271 kept off %d times, talk scripts let in %d times; %zu teammates, "
-                      "travel to follow: %u; the underground: %s; on the map: %d portraits, %d names",
+                      "travel to follow: %u; the underground: %s; on the map: %d portraits, %d names; a living boss's grace left out %d times",
                       g_screens.load(), g_opened_on.load(), g_fills.load(), g_drawn.load(), g_effects_kept_off.load(),
                       g_talks_let_in.load(), mates().size(), offer(), g_underground ? "shown for a teammate's grace" : "as the game has it",
-                      g_icons_given.load(), g_lines_given.load());
+                      g_icons_given.load(), g_lines_given.load(), g_kept_shut.load());
     } else {
         std::snprintf(reply, size, "mapscreen [mate NAME ENTITY | offer ENTITY [S] | session 0|1 | clear | open | graces]");
     }

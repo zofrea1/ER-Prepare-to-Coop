@@ -37,4 +37,9 @@ enum class Answer { Stays, GoesOff, Unknown };
 // `home`: a flag of the player's own world; false: it cannot be read. Unknown: nothing is to be written.
 Answer ask(uint32_t flag, const std::function<bool(uint32_t flag, bool* on)>& home, std::string* why);
 
+// On the visit itself a grace that is lit at home can stand in the room of a boss who still lives in the host's world: the map would take
+// the player past the door, into the fight. There it counts as not lit, until he is beaten. `world`: a flag of the world we are in;
+// what cannot be read shuts nothing.
+bool shut(uint32_t flag, const std::function<bool(uint32_t flag, bool* on)>& world);
+
 }  // namespace coop::homegraces

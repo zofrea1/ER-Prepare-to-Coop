@@ -41,4 +41,11 @@ Answer ask(uint32_t flag, const std::function<bool(uint32_t flag, bool* on)>& ho
     return answer;
 }
 
+bool shut(uint32_t flag, const std::function<bool(uint32_t flag, bool* on)>& world) {
+    const Row* const r = row(flag);
+    bool beaten = false;
+    // (A boss's flag is a map's 800 to 899. Ranni's chamber asks for her story there, and is nobody's room.)
+    return r && r->boss % 1000 >= 800 && world(r->boss, &beaten) && !beaten;
+}
+
 }  // namespace coop::homegraces

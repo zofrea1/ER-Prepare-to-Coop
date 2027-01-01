@@ -442,6 +442,23 @@ void a_rest() {
         game_calls_set(1042372250, true);  // the scripts begin anew
         CHECK(on(1042372250) && go_on() == 1);
     }
+    // One map alone, after a boss fight that was lost there: the others keep theirs, and what lasts stays.
+    stands(true);
+    const auto in_map = [&](uint32_t map) {
+        return static_cast<int>(std::count_if(std::begin(kGo), std::end(kGo), [&](uint32_t f) { return on(f) && flagtable::of_map(f, map); }));
+    };
+    for (const uint32_t map : {0x3C2A2500u, 0x0B0A0000u}) {
+        const int here = in_map(map), before = go_on();
+        CHECK(here > 0 && flagstore::forget_the_moment_of(map) == here && in_map(map) == 0);
+        CHECK(go_on() == before - here && all_stay() && pool_is_empty());
+        CHECK(flagstore::forget_the_moment_of(map) == 0);
+    }
+    CHECK(flagstore::forget_the_moment_of(0x3C010100) == 0);
+    // Which map a flag is of: a dungeon's, a small tile's of the open world, and the same in the big tiles that hold it.
+    CHECK(flagtable::of_map(10002790, 0x0A000000) && !flagtable::of_map(10012790, 0x0A000000) && !flagtable::of_map(5000, 0x0A000000));
+    CHECK(flagtable::of_map(1043362250, 0x3C2B2400) && !flagtable::of_map(1043372250, 0x3C2B2400) && !flagtable::of_map(2043362250, 0x3C2B2400));
+    CHECK(flagtable::of_map(1252382250, 0x3C0D0902) && flagtable::of_map(1052382250, 0x3C1A1301) && !flagtable::of_map(1048382250, 0x3C0D0902));
+    CHECK(flagtable::of_map(2048442250, 0x3D302C00) && !flagtable::of_map(1048442250, 0x3D302C00));
     // A map whose flags are our own world's in this visit: the game's own rest has that. And one that lies in neither place.
     stands(true);
     const uint32_t own[] = {11102};

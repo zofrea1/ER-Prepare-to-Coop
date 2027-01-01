@@ -126,6 +126,8 @@ int forget_own_place();
 // - Nobody hears of it: every game does it.
 // How many were on. 0 also for a host, at home, and in the world of one of the game's people, where nobody rests.
 int forget_the_moment();
+// The same for one map alone, after a boss fight that was lost there: how far it was stands in such flags.
+int forget_the_moment_of(uint32_t map);
 
 // One of the flags of a number that a script counts in (counts.h), in the flags in use: our own world's, or on a visit the
 // host's. Nobody hears of it: every game puts its own right. False: refused, or the game has no such block now.

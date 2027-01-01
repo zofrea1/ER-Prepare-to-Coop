@@ -344,11 +344,47 @@ void tick(int rate) {
     say_minute();
 }
 
+// The game saves on characters when it is slow: its load balancer (E10910) goes up a level while the mean of the last 16 frames is under
+// 29 a second, and a second one under 28, and WorldChrMan moves only the 10, 7 or 5 most important characters in every frame then, the
+// next 15 in every second one (510120). Friends are important, but not exempt. Their place goes on in a frame that is left out and
+// their pose does not: they seem to slide. The log says when that was so.
+void watch_saving(const std::vector<uintptr_t>& friends) {
+    static double said = 0;
+    static uint32_t frames = 0, slow = 0, left_out = 0;
+    static int level = 0;
+    static float least = 1000;
+    const double now = clock_now();
+    const uintptr_t balancer = addr::kCSLoadBalancer ? peek::global(addr::kCSLoadBalancer) : 0;
+    if (!balancer || friends.empty() || game::loading()) return;
+    const int today = std::clamp(peek::value<int>(balancer + 0x34, 0), 0, 20);
+    ++frames;
+    slow += today > 0;
+    level = std::max(level, today);
+    least = std::min(least, peek::value<float>(balancer + 8, 1000));
+    left_out += std::any_of(friends.begin(), friends.end(), [](uintptr_t chr) { return every(chr) == 2; });
+    if (now - said < 60) return;
+    if (said && now - said < 90 && (level || left_out)) {
+        LOG_INFO("[coop] The game saved on characters in the last minute: in %.0f %% of the frames, level %d at most, its mean frame rate down to "
+                 "%.1f; a friend's character was moved in every second frame only in %.0f %%", 100.0 * slow / frames, level, least,
+                 100.0 * left_out / frames);
+    }
+    said = now;
+    frames = slow = left_out = 0;
+    level = 0;
+    least = 1000;
+}
+
 bool remote(const char* line, char* reply, size_t size) {
     if (std::strncmp(line, "netrate", 7) != 0 || (line[7] && line[7] != ' ')) return false;
     int n = 0;
     if (std::sscanf(line + 7, " take %d", &n) == 1) g_take = n != 0;
     if (std::sscanf(line + 7, " dynamic %d", &n) == 1) g_dynamic = n != 0;
+    if (!std::strcmp(line + 7, " saving")) {
+        const uintptr_t balancer = addr::kCSLoadBalancer ? peek::global(addr::kCSLoadBalancer) : 0;
+        std::snprintf(reply, size, "netrate saving: level %d, mean %.1f frames a second", balancer ? peek::value<int>(balancer + 0x34, -1) : -1,
+                      balancer ? peek::value<float>(balancer + 8, 0) : 0);
+        return true;
+    }
     size_t at = static_cast<size_t>(std::max(0, std::snprintf(reply, size, "netrate: %s, rate %d, take %d, dynamic %d, frame %.1f ms;",
                                                               !g_ready ? "NOT READY" : ours() ? "ours" : g_mode == Mode::OwnRate ? "own rate, false jumps walked" : "the game's own", g_rate.load(),
                                                               g_take.load(), g_dynamic.load(), g_frames.mean() * 1000)));

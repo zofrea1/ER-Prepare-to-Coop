@@ -234,6 +234,7 @@
     X(kQuitDesktopDo) \
     X(kQuitGameGo) \
     X(kQuitDesktopGo) \
+    X(kCSLoadBalancer) \
     X(kCSFade) \
     X(kFadeDone) \
     X(kNoticeText) \
@@ -287,6 +288,7 @@
     X(kGracePinVtable) \
     X(kGracePinLineShown) \
     X(kGracePinLine) \
+    X(kGracePinOpen) \
     X(kGracePinIcon) \
     X(kPartyAway) \
     X(kSeverOpen) \
@@ -1539,6 +1541,7 @@ static const Entry kEntries0[] = {
     {0x94EF50, 0, false},  // kQuitDesktopDo
     {0x94FF6F, 5, false},  // kQuitGameGo
     {0x94EF6F, 5, false},  // kQuitDesktopGo
+    {0x3D8E178, 0, false},  // kCSLoadBalancer
     {0x3D793D0, 0, false},  // kCSFade
     {0xB3EEE0, 0, false},  // kFadeDone
     {0x58C850, 0, false},  // kNoticeText
@@ -1592,6 +1595,7 @@ static const Entry kEntries0[] = {
     {0x2ADD398, 0, false},  // kGracePinVtable
     {0x88D150, 0, false},  // kGracePinLineShown
     {0x88D050, 0, false},  // kGracePinLine
+    {0x88D210, 0, false},  // kGracePinOpen
     {0x88D000, 0, false},  // kGracePinIcon
     {0x9FA6D0, 0, false},  // kPartyAway
     {0x7C3F07, 5, false},  // kSeverOpen

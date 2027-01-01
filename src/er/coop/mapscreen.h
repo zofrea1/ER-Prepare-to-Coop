@@ -9,6 +9,8 @@
 //   - The list "Sites of grace" has a group on top with every teammate's last grace and the teammate's name.
 //   - On the map itself those graces have the game's own sign that somebody is there: the portrait on the icon, and the
 //     name under the grace's.
+//   - A grace in the room of a boss who lives in the host's world is not on a guest's map, lit or not at home: he would be warped into
+//     the fight. It is there again once the boss is beaten, and at home.
 //   - The game marks everyone in a multiplayer session with an effect that forbids travelling by map (4271, "Cannot travel
 //     in multiplayer"), and the talk script of a grace shuts its menu. Neither holds for the co-op players of a session
 //     of ours; an invader keeps the game's bans, and so does a co-op player in the fight with one: the map opens, its graces
@@ -36,6 +38,8 @@ bool install();
 // in our world, and the grace of the travel that can be followed now (0: none). `held`: we are in the fight with an invader
 // (session::no_travel) and do not travel.
 void feed(bool session, bool held, const std::vector<Mate>& mates, uint32_t offer);
+// Whether a grace that is lit (its mark's flag) is shut in the world we are in. Asked on the game thread while the map is open.
+void set_shut(bool (*shut)(uint32_t flag));
 
 // A grace's name as the map has it, in the game's language; empty when there is none. Game thread.
 std::wstring grace_name(uint32_t grace);

@@ -78,6 +78,13 @@ const uint32_t* own_blocks(size_t* count);
 constexpr uint32_t kFlagsPerBlock = 1000;
 constexpr uint32_t kBlockBytes = 125;
 // The place of a flag in its block's bytes: the highest bit first (5FA700).
+// Whether a flag is one of a map's own. A tile of the open world may be a big one (its last byte: 1 is two by two of the small ones, 2
+// four by four); the numbers of the flags name small ones. (homerules.h map_of: the other way round.)
+inline bool of_map(uint32_t flag, uint32_t map) {
+    const uint32_t area = map >> 24, x = map >> 16 & 0xFF, y = map >> 8 & 0xFF, size = map & 0xF;
+    if (area != 60 && area != 61) return flag >= 10000000 && flag < 100000000 && flag / 1000000 == area && flag / 10000 % 100 == x;
+    return flag / 1000000000 == area - 59 && flag / 1000000 % 100 >> size == x && flag / 10000 % 100 >> size == y;
+}
 inline uint32_t byte_of(uint32_t flag) { return (flag % kFlagsPerBlock) >> 3; }
 inline uint8_t bit_of(uint32_t flag) { return static_cast<uint8_t>(0x80 >> (flag % kFlagsPerBlock & 7)); }
 

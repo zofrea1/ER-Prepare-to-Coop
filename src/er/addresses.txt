@@ -129,6 +129,7 @@ kQuitGameDo | 0x94FF50 | 0 | at: kQuitGamePress+4 ->1 | void (window**): the que
 kQuitDesktopDo | 0x94EF50 | 0 | at: kQuitDesktopPress+4 ->1 | void (window**): the question of Return to Desktop, unless kPartyOrGuests
 kQuitGameGo | 0x94FF6F | 5 | at: kQuitGameDo+0x1F | in kQuitGameDo: call kPartyOrGuests
 kQuitDesktopGo | 0x94EF6F | 5 | at: kQuitDesktopDo+0x1F | in kQuitDesktopDo: call kPartyOrGuests
+kCSLoadBalancer | 0x3D8E178 | 0 | single: CS::CSLoadBalancer | CSLoadBalancer*; +8 the mean frame rate of the last 16 frames, +34h its level: 0, 1 under 29 frames a second, 2 under 28 (E10910)
 kCSFade | 0x3D793D0 | 0 | single: CS::CSFade | CSFade*
 kFadeDone | 0xB3EEE0 | 0 | sig: 48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B C8 48 83 C4 28 E9 ?? ?? ?? ?? B8 01 00 | int (CSFade*, int channel 2): 0 while a load's fade stands
 kNoticeText | 0x58C850 | 0 | sig: 48 89 4C 24 08 57 48 83 EC 30 48 C7 44 24 20 FE FF FF FF 48 89 5C 24 50 48 8B F9 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8D 59 08 48 89 5C 24 48 48 8B CB E8 ?? ?? ?? ?? 48 C7 43 | game string* (out, 38h bytes): an empty text for a notice: +0 wchar_t* used when not null, +8 the string itself
@@ -182,6 +183,7 @@ kDeathBanner | 0x5A01E9 | 5 | sig: E8 ?? ?? ?? ?? 44 0F B6 75 A1 45 84 F6 75 | t
 kGracePinVtable | 0x2ADD398 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ | CS::WorldMapWarpPinData's vtable, a grace on the map; slot 6 is a line of its label shown, 7 the line's text, 12 the icon
 kGracePinLineShown | 0x88D150 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #6 | bool (pin*, int line)
 kGracePinLine | 0x88D050 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #7 | text* (pin*, int line): made anew in the pin
+kGracePinOpen | 0x88D210 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #13 | bool (pin*): is the grace lit? 87C440 asks it in every update, for the pin's visible byte
 kGracePinIcon | 0x88D000 | 0 | vt: .?AVWorldMapWarpPinData@CS@@ #12 | int* (pin*): the icon's number first, 1 a grace, +100 with the portrait
 kPartyAway | 0x9FA6D0 | 0 | sig: 48 89 5C 24 08 57 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B F9 48 85 C0 75 2E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C8 4C 8D 05 ?? ?? ?? ?? BA B4 00 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 8B 58 0C | bool (party*): we are away from home: a guest in another world ([CSSessionManager+0Ch] == 6), or [party+178h]
 kSeverOpen | 0x7C3F07 | 5 | sig: E8 ?? ?? ?? ?? 84 C0 75 16 48 8D 4C 24 38 E8 | the Finger Severer (goods 103, opmeMenuType 4) is chosen: call kPartyAway; no: the menu Send selected player back home, yes: the item's question

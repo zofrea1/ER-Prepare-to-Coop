@@ -18,6 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <vector>
 
 namespace coop::netrate {
 
@@ -42,7 +43,9 @@ void places_from(uint64_t player);
 // Each frame, the game's main thread: the session's rate (session::net_rate). 0, or kVanilla and below: the game's own,
 // where only a jump that is none is changed.
 void tick(int rate);
-// Diagnostics: `netrate`; `netrate take 0|1` (all of the game's own, or ours), `netrate dynamic 0|1`.
+// Each frame, the same thread: the characters of the other co-op players here. Once a minute the log says how far the game saved on them.
+void watch_saving(const std::vector<uintptr_t>& friends);
+// Diagnostics: `netrate`; `netrate take 0|1` (all of the game's own, or ours), `netrate dynamic 0|1`, `netrate saving`.
 bool remote(const char* line, char* reply, size_t size);
 
 }  // namespace coop::netrate

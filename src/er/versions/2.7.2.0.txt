@@ -233,6 +233,7 @@ kQuitGameDo 94FF50
 kQuitDesktopDo 94EF50
 kQuitGameGo 94FF6F E86CA80A00
 kQuitDesktopGo 94EF6F E86CB80A00
+kCSLoadBalancer 3D8E178
 kCSFade 3D793D0
 kFadeDone B3EEE0
 kNoticeText 58C850
@@ -286,6 +287,7 @@ kDeathBanner 5A01E9 E8625DFFFF
 kGracePinVtable 2ADD398
 kGracePinLineShown 88D150
 kGracePinLine 88D050
+kGracePinOpen 88D210
 kGracePinIcon 88D000
 kPartyAway 9FA6D0
 kSeverOpen 7C3F07 E8C4672300

@@ -37,6 +37,7 @@
 #include "drops.h"
 #include "endings.h"
 #include "farenemies.h"
+#include "flagstore.h"
 #include "floors.h"
 #include "freeplay.h"
 #include "friends.h"
@@ -45,6 +46,7 @@
 #include "ground.h"
 #include "gurranq.h"
 #include "handout.h"
+#include "homegraces.h"
 #include "hook.h"
 #include "items.h"
 #include "killpay.h"
@@ -253,6 +255,12 @@ void hotkeys() {
     }
 }
 
+// A grace in the room of a boss who lives in the host's world, while we visit it.
+bool grace_shut(uint32_t flag) {
+    return coop::session::in_session() && coop::flagstore::visiting() == 1 &&
+           coop::homegraces::shut(flag, [](uint32_t f, bool* on) { return coop::flagstore::get(f, on); });
+}
+
 // The map's part in a session (mapscreen.h): the teammates' last graces, and the travel that can be followed now.
 void feed_map() {
     std::vector<coop::mapscreen::Mate> mates;
@@ -311,6 +319,11 @@ void tick_body() {
     const int net_rate = coop::session::net_rate();
     coop::sendrate::tick(net_rate);
     coop::netrate::tick(net_rate);
+    std::vector<uintptr_t> friends;
+    for (const coop::session::PeerInfo& p : coop::session::peers()) {
+        if (const uintptr_t chr = p.arrived && !p.invader ? coop::game::player_of(p.id) : 0) friends.push_back(chr);
+    }
+    coop::netrate::watch_saving(friends);
     coop::session::show_block_tick();
     coop::achievements::tick(true);
     coop::updates::tick();
@@ -472,6 +485,7 @@ void coop_install_early(const CoopConfig& config) {
     g_draw_room = coop::drawroom::install_early(g_cfg.test_draw_room, g_cfg.test_draw_targets);
     coop::testcmd::install();  // diagnostics builds: before the game makes its session
     coop::mapscreen::install();  // before the game makes its menus
+    coop::mapscreen::set_shut(&grace_shut);
     g_steam_hooked = coop::steam::install_early(static_cast<uint32_t>(g_cfg.app_id), &tick, coop::session::game_tag(), false);
 }
 

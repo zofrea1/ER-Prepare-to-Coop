@@ -317,7 +317,16 @@ void __fastcall hk_forget_world(uintptr_t proxy) {
 // A lost boss fight starts from the beginning. How far it was stands in flags of the boss's block that last until a rest,
 // and a visitor's load does not clear those. So the load that follows our death clears that block's; a game without the
 // block loaded forgets them at once, since it may be the one that tells the next player who comes there.
+// The game's function knows our own world's flags alone: in a guest's copy of the host's they stayed on, and what the boss's map had
+// told of the last try was still true in the next (a monument where a spirit had been called said "already called"). So there they go
+// too, as our load begins: the map's owner tells us of its flags during the load, and that word is newer.
 std::vector<uint32_t> g_forget;  // blocks
+void clear_copy(uint32_t block) {
+    if (const int n = coop::flagstore::forget_the_moment_of(block)) {
+        LOG_INFO("[coop] Deaths: %d flag(s) of the moment of %s put off in the host's world, as at home", n,
+                 coop::game::map_name(block).c_str());
+    }
+}
 void clear_block(uint32_t block) {
     const uintptr_t store = peek::global(addr::kEventNonActiveBlockManager);
     const uintptr_t flags = peek::global(addr::kCSEventFlagMan);
@@ -609,6 +618,7 @@ void forget_fight(const Fight& f) {
             if (!std::count(g_forget.begin(), g_forget.end(), b.block)) g_forget.push_back(b.block);
         } else if (!chr_of(b)) {
             clear_block(b.block);
+            clear_copy(b.block);
         }
     }
 }
@@ -648,6 +658,7 @@ void session_ends() {
 
 // The same for the loads that are no death (worldkeep.h).
 void load_begins() {
+    for (const uint32_t b : g_forget) clear_copy(b);
     if (g_how != Reload::None) return;  // (hk_forget_world has decided)
     g_world_kept = worldkeep::keeps(coop::deadbook::world());
     if (!g_world_kept) return;

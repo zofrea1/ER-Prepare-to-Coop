@@ -2321,6 +2321,17 @@ void graces() {
         // A boss's flag comes home with the victory: nobody who beat it in the visit loses the grace.
         if (r.boss && r.boss != 1034500703) CHECK(flagtable::of(r.boss).group == flagtable::kWorldWitnessed);
         bosses += r.boss != 0;
+        // On the visit: shut while the boss of its room lives in that world, whatever else its place asks for; open again when he falls.
+        // A flag that cannot be read there shuts nothing.
+        bool beaten = false, known = true;
+        uint32_t asked = 0;
+        const auto world = [&](uint32_t f, bool* on) { return asked = f, *on = beaten, known; };
+        const bool room = r.boss && r.boss != 1034500703;
+        CHECK(homegraces::shut(r.flag, world) == room && asked == (room ? r.boss : 0));
+        known = false;
+        CHECK(!homegraces::shut(r.flag, world));
+        beaten = known = true;
+        CHECK(!homegraces::shut(r.flag, world));
         std::string why;
         for (uint32_t dark : {r.boss, r.place}) {
             if (!dark) continue;
@@ -2328,6 +2339,9 @@ void graces() {
         }
     }
     CHECK(bosses == 49);
+    const auto nothing_beaten = [](uint32_t, bool* on) { return *on = false, true; };
+    CHECK(homegraces::shut(71000, nothing_beaten) && homegraces::shut(71302, nothing_beaten));       // Godrick, Maliketh
+    CHECK(!homegraces::shut(71303, nothing_beaten) && !homegraces::shut(76101, nothing_beaten));    // nobody's room; not in the table
     g_doing.clear();
 }
 

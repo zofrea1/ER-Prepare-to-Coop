@@ -3979,7 +3979,9 @@ int item_discovery() {
 
 int net_rate() {
     if (!g_net_ready || g_role == Role::None || g_peers.empty()) return 0;
-    if (std::any_of(g_peers.begin(), g_peers.end(), [](const Peer& p) { return !p.net_rate; })) return 0;
+    // Who is not in the world yet does not count: one who knocked again and again and never got in held everybody at the game's own
+    // twelve updates a second for minutes (log of 2026-12-31, 23:12 to 23:21).
+    if (std::any_of(g_peers.begin(), g_peers.end(), [](const Peer& p) { return p.arrived && !p.net_rate; })) return 0;
     const Peer* const host = find(g_host);
     return g_role == Role::Host ? our_rate() : host ? host->net_rate : 0;
 }
