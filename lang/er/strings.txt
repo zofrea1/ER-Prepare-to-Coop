@@ -850,6 +850,10 @@
 = No other open world can take you right now: back to the one you left
 
 # src/er/coop/worldwords.h
+> You have been to every open world with room: back to the one you left longest ago
+= You have been to every open world with room: back to the one you left longest ago
+
+# src/er/coop/worldwords.h
 > Open worlds now: {}. Players in them: {}.
 = Open worlds now: {}. Players in them: {}.
 

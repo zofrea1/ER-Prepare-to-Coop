@@ -38,6 +38,7 @@
 #include <mutex>
 #include <random>
 #include <set>
+#include <utility>
 
 namespace coop::session {
 
@@ -2164,6 +2165,7 @@ constexpr const char* kOpenKey = "ccac58d67fca35e8f8a27ff97db9f54d";
 
 // The worlds that a join's search has found, in the order they are tried (lanternorder.h).
 lanternorder::Left g_left;
+bool g_goes_round = false;  // all with room were left a moment ago, and they are several
 std::vector<uint64_t> worlds_to_join(const std::vector<uint64_t>& found) {
     std::vector<lanternorder::World> worlds;
     for (uint64_t l : found) {
@@ -2177,6 +2179,7 @@ std::vector<uint64_t> worlds_to_join(const std::vector<uint64_t>& found) {
     }
     const int level = game::own_level();
     if (worlds.size() > 1) LOG_INFO("[coop] Session: worlds to join: %s", lanternorder::summary(worlds, level, g_left, now()).c_str());
+    g_goes_round = lanternorder::goes_round(worlds, level, g_left, now());
     std::vector<uint64_t> out;
     for (const lanternorder::World& w : lanternorder::in_order(worlds, level, g_left, now())) {
         if (out.size() < static_cast<size_t>(kMostJoins)) out.push_back(w.lobby);
@@ -2192,7 +2195,8 @@ void open_world_left() {
     LOG_INFO("[coop] Session: an open world is left: for %.0f minutes the Lantern tries every other one first", lanternorder::kLeftFor / 60);
 }
 void tell_back_to_left(uint64_t lobby) {
-    if (g_role == Role::Guest && !g_knock.by_friendship && g_left.at(lobby, now()) >= 0) say(worldwords::kBackToLeft);
+    const bool first = std::exchange(g_goes_round, false);  // (the next one, when that one does not take us: not the first)
+    if (g_role == Role::Guest && !g_knock.by_friendship && g_left.at(lobby, now()) >= 0) say(first ? worldwords::kBackToFirst : worldwords::kBackToLeft);
 }
 
 // This world is done with; the next of those found, or the end of the search with `why`, else the last reason.

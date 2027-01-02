@@ -2173,6 +2173,7 @@ void lantern_goes_round() {
     Sim w("the Lantern: the fullest world, and another one than the one just left", 6);
     for (int i : {0, 1, 2, 3, 4, 5}) w.seat[i].api->configure(i >= 4 ? "secret" : "", 6, false, 0);
     const auto back = [&](int who) { return times_said(w, who, L"No other open world can take you right now: back to the one you left"); };
+    const auto round = [&](int who) { return times_said(w, who, L"You have been to every open world with room: back to the one you left longest ago"); };
     const auto leaves = [&](int who) {
         w.seat[who].api->leave();
         w.check(w.until(60, [&] { return !w.seat[who].api->active(); }), "left");
@@ -2190,22 +2191,22 @@ void lantern_goes_round() {
     w.check(back(3) == 0, "nothing is said of it");
     leaves(3);
     w.seat[3].api->join();
-    w.check(w.until(60, [&] { return w.together(1, {2, 3}); }) && back(3) == 1, "both left: round again, the one left longer ago");
+    w.check(w.until(60, [&] { return w.together(1, {2, 3}); }) && round(3) == 1 && back(3) == 0, "both left: round again, the one left longer ago, and the player reads so");
     leaves(3);
     w.seat[1].api->leave();
     w.check(w.until(60, [&] { return !w.seat[1].api->active() && !w.seat[2].api->active(); }), "that world closes");
     w.run(5);
     w.seat[3].api->join();
-    w.check(w.until(60, [&] { return w.together(0, {3}); }) && back(3) == 1, "the only one there is, and the player reads so");
+    w.check(w.until(60, [&] { return w.together(0, {3}); }) && back(3) == 1 && round(3) == 0, "the only one there is, and the player reads so");
     leaves(3);
     w.run(600);
     w.seat[3].api->join();
-    w.check(w.until(60, [&] { return w.together(0, {3}); }) && back(3) == 0, "after ten minutes it is one like the others");
+    w.check(w.until(60, [&] { return w.together(0, {3}); }) && back(3) + round(3) == 0, "after ten minutes it is one like the others");
     // With a password one comes back to one's friends.
     w.gather(4, {5});
     leaves(5);
     w.seat[5].api->join();
-    w.check(w.until(60, [&] { return w.together(4, {5}); }) && back(5) == 0, "a world with a password has no such rule");
+    w.check(w.until(60, [&] { return w.together(4, {5}); }) && back(5) + round(5) == 0, "a world with a password has no such rule");
 }
 
 void worlds_on_entering() {
