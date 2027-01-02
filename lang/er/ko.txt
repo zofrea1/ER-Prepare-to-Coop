@@ -607,3 +607,24 @@
 
 > This question comes back only when there is no Prepare to Co-op save ({}).
 = 이 질문은 Prepare to Co-op 세이브({})가 없을 때만 다시 나타납니다.
+
+> As in the game
+= 게임 그대로
+
+> More
+= 더 많이
+
+> All
+= 모두
+
+> Distant animations
+= 먼 곳의 애니메이션
+
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= 멀리 있는 캐릭터와, 무리 속에서는 가까운 일부 캐릭터도 매 프레임 움직이지 않습니다. 더 많이: 매 프레임 움직이는 수가 세 배, 거리가 두 배가 됩니다. 모두: 전부 움직입니다. 둘 다 성능을 조금 더 씁니다.
+
+> Smooth movement of other players
+= 다른 플레이어의 부드러운 움직임
+
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= 켜짐: 다른 플레이어가 매 프레임 움직입니다. 꺼짐: 게임이 느리거나 주변이 붐빌 때 덜 자주 움직여, 원래 게임처럼 미끄러지는 듯 보입니다. 성능을 조금 아낍니다.

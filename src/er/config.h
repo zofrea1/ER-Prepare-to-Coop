@@ -72,6 +72,8 @@ struct CoopConfig {
     bool spirit_ashes = true;
     // The light and the sound where another player comes from a travel, or has left for one (WarpEffects, coop/arrivals.h).
     bool warp_effects = true;
+    // The other players are moved in every frame, however slow the game is (SmoothPlayers, coop/netrate.h, every_frame).
+    bool smooth_players = true;
     // Two co-op players who make The Ring or Ring of Miquella together get the warmth of Blessing's Boon (JollyCooperation, coop/jolly.h).
     bool jolly_cooperation = true;
     // Each death in a session costs a Crimson Blossom, a tenth of the most health until a rest (DeathDebuffs, coop/blossoms.h).

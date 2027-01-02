@@ -38,6 +38,7 @@
 #include "coop/mapscreen.h"
 #include "coop/waypoints.h"
 #include "coop/cutoff.h"
+#include "core/entrypoint.h"
 #include "gamelang_er.h"
 #include "coop/exitdlc.h"
 #include "coop/firststart.h"
@@ -190,7 +191,9 @@ void on_neutered(const coop::arxan::Status& s) {
     if (!s.success) {
         refuse("dearxan could not neuter Arxan (" + coop::arxan::describe(s) + ")");
     } else if (!s.detected) {
-        refuse("dearxan found no Arxan in this executable: it is not the Steam build the co-op is made for");
+        const std::string other = core::entrypoint::found();
+        refuse(other.empty() ? "dearxan found no Arxan in this executable: it is not the Steam build the co-op is made for"
+                             : other + ", and the co-op cannot start behind it");
     } else if (!s.at_entry_point || staged("entry")) {
         // dearxan calls back at the game's entry point, holding it, when it is started before it (from DllMain, as
         // here); else on a thread of its own while the game may already run. The login block and the co-op's early

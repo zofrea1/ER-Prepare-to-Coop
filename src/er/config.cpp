@@ -98,6 +98,8 @@ CoopConfig coop_config_load(const wchar_t* dll_path) {
             c.spirit_ashes = flag("SpiritAshes", c.spirit_ashes);
         } else if (key == "warpeffects") {
             c.warp_effects = flag("WarpEffects", c.warp_effects);
+        } else if (key == "smoothplayers") {
+            c.smooth_players = flag("SmoothPlayers", c.smooth_players);
         } else if (key == "jollycooperation") {
             c.jolly_cooperation = flag("JollyCooperation", c.jolly_cooperation);
         } else if (key == "deathdebuffs") {

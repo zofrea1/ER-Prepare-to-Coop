@@ -655,3 +655,24 @@
 
 > This question comes back only when there is no Prepare to Co-op save ({}).
 = 只有在沒有 Prepare to Co-op 存檔（{}）時，才會再次詢問。
+
+> As in the game
+= 與遊戲相同
+
+> More
+= 更多
+
+> All
+= 全部
+
+> Distant animations
+= 遠處動畫
+
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= 遠處的角色，以及人群中的部分近處角色，並非每幀都有動畫。更多：每幀都動的角色增至三倍，距離增至兩倍。全部：所有角色。兩者都會消耗一些效能。
+
+> Smooth movement of other players
+= 其他玩家動作流暢
+
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= 開啟：其他玩家每幀都有動畫。關閉：當遊戲執行緩慢或附近角色很多時，他們的動畫會減少，看起來像在滑行，與遊戲本身一樣。這樣可節省少許效能。

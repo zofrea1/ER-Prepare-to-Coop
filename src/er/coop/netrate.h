@@ -43,6 +43,11 @@ void places_from(uint64_t player);
 // Each frame, the game's main thread: the session's rate (session::net_rate). 0, or kVanilla and below: the game's own,
 // where only a jump that is none is changed.
 void tick(int rate);
+// SmoothPlayers. Any thread. Then each frame, the game's main thread: every other player's character here, and their horses. The game
+// saves on characters when it is slow or many are near (chr+B4h), and a friend who is moved by half seems to slide. Each has a
+// limit of its own (+B8h, below 0 none), which the game asks last: 0, in every frame.
+void set_smooth_players(bool on);
+void every_frame(const std::vector<uintptr_t>& others);
 // Each frame, the same thread: the characters of the other co-op players here. Once a minute the log says how far the game saved on them.
 void watch_saving(const std::vector<uintptr_t>& friends);
 // Diagnostics: `netrate`; `netrate take 0|1` (all of the game's own, or ours), `netrate dynamic 0|1`, `netrate saving`.

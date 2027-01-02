@@ -41,6 +41,7 @@ std::vector<int> t_acts;
 bool t_friends_only = false;
 int t_spirits = -1;
 int t_warps = -1;
+int t_smooth = -1;
 int t_vicinity = -1;
 }  // namespace
 namespace coop::session {
@@ -236,6 +237,7 @@ int wmain(int argc, wchar_t** argv) {
     s.friends_only = [](bool on) { t_friends_only = on; };
     s.spirit_ashes = [](bool on) { t_spirits = on; };
     s.warp_effects = [](bool on) { t_warps = on; };
+    s.smooth_players = [](bool on) { t_smooth = on; };
     s.vicinity_scaling = [](bool on) { t_vicinity = on; };
     coop::coopmenu::install(s);
     using coop::coopmenu::Action;
@@ -425,6 +427,12 @@ int wmain(int argc, wchar_t** argv) {
     check(t_warps == 0 && ini("WarpEffects") == "false", "the travel light off: from on, which it is without a line");
     press(VK_RIGHT);
     check(t_warps == 1 && ini("WarpEffects") == "true", "the travel light on");
+    press(VK_DOWN);
+    check(t_smooth == -1, "the row for the other players' movement says nothing before it is changed");
+    press(VK_RIGHT);
+    check(t_smooth == 0 && ini("SmoothPlayers") == "false", "as often as the game likes: from every frame, which it is without a line");
+    press(VK_RIGHT);
+    check(t_smooth == 1 && ini("SmoothPlayers") == "true", "and in every frame again");
     press(VK_DOWN);
     press(VK_DOWN);
     check(t_vicinity == -1, "the row for nearby players says nothing before it is changed");

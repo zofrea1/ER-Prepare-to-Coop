@@ -58,6 +58,7 @@
 #include "lostkeys.h"
 #include "menuquit.h"
 #include "motion.h"
+#include "mounts.h"
 #include "nameplate.h"
 #include "netrate.h"
 #include "othermods.h"
@@ -319,10 +320,15 @@ void tick_body() {
     const int net_rate = coop::session::net_rate();
     coop::sendrate::tick(net_rate);
     coop::netrate::tick(net_rate);
-    std::vector<uintptr_t> friends;
+    std::vector<uintptr_t> friends, others;  // (others: everybody, invaders too, and the horses)
     for (const coop::session::PeerInfo& p : coop::session::peers()) {
-        if (const uintptr_t chr = p.arrived && !p.invader ? coop::game::player_of(p.id) : 0) friends.push_back(chr);
+        const uintptr_t chr = p.arrived ? coop::game::player_of(p.id) : 0;
+        if (!chr) continue;
+        if (!p.invader) friends.push_back(chr);
+        others.push_back(chr);
+        if (const uintptr_t horse = coop::mounts::horse_of(chr)) others.push_back(horse);
     }
+    coop::netrate::every_frame(others);
     coop::netrate::watch_saving(friends);
     coop::session::show_block_tick();
     coop::achievements::tick(true);
@@ -611,6 +617,7 @@ std::string coop_install(const CoopConfig& config) {
     coop::session::set_net_ready(net_ready);
     coop::netrate::set_smoothing(g_cfg.net_smoothing_ms);
     coop::netrate::set_dynamic(g_cfg.dynamic_smoothing);
+    coop::netrate::set_smooth_players(g_cfg.smooth_players);
     coop::sendrate::install();
     if (!coop::aimsync::install()) LOG_ERROR("[coop] Aimed bullets: the bullet start is not the expected game code");
     own_scaling();
@@ -665,6 +672,7 @@ std::string coop_install(const CoopConfig& config) {
     page.act = &session_action;
     page.spirit_ashes = &coop::spirits::allow;
     page.warp_effects = &coop::arrivals::configure;
+    page.smooth_players = &coop::netrate::set_smooth_players;
     page.death_debuffs = &coop::blossoms::set_pays;
     g_page_vicinity = g_cfg.vicinity_scaling;
     page.vicinity_scaling = [](bool on) { g_page_vicinity = on; };

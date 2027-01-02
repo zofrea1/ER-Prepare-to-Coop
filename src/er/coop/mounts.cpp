@@ -270,8 +270,9 @@ void follow(uint64_t id, const Word& said, double now) {
     g_on_nothing[id].after(step, now);
     static const char* const kDoes[] = {"", "appears", "appears with them in the saddle", "has no rider any more", "leaves",
                                         "is not there yet: its rider is drawn on foot"};
+    // (Who rides in a map that is not loaded here is "not there yet" for as long as that lasts, and nobody sees them: 2027-01-01.)
     LOG_INFO("[coop] Torrent: %s's horse %s%s", team::name(id).c_str(), kDoes[static_cast<int>(step)],
-             c.dead && step == Step::Show ? " (it was dead here)" : "");
+             c.dead && step == Step::Show ? " (it was dead here)" : step == Step::LetGo && !active(p.rider) ? " (they are in a map that is not loaded here)" : "");
     switch (step) {
         case Step::Show: show(p, false); break;
         case Step::Seat: show(p, true); break;
@@ -582,6 +583,8 @@ void on_end() {
 const char* horse_name(Horse h) { return h == Horse::Out ? "out" : h == Horse::Dead ? "dead" : "not called"; }
 
 }  // namespace
+
+uintptr_t horse_of(uintptr_t player) { return chr_of(horse_handle(player)); }
 
 // The player's own script gets off the horse in every frame that says "multiplayer", for a host alone in an open world too.
 // In a session of ours everybody rides; an invader does not, as in the game.

@@ -235,6 +235,7 @@ bool g_free_offered = false;
 void (*g_tell_friends_only)(bool) = nullptr;
 void (*g_tell_spirit_ashes)(bool) = nullptr;
 void (*g_tell_warp_effects)(bool) = nullptr;
+void (*g_tell_smooth_players)(bool) = nullptr;
 void (*g_tell_death_debuffs)(bool) = nullptr;
 void (*g_tell_vicinity)(bool) = nullptr;
 void (*g_tell_overhead)(int) = nullptr;
@@ -368,6 +369,9 @@ void invasion_rewards(const char* v) {
 void spirit_ashes(const char* v) {
     if (g_tell_spirit_ashes) g_tell_spirit_ashes(on(v));
 }
+void smooth_players(const char* v) {
+    if (g_tell_smooth_players) g_tell_smooth_players(on(v));
+}
 void warp_effects(const char* v) {
     if (g_tell_warp_effects) g_tell_warp_effects(on(v));
 }
@@ -460,6 +464,9 @@ const SettingsMenuRow kSettings[] = {
     {"WarpEffects", L"Travel light", L"Where another player appears after a travel, you see the golden light of a summoning and "
      L"hear its sound, and a short one where they left. Off: neither. Your own travels never have it.", kOnOff, _countof(kOnOff),
      warp_effects, false, TR(L"Applies at once, on your screen only")},
+    {"SmoothPlayers", L"Smooth movement of other players", L"On: the other players are animated in every frame. Off: when your game is slow, or a "
+     L"crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.",
+     kOnOff, _countof(kOnOff), smooth_players, false, TR(L"Applies at once, on your screen only")},
     {"OverheadPlayerDisplay", L"Names of other players", L"What stands beside another player's name, over their head and in "
      L"the list at the left. Lerp: how far behind its newest update your game draws their character.", kOverhead,
      _countof(kOverhead), overhead_display, false, TR(L"Applies at once")},
@@ -568,6 +575,7 @@ void install(const Start& start) {
     g_tell_friends_only = start.friends_only;
     g_tell_spirit_ashes = start.spirit_ashes;
     g_tell_warp_effects = start.warp_effects;
+    g_tell_smooth_players = start.smooth_players;
     g_tell_death_debuffs = start.death_debuffs;
     g_tell_vicinity = start.vicinity_scaling;
     g_tell_overhead = start.overhead_display;

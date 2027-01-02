@@ -613,3 +613,24 @@
 
 > This question comes back only when there is no Prepare to Co-op save ({}).
 = この質問は、Prepare to Co-opのセーブデータ ({}) がないときにだけ再び表示されます。
+
+> As in the game
+= ゲームのまま
+
+> More
+= 多め
+
+> All
+= すべて
+
+> Distant animations
+= 遠くのアニメーション
+
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= 遠くのキャラクターや、混み合った場所では近くの一部のキャラクターも、毎フレームは動きません。多め：毎フレーム動く数が3倍、距離が2倍になります。すべて：全員が毎フレーム動きます。どちらも少し負荷が増えます。
+
+> Smooth movement of other players
+= 他プレイヤーの滑らかな動き
+
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= ON：他のプレイヤーが毎フレーム動きます。OFF：ゲームが重いときや周りが混み合っているときは動く回数が減り、ゲーム本来のように滑って見えます。少し負荷が減ります。

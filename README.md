@@ -312,6 +312,7 @@ A value the mod cannot use (a number out of range, a slip of the pen, nothing at
 | `SpiritAshes` | `true` | As host: you and your guests can summon spirit ashes at a rebirth monument. `false`: nobody can in your world. |
 | `DeathDebuffs` | `true` | Each of your deaths in a session gives you a Crimson Blossom, which takes a tenth of your maximum HP, up to five of them, until someone rests at a site of grace. `false`: none for your deaths. The Death Knell's price is one whatever this says. |
 | `WarpEffects` | `true` | A golden light and the sound of a summoning where another player appears after a travel, and a short one where they left. `false`: neither. For your screen only. |
+| `SmoothPlayers` | `true` | The other players are animated in every frame. `false`: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance. For your screen only. |
 | `OverheadPlayerDisplay` | `4` | What stands beside another player's name, over their head and in the list at the left: `0` nothing more, `1` ping, `2` level, `3` deaths, `4` level and ping, `5` level, ping and "lerp" (how far behind its newest update your game draws their character, in milliseconds). The ping is your own round trip to that player. |
 | `NetworkTickRate` | `60` | How many times a second the games of a session tell each other where the players and the enemies are: 15 (the game's own rate) to 60. The host's setting holds for everyone. 30 for someone with a slow upload. |
 | `NetworkSmoothing` | `33` | Above the game's own rate: how many milliseconds the others' characters, and the enemies that their games move, stay behind their updates, 0 to 200. A margin for updates that come late. With `DynamicSmoothing` only where each starts. |
@@ -343,6 +344,7 @@ A value the mod cannot use (a number out of range, a slip of the pen, nothing at
 | `SkipIntro` | `true` | The game starts straight at its title screen, without the logos before it. |
 | `FieldOfView` | `100` | How wide the camera sees, in percent of the game's own, 50 to 200. |
 | `GameSpeed` | `100` | How fast the game runs, in percent, 10 to 500. Only while you play alone. |
+| `DistantAnimations` | `game` | Distant characters, and some near ones in a crowd, are not animated in every frame: in every 2nd, 5th or 30th. `game`: as it is. `more`: three times as many are animated in every frame, and twice as far away. `all`: everyone is. Both cost some performance. |
 | `GoldenEyesRuneArc` | `true` | An enemy whose eyes glow gold may also drop a Rune Arc. Each player's own choice. |
 
 **`[Settings]`**

@@ -374,11 +374,33 @@ void watch_saving(const std::vector<uintptr_t>& friends) {
     least = 1000;
 }
 
+std::atomic<bool> g_smooth_players{true};
+void set_smooth_players(bool on) { g_smooth_players = on; }
+void every_frame(const std::vector<uintptr_t>& others) {
+    constexpr uintptr_t kLimit = 0xB8;
+    static std::vector<uintptr_t> ours;  // whose limit we have set
+    static bool was = true;
+    const bool on = g_smooth_players.load(std::memory_order_relaxed);
+    if (on != was) LOG_INFO("[coop] The other players are moved %s from here (SmoothPlayers)", on ? "in every frame" : "as often as the game likes");
+    was = on;
+    std::vector<uintptr_t> now;
+    for (const uintptr_t chr : others) {
+        const int limit = peek::value<int>(chr + kLimit, 0);
+        const bool had = std::find(ours.begin(), ours.end(), chr) != ours.end();
+        const int want = on ? 0 : -1;
+        if (on && limit < 0) coop::write(chr + kLimit, &want, sizeof(want));
+        if (!on && had && limit == 0) coop::write(chr + kLimit, &want, sizeof(want));
+        if (on && (had || limit < 0)) now.push_back(chr);
+    }
+    ours.swap(now);  // (who is gone takes the limit along)
+}
+
 bool remote(const char* line, char* reply, size_t size) {
     if (std::strncmp(line, "netrate", 7) != 0 || (line[7] && line[7] != ' ')) return false;
     int n = 0;
     if (std::sscanf(line + 7, " take %d", &n) == 1) g_take = n != 0;
     if (std::sscanf(line + 7, " dynamic %d", &n) == 1) g_dynamic = n != 0;
+    if (std::sscanf(line + 7, " smooth %d", &n) == 1) set_smooth_players(n != 0);
     if (!std::strcmp(line + 7, " saving")) {
         const uintptr_t balancer = addr::kCSLoadBalancer ? peek::global(addr::kCSLoadBalancer) : 0;
         std::snprintf(reply, size, "netrate saving: level %d, mean %.1f frames a second", balancer ? peek::value<int>(balancer + 0x34, -1) : -1,

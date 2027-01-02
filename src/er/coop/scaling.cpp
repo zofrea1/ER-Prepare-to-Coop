@@ -24,6 +24,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <mutex>
+#include <iterator>
+#include <vector>
+#include <unordered_map>
 
 namespace coop::scaling {
 
@@ -508,12 +511,40 @@ Kind kind_of(uintptr_t chr, const RowRef& game_row) {
     return peek::value<uint8_t>(game_row.row + 0x10, 1) != 1 ? Boss : Enemy;
 }
 
+// The fallen (ChrIns+70h: block and selector; and where it is). One that gets up again, as each of the Godskin Duo does, has the
+// health of a single player's game, and the correction is gone, or still on it in the games that do not decide it: until the next
+// round it stood there for one player, and the others' bars fell for a second (two PCs, 2027-01-01: 3333 of 8000).
+std::mutex g_fallen_lock;
+std::unordered_map<uint64_t, uintptr_t> g_lie;
+std::atomic<int> g_lying{0};
+void lies(uintptr_t chr) {
+    uint64_t which = 0;
+    if (!coop::read(chr + 0x70, &which)) return;
+    const std::lock_guard<std::mutex> lock(g_fallen_lock);
+    g_lie[which] = chr;
+    g_lying = static_cast<int>(g_lie.size());
+}
+void forget_fallen() {
+    const std::lock_guard<std::mutex> lock(g_fallen_lock);
+    g_lie.clear();
+    g_lying = 0;
+}
+bool got_up(uintptr_t chr) {
+    uint64_t which = 0;
+    if (!g_lying || peek::health(chr, 0) <= 0 || !peek::ptr_at(chr + 0x58) || !coop::read(chr + 0x70, &which)) return false;
+    const std::lock_guard<std::mutex> lock(g_fallen_lock);
+    const bool was = g_lie.erase(which) != 0;
+    g_lying = static_cast<int>(g_lie.size());
+    return was;
+}
+
 void scale(uintptr_t chr, const RowRef& game_row, int level) {
     const Kind kind = kind_of(chr, game_row);
     const int health = peek::health(chr, 0), most = peek::max_health(chr, 0);
     Node n = find(chr);
     if (health <= 0) {  // the fallen keep what they have
         ++g_fallen;
+        lies(chr);
         return;
     }
     const uintptr_t want = row_for(kind, level);
@@ -548,6 +579,49 @@ void scale(uintptr_t chr, const RowRef& game_row, int level) {
     }
 }
 
+// Who has just got up is as strong as the others at once, in every game. All of its own health is all of ours.
+void raise(uintptr_t chr, int level) {
+    RowRef game_row;
+    g_row_of(chr, &game_row);
+    if (!game_row.row) return;
+    const Kind kind = kind_of(chr, game_row);
+    const Node n = find(chr);
+    const uintptr_t data = data_of(chr);
+    if (n.at && is_ours(n.row) && data) {
+        const int health = peek::health(chr, 0);
+        const uintptr_t row = n.row;
+        const int own = own_most(chr, data, n);
+        if (health == own) return count_again(chr, n, row_for(kind, level), kind, level, own, own);
+        point_at(n, row);
+        count_health(data, false);
+        if (peek::health(chr, 0) != health) set_health(data, health);
+    }
+    scale(chr, game_row, level);
+}
+
+// Each frame: the rounds come once a second, and who falls and gets up between two of them was seen for one player until the next.
+void look_at_fallen() {
+    if (!g_lying) return;
+    if (g_mode != Mode::Ours || !ours()) return forget_fallen();
+    std::vector<uintptr_t> up;
+    {
+        const std::lock_guard<std::mutex> lock(g_fallen_lock);
+        for (auto it = g_lie.begin(); it != g_lie.end();) {
+            uint64_t which = 0;
+            const bool there = coop::read(it->second + 0x70, &which) && which == it->first;
+            const bool stands = there && peek::health(it->second, 0) > 0 && peek::ptr_at(it->second + 0x58);
+            if (stands) up.push_back(it->second);
+            it = !there || stands ? g_lie.erase(it) : std::next(it);
+        }
+        g_lying = static_cast<int>(g_lie.size());
+    }
+    for (const uintptr_t chr : up) {
+        RowRef game_row;
+        g_row_of(chr, &game_row);
+        if (game_row.row) raise(chr, level_for(chr, kind_of(chr, game_row)));
+    }
+}
+
 void __fastcall hk_apply(uintptr_t chr, const RowRef* row) {
     RowRef game_row;
     if (!ours()) {
@@ -569,6 +643,7 @@ void __fastcall hk_apply(uintptr_t chr, const RowRef* row) {
     if (g_look.list || g_look.check) look_at(chr, find(chr), kind, game_row.id);
     const int level = level_for(chr, kind);
     if (peek::health(chr, 0) > 0) ++g_for[level];
+    if (got_up(chr)) return raise(chr, level);
     scale(chr, game_row, level);
 }
 
@@ -583,6 +658,12 @@ void __fastcall hk_health_out(uintptr_t man, uintptr_t chr, uint64_t* handle, ui
     uint64_t which = 0;  // (the game's function takes the handle apart)
     uint32_t* const word = g_role != Role::None && coop::read(reinterpret_cast<uintptr_t>(handle), &which) ? word_of(man, which) : nullptr;
     const int said = word ? vicinity::level_in(*word) : -1;
+    if (word && g_mode == Mode::Ours && ours() && peek::health(chr, 1) <= 0) lies(chr);
+    if (word && g_mode == Mode::Ours && ours() && got_up(chr)) {
+        RowRef game_row;
+        g_row_of(chr, &game_row);
+        if (game_row.row) raise(chr, level_for(chr, kind_of(chr, game_row)));
+    }
     g_health_out(man, chr, handle, four);
     if (!word || g_mode != Mode::Ours || !ours()) return;
     const int level = level_of(chr);
@@ -595,7 +676,9 @@ void __fastcall hk_health_in(uintptr_t man, uintptr_t chr, uint64_t* handle, uin
     uint64_t which = 0;
     uint32_t* const word = g_role != Role::None && coop::read(reinterpret_cast<uintptr_t>(handle), &which) ? word_of(man, which) : nullptr;
     const int said = word ? vicinity::level_in(*word) : -1;
-    if (said >= 0 && said < kLevels && g_mode == Mode::Ours && ours() && level_of(chr) != said) {
+    if (said >= 0 && said < kLevels && g_mode == Mode::Ours && ours() && got_up(chr)) {
+        raise(chr, said);
+    } else if (said >= 0 && said < kLevels && g_mode == Mode::Ours && ours() && level_of(chr) != said) {
         RowRef game_row;
         g_row_of(chr, &game_row);
         if (game_row.row) scale(chr, game_row, said);
@@ -603,6 +686,7 @@ void __fastcall hk_health_in(uintptr_t man, uintptr_t chr, uint64_t* handle, uin
     if (word) *word = vicinity::without_level(*word);  // (the rest is a damage number)
     g_health_in(man, chr, handle, four);
     if (said >= 0) *word = vicinity::with_level(*word, said);
+    if (said >= 0 && g_mode == Mode::Ours && ours() && peek::health(chr, 1) <= 0) lies(chr);
 }
 
 // ---------------------------------------------------------------- the number of players and the settings
@@ -724,6 +808,7 @@ void on_message(uint64_t from, uint8_t type, const uint8_t* data, uint32_t size)
     g_was_told = true;
 }
 void on_end() {
+    forget_fallen();
     g_role = Role::None;
     ask_round();  // (a guest still stands in the host's world, and a host's enemies are its own again)
 }
@@ -765,6 +850,7 @@ void configure(const Settings& own, bool vicinity, int test_players) {
 }
 
 void tick() {
+    look_at_fallen();
     const Role role = g_role;
     const double now = game::now();
     int level = 0;

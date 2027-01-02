@@ -12,6 +12,7 @@
 // Each player's Torrent looks like our own (the game asks our own save for the look). Invaders cannot ride: their bit in the
 // rows is left alone.
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -20,6 +21,8 @@ namespace coop::mounts {
 // After dearxan. When a hook does not go in, the log names it, the whistle stays the game's, and the co-op goes on.
 void install();
 void tick();
+// This player's own horse, as it is loaded here; 0: none.
+uintptr_t horse_of(uintptr_t player);
 // `mount`: how every player's horse is in our game, and what its owner's game says.
 bool command(const std::vector<std::string>& words);
 

@@ -95,6 +95,11 @@ SpiritAshes = true
 # have it.
 WarpEffects = true
 
+# true = the other players are animated in every frame. false = when your game is slow, or a crowd is
+# near, they are animated less often and seem to slide, as in the game itself. That saves a little
+# performance. Each player's own setting.
+SmoothPlayers = true
+
 # true = each of your deaths in a session gives you a Crimson Blossom, up to five, and each takes
 # a tenth of your maximum HP. None for a death while your team beats a boss. They wither, and the
 # health comes back, when anyone in the session rests at a site of grace, when the whole team
@@ -217,6 +222,11 @@ FieldOfView = 100
 # How fast the game runs, in percent (10 to 500). Only while you play alone: in a session it is
 # always the game's own.
 GameSpeed = 100
+
+# Distant characters, and some near ones in a crowd, are not animated in every frame. game = as it
+# is. more = three times as many are, and twice as far away. all = everyone is. Both cost some
+# performance.
+DistantAnimations = game
 
 # true = an enemy whose eyes glow gold may also drop a Rune Arc, besides the five times as many
 # runes it gives anyway. The chance is 50% at 100 item discovery, 60% at 150 and 67% at 200.

@@ -29,6 +29,7 @@ struct Start {
     void (*friends_only)(bool on) = nullptr;  // "Who can join" is friends alone now, or no longer. Render thread
     void (*spirit_ashes)(bool on) = nullptr;  // SpiritAshes. Render thread
     void (*warp_effects)(bool on) = nullptr;  // WarpEffects. Render thread
+    void (*smooth_players)(bool on) = nullptr;  // SmoothPlayers. Render thread
     void (*death_debuffs)(bool on) = nullptr;  // DeathDebuffs. Render thread
     void (*vicinity_scaling)(bool on) = nullptr;  // VicinityScaling. Render thread
     void (*overhead_display)(int mode) = nullptr;  // OverheadPlayerDisplay. Render thread

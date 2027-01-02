@@ -587,3 +587,24 @@
 
 > This question comes back only when there is no Prepare to Co-op save ({}).
 = Esta pergunta só volta quando não há nenhum save do Prepare to Co-op ({}).
+
+> As in the game
+= Como no jogo
+
+> More
+= Mais
+
+> All
+= Todos
+
+> Distant animations
+= Animações distantes
+
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= Personagens distantes, e alguns próximos em uma multidão, não são animados em todos os quadros. Mais: três vezes mais são, e ao dobro da distância. Todos: todo mundo. Ambos custam um pouco de desempenho.
+
+> Smooth movement of other players
+= Movimento fluido dos outros jogadores
+
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= Ligado: os outros jogadores são animados em todos os quadros. Desligado: quando seu jogo está lento, ou há uma multidão por perto, eles são animados com menos frequência e parecem deslizar, como no próprio jogo. Isso poupa um pouco de desempenho.

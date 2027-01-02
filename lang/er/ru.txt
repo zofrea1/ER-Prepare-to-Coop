@@ -604,3 +604,24 @@
 
 > This question comes back only when there is no Prepare to Co-op save ({}).
 = Этот вопрос появится снова, только если нет сохранения Prepare to Co-op ({}).
+
+> As in the game
+= Как в игре
+
+> More
+= Больше
+
+> All
+= Все
+
+> Distant animations
+= Анимация вдали
+
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= Далёкие персонажи, а в толпе и некоторые близкие, анимируются не в каждом кадре. Больше: таких, кто анимируется, втрое больше и вдвое дальше. Все: каждый. И то и другое немного снижает производительность.
+
+> Smooth movement of other players
+= Плавное движение других игроков
+
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= Вкл.: другие игроки анимируются в каждом кадре. Выкл.: когда игра идёт медленно или рядом толпа, они анимируются реже и будто скользят, как и в самой игре. Это немного экономит производительность.
