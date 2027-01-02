@@ -2165,12 +2165,14 @@ constexpr const char* kOpenKey = "ccac58d67fca35e8f8a27ff97db9f54d";
 
 // The worlds that a join's search has found, in the order they are tried (lanternorder.h).
 lanternorder::Left g_left;
+uint64_t open_world(uint64_t lobby) { return steam::lobby_data(lobby, kLobbyKeyPassword) == kOpenKey ? lobby : 0; }  // (0 is never remembered)
 bool g_goes_round = false;  // all with room were left a moment ago, and they are several
 std::vector<uint64_t> worlds_to_join(const std::vector<uint64_t>& found) {
     std::vector<lanternorder::World> worlds;
     for (uint64_t l : found) {
         lanternorder::World w;
-        w.lobby = w.name = l;
+        w.lobby = l;
+        w.name = open_world(l);
         w.other = !our_protocol(l);
         w.levels = invasion::read_levels(steam::lobby_data(l, kLobbyKeyLevels));
         int players = 0, room = 0;
@@ -2189,14 +2191,14 @@ std::vector<uint64_t> worlds_to_join(const std::vector<uint64_t>& found) {
 // The player leaves an open world as a co-op player: the Lantern looks for another one for a while.
 uint64_t g_open_world = 0;  // the open world that we are in, by its lobby, which we have left on arriving
 void open_world_left() {
-    if (g_lobby) g_open_world = steam::lobby_data(g_lobby, kLobbyKeyPassword) == kOpenKey ? g_lobby : 0;  // (not there yet)
+    if (g_lobby) g_open_world = open_world(g_lobby);  // (not there yet)
     if (g_role != Role::Guest || !g_open_world) return;
     g_left.note(g_open_world, now());
     LOG_INFO("[coop] Session: an open world is left: for %.0f minutes the Lantern tries every other one first", lanternorder::kLeftFor / 60);
 }
 void tell_back_to_left(uint64_t lobby) {
     const bool first = std::exchange(g_goes_round, false);  // (the next one, when that one does not take us: not the first)
-    if (g_role == Role::Guest && !g_knock.by_friendship && g_left.at(lobby, now()) >= 0) say(first ? worldwords::kBackToFirst : worldwords::kBackToLeft);
+    if (g_role == Role::Guest && !g_knock.by_friendship && g_left.at(open_world(lobby), now()) >= 0) say(first ? worldwords::kBackToFirst : worldwords::kBackToLeft);
 }
 
 // This world is done with; the next of those found, or the end of the search with `why`, else the last reason.
@@ -2625,7 +2627,7 @@ void arrive() {
     for (const Peer& p : g_peers) LOG_INFO("[coop] Session: our link to %s: %s", who(p.id).c_str(), steam::link_kind(p.id));
     // The lobby has done its part. Whoever stays in it becomes its owner when the host's game crashes, and searches would
     // then find a world that nobody opens.
-    g_open_world = steam::lobby_data(g_lobby, kLobbyKeyPassword) == kOpenKey ? g_lobby : 0;
+    g_open_world = open_world(g_lobby);
     if (g_lobby) steam::leave_lobby(g_lobby);
     g_lobby = 0;
     if (g_role == Role::Invader) {

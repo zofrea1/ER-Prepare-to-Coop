@@ -631,6 +631,7 @@ void forget_fight(const Fight& f) {
         done.push_back(b.block);
         if (down(phase) || phase == Phase::Loading) {
             if (!std::count(g_forget.begin(), g_forget.end(), b.block)) g_forget.push_back(b.block);
+            if (phase == Phase::Loading) clear_copy(b.block);  // (our load has begun: load_begins has been; what the owner tells from now on is newer)
         } else if (!chr_of(b)) {
             clear_block(b.block);
             clear_copy(b.block);
