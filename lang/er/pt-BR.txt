@@ -75,9 +75,6 @@
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = Um convidado volta ao próprio mundo. Um anfitrião fecha o seu, e todos os que estão nele voltam para casa.
 
-> Y: Co-op settings
-= Y: Configurações do Co-op
-
 > Prepare to Co-op Settings
 = Configurações do Prepare to Co-op
 
@@ -608,3 +605,57 @@
 
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = Ligado: os outros jogadores são animados em todos os quadros. Desligado: quando seu jogo está lento, ou há uma multidão por perto, eles são animados com menos frequência e parecem deslizar, como no próprio jogo. Isso poupa um pouco de desempenho.
+
+> You opened an open world: anyone may join. Your progress is saved
+= Você abriu um mundo aberto: qualquer um pode entrar. Seu progresso é salvo
+
+> You opened the free play world: anyone may join. Nothing done here is saved
+= Você abriu o mundo de jogo livre: qualquer um pode entrar. Nada do que for feito aqui é salvo
+
+> You opened a friends only world: your Steam friends may join
+= Você abriu um mundo só para amigos: seus amigos do Steam podem entrar
+
+> You opened a password world: players with the password may join
+= Você abriu um mundo com senha: jogadores com a senha podem entrar
+
+> You opened a password world: your Steam friends and players with the password may join
+= Você abriu um mundo com senha: seus amigos do Steam e jogadores com a senha podem entrar
+
+> Create an open world?\nAnyone may join, and your progress is saved.
+= Criar um mundo aberto?\nQualquer um pode entrar, e seu progresso é salvo.
+
+> No other open world is up right now.
+= Não há nenhum outro mundo aberto agora.
+
+> Create an open world? Anyone may join.
+= Criar um mundo aberto? Qualquer um pode entrar.
+
+> To join one instead, use the Pilgrim's Lantern.
+= Para entrar em um deles, use a Lanterna do peregrino.
+
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= Criar o mundo de jogo livre?\nQualquer um pode entrar, e nada é salvo.
+
+> The free play world is full right now.
+= O mundo de jogo livre está cheio agora.
+
+> No free play world is open right now.
+= Nenhum mundo de jogo livre está aberto agora.
+
+> Open worlds now: {}. Players in them: {}.
+= Mundos abertos agora: {}. Jogadores neles: {}.
+
+> Invaders may come too: +50 item discovery for you and your party
+= Invasores também podem vir: +50 de descoberta de itens para você e seu grupo
+
+> Invaders may come too
+= Invasores também podem vir
+
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= Invasores não podem entrar. Permita-os: +50 de descoberta de itens para você e seu grupo
+
+> Invaders are kept out
+= Invasores não podem entrar
+
+> anyone may join: press again to open it
+= qualquer um pode entrar: pressione de novo para abrir

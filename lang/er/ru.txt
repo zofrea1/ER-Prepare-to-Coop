@@ -75,9 +75,6 @@
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = Гость возвращается в свой мир. Хозяин мира закрывает свой, и все, кто в нем, возвращаются домой.
 
-> Y: Co-op settings
-= Y: настройки кооператива
-
 > Prepare to Co-op Settings
 = Настройки Prepare to Co-op
 
@@ -485,12 +482,6 @@
 > While your world is open to invaders, you and your co-op players have +50 item discovery.
 = Пока ваш мир открыт для захватчиков, у вас и ваших игроков кооператива +50 к шансу найти предметы.
 
-> Your world is open to co-operators and invaders: +50 item discovery for you and your party
-= Ваш мир открыт для союзников и захватчиков: +50 к шансу найти предметы вам и вашей группе
-
-> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
-= Ваш мир открыт только для союзников. Впустите захватчиков: +50 к шансу найти предметы вам и группе
-
 > This world is open to invaders: you have +50 item discovery here
 = Этот мир открыт для захватчиков: здесь у вас +50 к шансу найти предметы
 
@@ -625,3 +616,57 @@
 
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = Вкл.: другие игроки анимируются в каждом кадре. Выкл.: когда игра идёт медленно или рядом толпа, они анимируются реже и будто скользят, как и в самой игре. Это немного экономит производительность.
+
+> You opened an open world: anyone may join. Your progress is saved
+= Вы создали открытый мир: войти может любой. Ваш прогресс сохраняется
+
+> You opened the free play world: anyone may join. Nothing done here is saved
+= Вы создали мир свободной игры: войти может любой. Ничто из сделанного здесь не сохраняется
+
+> You opened a friends only world: your Steam friends may join
+= Вы создали мир только для друзей: войти могут ваши друзья в Steam
+
+> You opened a password world: players with the password may join
+= Вы создали мир с паролем: войти могут игроки, знающие пароль
+
+> You opened a password world: your Steam friends and players with the password may join
+= Вы создали мир с паролем: войти могут ваши друзья в Steam и игроки, знающие пароль
+
+> Create an open world?\nAnyone may join, and your progress is saved.
+= Создать открытый мир?\nВойти может любой, а ваш прогресс сохраняется.
+
+> No other open world is up right now.
+= Других открытых миров сейчас нет.
+
+> Create an open world? Anyone may join.
+= Создать открытый мир? Войти может любой.
+
+> To join one instead, use the Pilgrim's Lantern.
+= Чтобы войти в один из них, используйте Фонарь паломника.
+
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= Создать мир свободной игры?\nВойти может любой, ничего не сохраняется.
+
+> The free play world is full right now.
+= Мир свободной игры сейчас полон.
+
+> No free play world is open right now.
+= Открытого мира свободной игры сейчас нет.
+
+> Open worlds now: {}. Players in them: {}.
+= Открытых миров сейчас: {}. Игроков в них: {}.
+
+> Invaders may come too: +50 item discovery for you and your party
+= Захватчики тоже могут прийти: +50 к шансу найти предметы вам и вашей группе
+
+> Invaders may come too
+= Захватчики тоже могут прийти
+
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= Захватчикам вход закрыт. Впустите их: +50 к шансу найти предметы вам и вашей группе
+
+> Invaders are kept out
+= Захватчикам вход закрыт
+
+> anyone may join: press again to open it
+= войти может любой: нажмите ещё раз, чтобы открыть

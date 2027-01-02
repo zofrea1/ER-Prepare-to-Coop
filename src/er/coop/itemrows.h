@@ -150,6 +150,10 @@ inline void build(const Def& d, bool usable, uint8_t (&r)[kRowSize]) {
     put32(0xA4, 0);                                // itemGetTutorialFlagId: an event flag set by getting the item. None
 }
 
+// The game's yes/no box before an item is used: a memory of grace's own (opmeMenuType 1, with the number of its words).
+constexpr size_t kQuestionId = 0x28, kMenuType = 0x43;
+constexpr uint32_t kAskHost = 77000001, kAskJoin = 77000002;  // (text.h: our own numbers)
+
 // The Taunter's Tongue (108; 178 while it is in effect, which the game never comes to here) is the taunt, as the Dried Finger is in
 // Dark Souls III. The game refuses it offline, asks a question of its own and gives it an effect that nothing here reads. So the game
 // gets a copy of its row without those: a use then comes to us, as one of ours (items.cpp).

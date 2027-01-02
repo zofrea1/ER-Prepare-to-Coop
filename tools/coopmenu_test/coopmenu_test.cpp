@@ -43,9 +43,11 @@ int t_spirits = -1;
 int t_warps = -1;
 int t_smooth = -1;
 int t_vicinity = -1;
+coop::worldwords::Question t_asks;
 }  // namespace
 namespace coop::session {
 FriendWorld friend_world() { return {}; }
+worldwords::Question question(bool) { return t_asks; }
 bool active() { return t_active; }
 bool in_session() { return t_in; }
 bool hosting() { return t_hosting; }
@@ -285,6 +287,22 @@ int wmain(int argc, wchar_t** argv) {
     check(t_acts == std::vector<int>{static_cast<int>(Action::kHost)}, "the tick opens our world, once");
     tick();
     check(t_acts.size() == 1, "and not again");
+    t_acts.clear();
+    // A world for everyone: the help says so, and it takes a second press.
+    t_asks.what = coop::worldwords::Question::Open;
+    t_asks.count = {true, 2, 5};
+    tick();
+    open_first();
+    down(1);
+    picture(L"1-asks.bmp");
+    press(VK_RETURN);
+    tick();
+    check(settingspage_is_open() && t_acts.empty(), "an open world: the first press asks");
+    picture(L"1-asked.bmp");
+    press(VK_RETURN);
+    tick();
+    check(!settingspage_is_open() && t_acts == std::vector<int>{static_cast<int>(Action::kHost)}, "the second opens it");
+    t_asks = {};
     t_acts.clear();
     open_first();
     down(2);

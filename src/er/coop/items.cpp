@@ -184,6 +184,30 @@ bool hook_use() {
     return true;
 }
 
+// ---------------------------------------------------------------- the question before it
+// The Hearth Bell and the Pilgrim's Lantern ask before they open a world to everyone, as in the other editions. The number of the
+// words stands in the row from the beginning; whether there is a question is one byte, which another thread may read at any time.
+std::atomic<const wchar_t*> g_asks[2] = {};  // the Hearth Bell's words, the Lantern's
+const wchar_t* question_text(uint32_t id) {
+    return id == itemrows::kAskHost ? g_asks[0].load() : id == itemrows::kAskJoin ? g_asks[1].load() : nullptr;
+}
+void watch_questions() {
+    static ULONGLONG made[2] = {};
+    static int was[2] = {-1, -1};
+    for (const int lantern : {0, 1}) {
+        const worldwords::Question q = session::question(lantern != 0);
+        const int i = itemrows::index_of(lantern ? kJoin : kHost);
+        const bool asks = q.what != worldwords::Question::None && text::gives_texts();
+        const int kind = asks ? q.what : 0;
+        // (Again every half second: the count changes, and the language of the texts may.)
+        if (kind == was[lantern] && GetTickCount64() - made[lantern] < 500) continue;
+        made[lantern] = GetTickCount64();
+        if (asks) g_asks[lantern] = worldwords::kept(worldwords::words(q));
+        reinterpret_cast<volatile uint8_t&>(g_rows[i][itemrows::kMenuType]) = asks ? 1 : 0;
+        was[lantern] = kind;
+    }
+}
+
 // The game's main thread. Each of them asks again by itself; asked here too, so that the log says what became of a use.
 void act(int i) {
     const int32_t id = kDefs[i].id;
@@ -412,6 +436,11 @@ bool install(void (*act)(coopmenu::Action)) {
     g_act = act;
     g_use_hooked = act && hook_use();
     for (int i = 0; i < kCount; ++i) itemrows::build(kDefs[i], g_use_hooked, g_rows[i]);
+    for (const int lantern : {0, 1}) {
+        const uint32_t id = lantern ? itemrows::kAskJoin : itemrows::kAskHost;
+        std::memcpy(g_rows[itemrows::index_of(lantern ? kJoin : kHost)] + itemrows::kQuestionId, &id, 4);
+    }
+    text::set_dialog_text(&question_text);
     text::set_item_text(&item_text);
     text::set_item_note(&item_note);
     g_row = reinterpret_cast<RowFn>(addr::detour(addr::kGoodsRow, reinterpret_cast<void*>(&hk_row)));
@@ -431,6 +460,7 @@ void tick() {
     if (g_taunts.exchange(false)) session::taunt();
     g_can_taunt = session::can_taunt();
     g_uses.feed(ask());  // after the use: what it began is part of the answer
+    watch_questions();
     watch_lantern();
     const bool ready = own_data() && game::standing() && !game::on_trip() && !rests::resetting() && peek::health(peek::player(), 0) > 0;
     if (g_giving.now(given() && rests::seated(), ready, game::quit_asked())) {

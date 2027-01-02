@@ -161,5 +161,7 @@ struct Player {  // what session_player.dll gives the program
     void (*open_to)(bool invaders, bool bonus);            // the settings page: AllowInvaders, InvasionDiscoveryBonus
     void (*friend_lines)(bool looked, bool entering, bool elsewhere);  // what the friends list says (set_friend_lines)
     void (*tell_elsewhere)();
+    // session::question: what (worldwords.h), and the open worlds and players it would name; -1: not known.
+    int (*question)(bool lantern, int* worlds, int* players);
 };
 using GetPlayer = const Player* (*)(World* world, int me);

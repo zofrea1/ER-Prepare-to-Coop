@@ -114,10 +114,40 @@ void session_value(wchar_t* out, int size) {
 bool alone() { return view_now().state == State::kAlone; }
 bool not_alone() { return !alone(); }
 
+constexpr const wchar_t* kHostHelp = TR(L"Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you "
+                                        L"are. No item is needed.");
 void press_value(wchar_t* out, int size) { put(out, size, tr(L"A / Enter")); }
+
+// A world for everyone is not opened with one press, here no more than with the Hearth Bell: the row's help says what it is and
+// how many there are, and the first press asks for a second one.
+std::mutex g_asks_lock;
+worldwords::Question g_asks;  // session::question, each frame
+std::atomic<ULONGLONG> g_asked_at{0};
+constexpr ULONGLONG kAskedFor = 10000;
+worldwords::Question asks_now() {
+    std::lock_guard<std::mutex> lock(g_asks_lock);
+    return g_asks;
+}
+bool asked_host() {
+    const ULONGLONG at = g_asked_at;
+    return at && GetTickCount64() - at < kAskedFor && asks_now().what != worldwords::Question::None;
+}
+void host_value(wchar_t* out, int size) {
+    put(out, size, asked_host() ? tr(L"anyone may join: press again to open it") : tr(L"A / Enter"));
+}
+void host_help(wchar_t* out, int size) {
+    std::wstring s = worldwords::words(asks_now());
+    std::replace(s.begin(), s.end(), L'\n', L' ');
+    put(out, size, s.empty() ? std::wstring(tr(kHostHelp)) : s);
+}
 
 // What comes of these is watched in the game, not on the page.
 void press_host() {
+    if (asks_now().what != worldwords::Question::None && !asked_host()) {
+        g_asked_at = GetTickCount64();
+        return;
+    }
+    g_asked_at = 0;
     g_request = static_cast<int>(Action::kHost);
     settingspage_set_open(false);
 }
@@ -483,9 +513,9 @@ std::vector<SettingsMenuRow> rows() {
     all.push_back(live_row(TR(L"Session"), TR(L"Whether you play together with others now, and in whose world."),
                            &session_value, nullptr, nullptr));
     add_player_rows(all, std::make_integer_sequence<int, kRows>());
-    all.push_back(live_row(TR(L"Create a co-operative session"),
-                           TR(L"Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you "
-                              L"are. No item is needed."), &press_value, &press_host, &alone));
+    SettingsMenuRow host = live_row(TR(L"Create a co-operative session"), kHostHelp, &host_value, &press_host, &alone);
+    host.live_help = &host_help;
+    all.push_back(host);
     all.push_back(live_row(TR(L"Join a co-operative session"),
                            TR(L"Looks for a world you may enter and takes you there, in your own body. All that you gain there "
                               L"is yours."), &press_value, &press_join, &alone));
@@ -582,7 +612,7 @@ void install(const Start& start) {
     static const std::vector<SettingsMenuRow> all = rows();  // (the page copies them; kept for the run anyway)
     settingspage_add_page_first(TR(L"Co-op"), all.data(), static_cast<int>(all.size()));
     settingspage_set("WhoCanJoin", who_now());
-    settingspage_set_hint_words(TR(L"Y: Co-op settings"));
+    settingspage_set_hint_words(TR(L"Y: Co-op activity and settings"));
     settingspage_set_title(TR(L"Prepare to Co-op Settings"));
 }
 
@@ -593,6 +623,11 @@ void tick() {
                                              : asked == static_cast<int>(Action::kJoin) ? "join a world"
                                                                                         : "leave the session");
         g_act(static_cast<Action>(asked));
+    }
+    {
+        const worldwords::Question asks = session::question(false);
+        std::lock_guard<std::mutex> lock(g_asks_lock);
+        g_asks = asks;
     }
     static ULONGLONG last = 0;
     const ULONGLONG now = GetTickCount64();

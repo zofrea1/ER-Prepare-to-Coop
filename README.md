@@ -60,7 +60,7 @@ Besides Steam, the mod itself contacts two addresses. At each start it asks GitH
 3. Open `PrepareToCoop\ER-Prepare-to-Coop.ini` with a text editor and set the same `Password` as your friends. Everything else can stay as it is. You can also set the password in the game, on the settings page.
 4. Start the game with `PrepareToCoop-ER.exe`, with Steam running. A shortcut to it on the desktop is handy. The first start asks whether to bring your characters along (see [Your save](#your-save)).
 
-**Check that it is on.** On the title screen, before you load a character: it says *OFFLINE*, and F1 opens the page *Prepare to Co-op Settings* (Esc closes it). If F1 does nothing, the co-op is off in this run: see [Help](#help-logs-and-bug-reports).
+**Check that it is on.** On the title screen, before you load a character: it says *OFFLINE*, and F1, or Y on a controller once the title menu is up, opens the page *Prepare to Co-op Settings* (Esc or B closes it). If F1 does nothing, the co-op is off in this run: see [Help](#help-logs-and-bug-reports).
 
 **If Windows Defender removes a file.** Defender's machine learning can take a new, unsigned program that changes a game in memory for something harmful, and quarantine it. To get the file back, open Windows Security > *Virus & threat protection* > *Protection history*, choose the entry and *Actions* > *Restore*, then add the `Game` folder under *Manage settings* > *Exclusions*. Do this only for a file from the mod's own download page.
 
@@ -115,7 +115,7 @@ The game's own summoning and invading of other players is off while the mod is o
 **Who can join** is one choice on the settings page:
 
 - **Friends / Password**: your Steam friends, the players you invite, and anyone who has the same `Password`. Strangers need the password. It is never sent: the host's game checks a proof that the other game has it. Without a password (`FriendsOnly = true`), only your Steam friends and invited players can join.
-- **Open world**: no password, and everything is saved as usual. Any player of the mod without a password can join. This is how the settings file comes: set a password before you host if you want to play with your friends only.
+- **Open world**: no password, and everything is saved as usual. Any player of the mod without a password can join. The Hearth Bell asks before it opens such a world, and the question says how many open worlds there are and how many players are in them: with one up, the Pilgrim's Lantern takes you there instead. This is how the settings file comes: set a password before you host if you want to play with your friends only.
 - **Free play** (`FreePlay = true`): no password. One world open to everyone, where nothing is saved (see [Free play](#free-play)).
 
 When you enter the game, a line or two on the screen say how many open worlds there are and whether anyone is in the free play world, or which of your Steam friends are playing. When a join finds no world, or only full ones, the next lines tell you what is open under the other choices: a Steam friend's world you can join, open worlds, the free play world, and worlds with a password.
@@ -256,7 +256,7 @@ In **free play** there is no host's rule. There the Tome raises your own hand fo
 
 One world that anyone can drop into, with no password and nothing to lose: **nothing done there is saved**. When you are back on the title screen, your character and your world are as they were when you went in. That goes for the player who opened the world too.
 
-- **Going in**: with *Who can join* on Free play, both the Hearth Bell and the Pilgrim's Lantern look for the free play world and join it. When none is open, use it once more within a minute, and yours becomes the free play world: it starts as your own world is. The game saves once before it begins.
+- **Going in**: with *Who can join* on Free play, both the Hearth Bell and the Pilgrim's Lantern look for the free play world and join it. When none is open, use it once more within a minute and answer yes, and yours becomes the free play world: it starts as your own world is. The game saves once before it begins.
 - **The rules are fixed**, whatever your settings say: always open to invaders, with no pause between invasions and no level limit; the default enemy scaling; +300 item discovery for everyone; spirit ashes; no achievements.
 - **How many**: 64, whatever your `MaxPlayers` says. While the free play world is full, others can open a second one. Its players move over as soon as the older one has room for all of them.
 - **Everyone travels alone**, also while an invader is near. With more than eight other players, not every travel is told. A rest still resets the world for everyone.
@@ -289,7 +289,7 @@ The game holds 60 frames a second and switches every display to 60 Hz in fullscr
 
 The settings are in `PrepareToCoop\ER-Prepare-to-Coop.ini`, and most of them also on the settings page in the game. The page writes what you change into the file. As host, your settings decide for the session.
 
-**The settings page**: F1, or Y on a controller in the pause menu. What applies at once and what waits for the end of the session is said below each setting.
+**The settings page**: F1, or Y on a controller in the pause menu and on the title menu. What applies at once and what waits for the end of the session is said below each setting.
 
 A value the mod cannot use (a number out of range, a slip of the pen, nothing at all) does not stop it: it takes the nearest one that works, or the default, and says so in the log. `PrepareToCoop` alone is stricter.
 
@@ -357,7 +357,8 @@ A value the mod cannot use (a number out of range, a slip of the pen, nothing at
 
 ## Controller and keyboard
 
-- **Y in the pause menu opens the settings page** while the cursor is on the list of commands (Equipment, Inventory and so on). A line at the bottom of the screen says so, and names F1 instead when you last used the keyboard. In the pouch and the gestures, where the game uses Y itself, and in every other menu, Y stays the game's.
+- **Y on the title menu opens the settings page**: a line at the bottom of the screen says so.
+- **Y in the pause menu opens it too** while the cursor is on the list of commands (Equipment, Inventory and so on). A line at the bottom of the screen says so, and names F1 instead when you last used the keyboard. In the pouch and the gestures, where the game uses Y itself, and in every other menu, Y stays the game's.
 - **On the page**: D-pad up/down chooses, left/right changes, A presses a line, LB/RB changes the page, B closes. On the keyboard: the arrow keys, Enter, Page Up/Page Down, Esc. The game gets none of these presses.
 - **PlayStation and other controllers** work through Steam Input. The line on the screen still says Y: on a PlayStation controller that is the triangle. A controller that is not an Xbox-type one and that the game sees without Steam Input does not open the page. F1 does.
 
@@ -385,7 +386,7 @@ To correct a translation, put a text file `Translations\<language>.txt` into the
 
 It works in Game Mode and on the desktop, with the controller, the touchscreen, a mouse or a keyboard. This is needed once: the line stays through updates of the game and of the mod. As long as Prepare to Co-op has no characters of its own, the window also offers to start with a copy of those you have. Without the script the line has to be replaced or taken out again, or the game does not start.
 
-A guest has played sessions from a Steam Deck, at about 40 frames a second; more has not been tested. The title screen of Prepare to Co-op says *OFFLINE*, and the settings page opens with **Y** in the pause menu.
+A guest has played sessions from a Steam Deck, at about 40 frames a second; more has not been tested. The title screen of Prepare to Co-op says *OFFLINE*, and the settings page opens with **Y** in the pause menu and on the title menu.
 
 ## Other mods
 

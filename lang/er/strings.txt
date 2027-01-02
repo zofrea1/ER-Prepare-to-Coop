@@ -86,8 +86,16 @@
 = none: you are alone in your world
 
 # src/er/coop/coopmenu.cpp
+> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+= Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
+
+# src/er/coop/coopmenu.cpp
 > A / Enter
 = A / Enter
+
+# src/er/coop/coopmenu.cpp
+> anyone may join: press again to open it
+= anyone may join: press again to open it
 
 # src/er/coop/coopmenu.cpp
 > invader
@@ -150,20 +158,12 @@
 = Whether you play together with others now, and in whose world.
 
 # src/er/coop/coopmenu.cpp
-> Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
-= Opens your world. Whoever may join (the rows below) can then come in at any time, wherever you are. No item is needed.
-
-# src/er/coop/coopmenu.cpp
 > Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
 = Looks for a world you may enter and takes you there, in your own body. All that you gain there is yours.
 
 # src/er/coop/coopmenu.cpp
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = A guest returns to their own world. A host closes theirs, and everybody in it returns home.
-
-# src/er/coop/coopmenu.cpp
-> Y: Co-op settings
-= Y: Co-op settings
 
 # src/er/coop/coopmenu.cpp
 > Prepare to Co-op Settings
@@ -222,6 +222,14 @@
 = Where another player appears after a travel, you see the golden light of a summoning and hear its sound, and a short one where they left. Off: neither. Your own travels never have it.
 
 # src/er/coop/coopmenu.cpp
+> Smooth movement of other players
+= Smooth movement of other players
+
+# src/er/coop/coopmenu.cpp
+> On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+= On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
+
+# src/er/coop/coopmenu.cpp
 > Names of other players
 = Names of other players
 
@@ -236,6 +244,22 @@
 # src/er/coop/session.cpp
 > Looking for a world to join...
 = Looking for a world to join...
+
+# src/er/coop/session.cpp
+> Invaders are kept out
+= Invaders are kept out
+
+# src/er/coop/session.cpp
+> Invaders may come too
+= Invaders may come too
+
+# src/er/coop/session.cpp
+> Invaders may come too: +50 item discovery for you and your party
+= Invaders may come too: +50 item discovery for you and your party
+
+# src/er/coop/session.cpp
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= Invaders are kept out. Allow them for +50 item discovery for you and your party
 
 # src/er/coop/session.cpp
 > Free play: everyone here has +300 item discovery
@@ -606,6 +630,14 @@
 = 90 Hz
 
 # fps-unlock-er/src/er/framerate.cpp
+> As in the game
+= As in the game
+
+# fps-unlock-er/src/er/framerate.cpp
+> More
+= More
+
+# fps-unlock-er/src/er/framerate.cpp
 > In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
 = In fullscreen: how often your display shows a new picture. The game by itself always switches the display to 60 Hz.
 
@@ -640,6 +672,14 @@
 # fps-unlock-er/src/er/framerate.cpp
 > Game speed
 = Game speed
+
+# fps-unlock-er/src/er/framerate.cpp
+> Distant animations
+= Distant animations
+
+# fps-unlock-er/src/er/framerate.cpp
+> Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
+= Distant characters, and some near ones in a crowd, are not animated in every frame. More: three times as many are, and twice as far away. All: everyone is. Both cost some performance.
 
 # fps-unlock-er/src/er/framerate.cpp
 > Rune Arcs from golden-eyed enemies
@@ -784,4 +824,56 @@
 # src/er/coop/refusals.h
 > Your level is too high for the worlds open now: they take invaders up to level {}
 = Your level is too high for the worlds open now: they take invaders up to level {}
+
+# src/er/coop/worldwords.h
+> You opened an open world: anyone may join. Your progress is saved
+= You opened an open world: anyone may join. Your progress is saved
+
+# src/er/coop/worldwords.h
+> You opened the free play world: anyone may join. Nothing done here is saved
+= You opened the free play world: anyone may join. Nothing done here is saved
+
+# src/er/coop/worldwords.h
+> You opened a friends only world: your Steam friends may join
+= You opened a friends only world: your Steam friends may join
+
+# src/er/coop/worldwords.h
+> You opened a password world: players with the password may join
+= You opened a password world: players with the password may join
+
+# src/er/coop/worldwords.h
+> You opened a password world: your Steam friends and players with the password may join
+= You opened a password world: your Steam friends and players with the password may join
+
+# src/er/coop/worldwords.h
+> Open worlds now: {}. Players in them: {}.
+= Open worlds now: {}. Players in them: {}.
+
+# src/er/coop/worldwords.h
+> Create an open world? Anyone may join.
+= Create an open world? Anyone may join.
+
+# src/er/coop/worldwords.h
+> To join one instead, use the Pilgrim's Lantern.
+= To join one instead, use the Pilgrim's Lantern.
+
+# src/er/coop/worldwords.h
+> Create an open world?\nAnyone may join, and your progress is saved.
+= Create an open world?\nAnyone may join, and your progress is saved.
+
+# src/er/coop/worldwords.h
+> No other open world is up right now.
+= No other open world is up right now.
+
+# src/er/coop/worldwords.h
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= Create the free play world?\nAnyone may join, and nothing done there is saved.
+
+# src/er/coop/worldwords.h
+> The free play world is full right now.
+= The free play world is full right now.
+
+# src/er/coop/worldwords.h
+> No free play world is open right now.
+= No free play world is open right now.
 

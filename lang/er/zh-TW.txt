@@ -75,9 +75,6 @@
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = 訪客會返回自己的世界。世界主人會關閉其世界，身處其中的所有人皆會返回原本的世界。
 
-> Y: Co-op settings
-= Y：合作設定
-
 > Prepare to Co-op Settings
 = Prepare to Co-op 設定
 
@@ -398,9 +395,6 @@
 
 # Over the lines shared with the other editions: Elden Ring's own words, or a shorter text.
 
-> Your world is open to co-operators and invaders
-= 您的世界已對合作玩家與入侵者開放
-
 > This world is open to invaders
 = 此世界對入侵者開放
 
@@ -536,12 +530,6 @@
 > While your world is open to invaders, you and your co-op players have +50 item discovery.
 = 您的世界對入侵者開放期間，您與合作玩家的觀察力 +50。
 
-> Your world is open to co-operators and invaders: +50 item discovery for you and your party
-= 您的世界已對合作玩家與入侵者開放：您與隊伍的觀察力 +50
-
-> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
-= 您的世界僅對合作玩家開放。允許入侵者可讓您與隊伍的觀察力 +50
-
 > This world is open to invaders: you have +50 item discovery here
 = 此世界對入侵者開放：您在此處的觀察力 +50
 
@@ -676,3 +664,57 @@
 
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = 開啟：其他玩家每幀都有動畫。關閉：當遊戲執行緩慢或附近角色很多時，他們的動畫會減少，看起來像在滑行，與遊戲本身一樣。這樣可節省少許效能。
+
+> You opened an open world: anyone may join. Your progress is saved
+= 您開啟了公開世界：任何人皆可加入。您的進度會保存
+
+> You opened the free play world: anyone may join. Nothing done here is saved
+= 您開啟了自由遊玩世界：任何人皆可加入。在此所做的一切都不會保存
+
+> You opened a friends only world: your Steam friends may join
+= 您開啟了僅限好友的世界：您的 Steam 好友可以加入
+
+> You opened a password world: players with the password may join
+= 您開啟了暗號世界：知道暗號的玩家可以加入
+
+> You opened a password world: your Steam friends and players with the password may join
+= 您開啟了暗號世界：您的 Steam 好友與知道暗號的玩家可以加入
+
+> Create an open world?\nAnyone may join, and your progress is saved.
+= 您要建立公開世界嗎？\n任何人皆可加入，且會保存您的進度。
+
+> No other open world is up right now.
+= 目前沒有其他公開世界。
+
+> Create an open world? Anyone may join.
+= 您要建立公開世界嗎？任何人皆可加入。
+
+> To join one instead, use the Pilgrim's Lantern.
+= 若想加入其中之一，請使用朝聖者提燈。
+
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= 您要建立自由遊玩世界嗎？\n任何人皆可加入，在其中所做的一切都不會保存。
+
+> The free play world is full right now.
+= 自由遊玩世界目前已滿。
+
+> No free play world is open right now.
+= 目前沒有開放的自由遊玩世界。
+
+> Open worlds now: {}. Players in them: {}.
+= 目前公開世界：{} 個，其中玩家：{} 人。
+
+> Invaders may come too: +50 item discovery for you and your party
+= 入侵者也可能前來：您與隊伍的觀察力 +50
+
+> Invaders may come too
+= 入侵者也可能前來
+
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= 入侵者無法進入。允許入侵者可讓您與隊伍的觀察力 +50
+
+> Invaders are kept out
+= 入侵者無法進入
+
+> anyone may join: press again to open it
+= 任何人皆可加入：再按一次即可開啟

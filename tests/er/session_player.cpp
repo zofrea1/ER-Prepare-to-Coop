@@ -340,6 +340,12 @@ const Player kPlayer = {
                           [] { if (is_elsewhere) tell(L"Your friend {} has a world open to you", L"Anna", "#1"); }});
     },
     &tell_elsewhere,
+    [](bool lantern, int* worlds, int* players) {
+        const coop::worldwords::Question q = question(lantern);
+        *worlds = q.count.known ? q.count.worlds : -1;
+        *players = q.count.known ? q.count.players : -1;
+        return static_cast<int>(q.what);
+    },
 };
 }  // namespace
 

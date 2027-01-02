@@ -61,11 +61,11 @@ constexpr const wchar_t* kMsgGuestStart = TR(L"Joining another world as a guest.
 constexpr const wchar_t* kMsgGuestMission = TR(L"Joined another world!");
 constexpr const wchar_t* kMsgHostTimeout = TR(L"Failed to create session");
 constexpr const wchar_t* kMsgJoinTimeout = TR(L"Failed to find session");
-constexpr const wchar_t* kMsgOpenCoop = TR(L"Your world is open to co-operators only");
-constexpr const wchar_t* kMsgOpenInvaders = TR(L"Your world is open to co-operators and invaders");
-constexpr const wchar_t* kMsgOpenBonus = TR(L"Your world is open to co-operators and invaders: +50 item discovery for you and your party");
-constexpr const wchar_t* kMsgOpenOffer =
-    TR(L"Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party");
+// (Said after the line that names the kind of world, worldwords.h, and alone when the host changes either.)
+constexpr const wchar_t* kMsgOpenCoop = TR(L"Invaders are kept out");
+constexpr const wchar_t* kMsgOpenInvaders = TR(L"Invaders may come too");
+constexpr const wchar_t* kMsgOpenBonus = TR(L"Invaders may come too: +50 item discovery for you and your party");
+constexpr const wchar_t* kMsgOpenOffer = TR(L"Invaders are kept out. Allow them for +50 item discovery for you and your party");
 constexpr const wchar_t* kMsgGuestInvaders = TR(L"This world is open to invaders");
 constexpr const wchar_t* kMsgGuestCoop = TR(L"This world is closed to invaders");
 constexpr const wchar_t* kMsgGuestBonus = TR(L"This world is open to invaders: you have +50 item discovery here");
@@ -84,7 +84,6 @@ constexpr const wchar_t* kMsgFreeLook = TR(L"Looking for the free play world");
 constexpr const wchar_t* kMsgFreeNone = TR(L"No free play world is open. Use it again to open one");
 constexpr const wchar_t* kMsgFreeFull = TR(L"The free play world is full. Use it again to open another");
 constexpr const wchar_t* kMsgFreeRestart = TR(L"The free play world has room for 64 players. Restart the game once to join it");
-constexpr const wchar_t* kMsgFreeOpen = TR(L"The free play world is open. Nothing done here is saved");
 constexpr const wchar_t* kMsgFreeArrived = TR(L"Free play: nothing done here is saved. The Vesper Crystal leaves");
 constexpr const wchar_t* kMsgFreeClosed = TR(L"The free play world closed. Looking for the next one");
 constexpr const wchar_t* kMsgFreeOurs = TR(L"The free play world is yours now. The others are on their way");
@@ -545,7 +544,7 @@ std::wstring filled(std::wstring line, const std::wstring& first, const std::wst
 // `logged`: what stands in the log for `first` when that is a Steam name (steam.h: never in the log); empty: `first` itself.
 // How often a line comes on the screen, by its importance: Dark Souls 1's table (src/coop/session.cpp kImportance), the
 // user's rule. The game shows its own three times. What is not here comes once: the answers to the player's own actions
-// (a search, a refusal, the world opened or closed), what comes often, and free play's lines.
+// (a search, a refusal, the world closed), what comes often, and free play's lines. What kind of world we opened comes twice.
 int importance(const std::wstring& line) {
     // Something hostile has come (to an invader, another one: news); the host is gone.
     if (line == kMsgGroupComing) return 3;
@@ -561,7 +560,9 @@ int importance(const std::wstring& line) {
     for (const wchar_t* l : {kMsgJoined, kMsgLost, kMsgDied, kMsgHostClosed, kMsgEndingHome, kMsgRestHome,
                              kMsgMemoryHome, kMsgBossHome, kMsgGuestMission, kMsgInvadeMission, kMsgInvadeWon, kMsgInvadeLost,
                              kMsgRestSoonInvader, kMsgRestOpenInvader, kMsgRestOpen, kMsgTravels, kMsgTravelsSomewhere,
-                             kMsgTravelsFollow, kMsgNowNear, kMsgNowElsewhere, kMsgFightsElsewhere, kMsgFightOver}) {
+                             kMsgTravelsFollow, kMsgNowNear, kMsgNowElsewhere, kMsgFightsElsewhere, kMsgFightOver,
+                             worldwords::kOpenedOpen, worldwords::kOpenedFree, worldwords::kOpenedFriends, worldwords::kOpenedPassword,
+                             worldwords::kOpenedPasswordFriends}) {
         if (line == l) return 2;
     }
     return 1;
@@ -1474,9 +1475,17 @@ void open_lobby() {
     });
 }
 
+worldwords::Kind our_kind() {
+    return g_free.world                                  ? worldwords::Kind::Free
+           : g_cfg.friends_only                          ? worldwords::Kind::Friends
+           : g_cfg.password.empty()                      ? worldwords::Kind::Open
+           : g_cfg.friends_list && g_cfg.friends_join    ? worldwords::Kind::PasswordFriends
+                                                         : worldwords::Kind::Password;
+}
+
 void free_world_up() {
     if (g_free.opened_at) return;  // (only the game's session is new)
-    say(g_free.been ? kMsgFreeOurs : kMsgFreeOpen);
+    say(g_free.been ? kMsgFreeOurs : worldwords::opened(our_kind()));
     if (!g_free.been) say(kMsgFreeBonus);
     g_free.been = true;
     g_free.opened_at = now();
@@ -1493,6 +1502,7 @@ void session_up() {
     g_view = invasion::View{};
     parts_begin(Role::Host);
     if (g_free.world) return free_world_up();
+    say(worldwords::opened(our_kind()));
     say(host_reads(world_told()));
 }
 
@@ -3330,6 +3340,28 @@ void world_notice_say() {
     say_lines(openworlds::on_entering(n.count, who_can_join(), n.free_asked));
 }
 
+// The open worlds, for the question before a world is opened (question()): counted anew every 45 s while it could be asked, by a
+// search that stands behind every other one. What is older than that by far is not told.
+struct OpenCount {
+    worldwords::Count count;
+    double at = -1000, asked = -1000;
+} g_open_count;
+constexpr double kOpenCountEvery = 45, kOpenCountKeeps = 150;
+void take_open_count(const openworlds::Count& c) {
+    g_open_count.count = {true, c.open, c.open_players};
+    g_open_count.at = now();
+}
+void open_count_tick() {
+    if (now() - g_open_count.asked < kOpenCountEvery || question(false).what == worldwords::Question::None || !alone_at_home()) return;
+    g_open_count.asked = now();
+    steam::find_lobbies({{kLobbyKeyWorld, "1"}, {kLobbyKeyPassword, kOpenKey}}, 50, [](bool answered, std::vector<uint64_t> found) {
+        if (!answered) return;
+        openworlds::Count c;
+        count_worlds(found, false, &c);
+        take_open_count(c);
+    }, true);
+}
+
 // A player who has just come into the game reads what is open to everyone, whatever their own "Who can join" says, and the way
 // there. Three seconds after the character stands; nothing waits for it.
 void world_notice_tick() {
@@ -3359,9 +3391,11 @@ void world_notice_tick() {
             if (number != on.number) return;
             if (!answered) (free_play ? on.count.free_known : on.count.open_known) = false;
             count_worlds(found, false, &on.count);
+            if (answered && !free_play) take_open_count(on.count);
             if (--on.waiting == 0) world_notice_say();
         }, true);
     };
+    g_open_count.asked = now();
     ask(kOpenKey, false);
     if (n.free_asked) ask(g_free.key.c_str(), true);
 }
@@ -3987,6 +4021,19 @@ int net_rate() {
 }
 bool free_play_on() { return g_free.member || (g_cfg.free_play && g_cfg.password.empty() && !g_cfg.friends_only); }
 bool free_in() { return g_free.member; }
+worldwords::Question question(bool lantern) {
+    worldwords::Question q;
+    if (g_role != Role::None || g_free.member) return q;
+    if (free_play_on()) {
+        if (now() < g_free.offer_until) q.what = worldwords::Question::Free;
+        q.full = g_free.full || g_free.big;
+    } else if (!lantern && g_cfg.password.empty() && !g_cfg.friends_only) {
+        q.what = worldwords::Question::Open;
+    }
+    q.count = g_open_count.count;
+    q.count.known = q.count.known && now() - g_open_count.at < kOpenCountKeeps;
+    return q;
+}
 bool free_world() { return g_free.world; }
 void set_free_rules(void (*fn)(bool on)) { g_free_rules = fn; }
 void set_friend_lines(const FriendLines& lines) { g_friend_lines = lines; }
@@ -4536,6 +4583,7 @@ void tick() {
     free_tick();
     group_tick();
     world_notice_tick();
+    open_count_tick();
     pay();
     if (g_begun && !g_peers.empty() && !parted()) {
         const bool second = now() - g_info_at >= kInfoEvery;

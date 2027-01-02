@@ -30,6 +30,7 @@
 #include "roomlogic.h"
 #include "sessionpart.h"
 #include "tome.h"
+#include "worldwords.h"
 
 #include <cstdint>
 #include <string>
@@ -223,6 +224,9 @@ int item_discovery();
 // saved. False: it is not free play's.
 bool free_entry();
 bool free_play_on();  // that is so: FreePlay on, no password, not for friends alone; or in free play
+// What the Hearth Bell asks, yes or no, before it opens a world to everyone; `lantern`: the Pilgrim's Lantern, which asks when it
+// would open the free play world. The game's main thread. While it could be asked, the open worlds are counted now and then.
+worldwords::Question question(bool lantern);
 bool free_in();       // in free play: from the first world that takes us, or that we open, until the title screen
 bool free_world();    // the session we are in, or on the way into, is a free play world's
 // The fixed rules that are not the session's (the enemies' strength, spirit ashes): true when free play begins, false when it

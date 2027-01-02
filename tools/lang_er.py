@@ -59,7 +59,7 @@ STAYS = {'YOUR TEAM DIED': ('ja', 'ko', 'zh-TW', 'zh-CN')}
 
 # The start menu's line (settingsmenu.cpp) is made of these two: for the keyboard, F1 takes the Y's place and the second
 # text is cut off where it begins. So each translation begins as the English does.
-HINT = {'Y: Co-op settings': 'Y', r'\s\s\s(keyboard: F%d)': r'\s\s\s('}
+HINT = {'Y: Co-op activity and settings': 'Y', r'\s\s\s(keyboard: F%d)': r'\s\s\s('}
 
 
 def sources():

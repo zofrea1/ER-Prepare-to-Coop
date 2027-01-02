@@ -75,9 +75,6 @@
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = 게스트는 자신의 세계로 돌아갑니다. 호스트는 자신의 세계를 닫고, 그 안의 모두가 원래 세계로 돌아갑니다.
 
-> Y: Co-op settings
-= Y: 협력 설정
-
 > Prepare to Co-op Settings
 = Prepare to Co-op 설정
 
@@ -488,12 +485,6 @@
 > While your world is open to invaders, you and your co-op players have +50 item discovery.
 = 당신의 세계가 침입자에게 열려 있는 동안 당신과 협력 플레이어의 발견력이 +50 됩니다.
 
-> Your world is open to co-operators and invaders: +50 item discovery for you and your party
-= 당신의 세계가 협력자와 침입자에게 열렸습니다. 당신과 일행의 발견력 +50
-
-> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
-= 당신의 세계가 협력자에게만 열렸습니다. 침입자를 허용하면 당신과 일행의 발견력 +50
-
 > This world is open to invaders: you have +50 item discovery here
 = 이 세계는 침입자에게 열려 있습니다. 이곳에서는 발견력 +50
 
@@ -628,3 +619,57 @@
 
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = 켜짐: 다른 플레이어가 매 프레임 움직입니다. 꺼짐: 게임이 느리거나 주변이 붐빌 때 덜 자주 움직여, 원래 게임처럼 미끄러지는 듯 보입니다. 성능을 조금 아낍니다.
+
+> You opened an open world: anyone may join. Your progress is saved
+= 열린 세계를 열었습니다. 누구나 참가할 수 있습니다. 진행 상황은 저장됩니다
+
+> You opened the free play world: anyone may join. Nothing done here is saved
+= 자유 플레이 세계를 열었습니다. 누구나 참가할 수 있습니다. 이곳에서 한 일은 저장되지 않습니다
+
+> You opened a friends only world: your Steam friends may join
+= 친구 전용 세계를 열었습니다. Steam 친구가 참가할 수 있습니다
+
+> You opened a password world: players with the password may join
+= 암호 세계를 열었습니다. 암호를 아는 플레이어가 참가할 수 있습니다
+
+> You opened a password world: your Steam friends and players with the password may join
+= 암호 세계를 열었습니다. Steam 친구와 암호를 아는 플레이어가 참가할 수 있습니다
+
+> Create an open world?\nAnyone may join, and your progress is saved.
+= 열린 세계를 만드시겠습니까?\n누구나 참가할 수 있고 진행 상황은 저장됩니다
+
+> No other open world is up right now.
+= 현재 다른 열린 세계가 없습니다
+
+> Create an open world? Anyone may join.
+= 열린 세계를 만드시겠습니까? 누구나 참가할 수 있습니다
+
+> To join one instead, use the Pilgrim's Lantern.
+= 대신 참가하려면 순례자의 랜턴을 사용하십시오
+
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= 자유 플레이 세계를 만드시겠습니까?\n누구나 참가할 수 있고 아무것도 저장되지 않습니다
+
+> The free play world is full right now.
+= 현재 자유 플레이 세계가 가득 찼습니다
+
+> No free play world is open right now.
+= 현재 열린 자유 플레이 세계가 없습니다
+
+> Open worlds now: {}. Players in them: {}.
+= 현재 열린 세계: {}개, 플레이어: {}명
+
+> Invaders may come too: +50 item discovery for you and your party
+= 침입자도 올 수 있습니다. 당신과 일행의 발견력 +50
+
+> Invaders may come too
+= 침입자도 올 수 있습니다
+
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= 침입자는 들어올 수 없습니다. 허용하면 당신과 일행의 발견력 +50
+
+> Invaders are kept out
+= 침입자는 들어올 수 없습니다
+
+> anyone may join: press again to open it
+= 누구나 참가할 수 있습니다: 다시 누르면 엽니다

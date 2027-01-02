@@ -2136,6 +2136,38 @@ void open_lines() {
     w.check(is(elsewhere(some, Mode::Password, false), {kOpenHereSet}) && is(elsewhere(one, Mode::Open, true), {kFreeHereOneSet}), "... free play not offered; one player");
 }
 
+// What the bell (the lantern) asks now: 0 nothing, 1 an open world, 2 the free play world; `count`: "worlds players", "?" when not known.
+int asks(Sim& w, int i, bool lantern, std::string* count = nullptr) {
+    int worlds = 0, players = 0;
+    const int what = w.seat[i].api->question(lantern, &worlds, &players);
+    if (count) *count = worlds < 0 ? "?" : std::to_string(worlds) + " " + std::to_string(players);
+    return what;
+}
+
+void worlds_asked() {
+    Sim w("the question before an open world, and what kind of world was opened", 6);
+    for (int i : {0, 1, 2, 3, 4, 5}) w.seat[i].api->configure(i == 3 ? "secret" : "", 6, false, 0);
+    std::string count;
+    w.run(10);
+    w.check(asks(w, 0, false, &count) == 1 && count == "0 0", "the bell asks, and no other is up: " + count);
+    w.check(asks(w, 0, true) == 0, "the lantern joins, and asks nothing");
+    w.check(asks(w, 3, false) == 0, "a world with a password is opened without a question");
+    w.gather(0, {1});
+    w.seat[2].api->host();
+    w.seat[3].api->host();
+    w.run(5);
+    w.check(asks(w, 0, false) == 0 && asks(w, 1, false) == 0 && asks(w, 2, false) == 0, "nothing in a session");
+    w.check(w.said(2, L"You opened an open world: anyone may join. Your progress is saved") && w.said(2, L"Invaders may come too"), "an open world says so");
+    w.check(w.said(3, L"You opened a password world: ") && !w.said(3, L"You opened an open world"), "a password world too");
+    w.run(60);
+    w.check(asks(w, 4, false, &count) == 1 && count == "2 3", "counted again while the player stands at home: " + count);
+    w.seat[2].api->leave();
+    w.run(60);
+    asks(w, 4, false, &count);
+    w.check(count == "1 2", "one closed: " + count);
+    w.check(asks(w, 2, false, &count) == 1 && count == "1 2", "and who closed it is asked again, without their own: " + count);
+}
+
 void worlds_on_entering() {
     Sim w("what is open, on entering the game", 6);
     for (int i : {0, 1, 2, 3, 4, 5}) w.seat[i].api->configure(i == 3 ? "secret" : "", 6, false, 0);
@@ -2414,8 +2446,9 @@ void free_first() {
     w.seat[0].shown.clear();
     w.seat[0].api->free_entry();
     w.check(w.until(20, [&] { return w.said(0, L"No free play world is open"); }), "after a minute it is looked for again");
+    w.check(asks(w, 0, false) == 2 && asks(w, 0, true) == 2, "both the Hearth Bell and the Lantern ask before it is opened");
     w.seat[0].api->free_entry();
-    w.check(w.until(30, [&] { return w.said(0, L"The free play world is open. Nothing done here is saved"); }), "and opened");
+    w.check(w.until(30, [&] { return w.said(0, L"You opened the free play world: anyone may join. Nothing done here is saved"); }), "and opened");
     const auto says = [&](const char* key) { return w.lobbies.empty() ? std::string("?") : w.lobbies.begin()->second.data[key]; };
     w.run(2);
     w.check(says("ptcer_free") == "1" && says("ptcer") == "1" && says("ptcer_free_world").size() > 10, "its lobby says what it is");
@@ -3247,7 +3280,7 @@ void friends_only_invaded() {
     w.lobbies_refused = false;
     w.check(w.until(15, [&] { return w.lobbies.size() == 1; }), "the lobby is there as soon as Steam opens one");
     w.run(5);
-    w.check(w.said(0, L"Your world is open to co-operators and invaders"), "the host reads for whom it is open");
+    w.check(w.said(0, L"Invaders may come too"), "the host reads for whom it is open");
     for (int i : {2, 3}) {
         w.seat[i].api->join();
         w.check(w.until(30, [&] { return w.said(i, L"No sessions found"); }), "nobody finds it who looks for a world to join");
@@ -3276,7 +3309,7 @@ void friends_only_invaded() {
 void invade_and_win() {
     Sim w("invasion: in without the password, a guest for nobody, and won", 3);
     open_to_invaders(w, {1});
-    w.check(w.said(0, L"Your world is open to co-operators and invaders"), "the host reads for whom it is open");
+    w.check(w.said(0, L"Invaders may come too"), "the host reads for whom it is open");
     w.check(w.said(1, L"This world is open to invaders: you have +50 item discovery here"), "the guest reads it too");
     w.seat[1].closed = true;  // (so that the host is hunted)
     w.run(3);
@@ -4108,7 +4141,7 @@ void discovery_bonus() {
     w.seat[2].old_info = true;
     open_to_invaders(w, {1, 2});
     w.check(has(0, 50) && has(1, 50) && has(2, 50), "the host and every guest have it");
-    w.check(w.said(0, L"invaders: +50 item discovery for you and your party"), "the host reads it");
+    w.check(w.said(0, L"Invaders may come too: +50 item discovery for you and your party"), "the host reads it");
     invade(w, 3, {1, 2, 3});
     w.check(w.seat[3].api->discovery() == 0 && has(1, 50), "an invader has none, and takes it from nobody");
     w.seat[3].api->leave();
@@ -4116,11 +4149,11 @@ void discovery_bonus() {
     for (Seat& s : w.seat) s.shown.clear();
     w.seat[0].api->open_to(true, false);
     w.check(has(0, 0) && has(1, 0) && has(2, 0), "the host turns the bonus off: nobody has it any more");
-    w.check(w.said(0, L"Your world is open to co-operators and invaders") && !w.said(0, L"+50"), "the host reads that it is open");
+    w.check(w.said(0, L"Invaders may come too") && !w.said(0, L"+50"), "the host reads that it is open");
     w.check(w.until(5, [&] { return w.said(1, L"This world is open to invaders"); }) && !w.said(1, L"+50"), "and the guest");
     w.seat[0].api->open_to(false, true);
     w.check(w.until(5, [&] { return w.said(1, L"This world is closed to invaders: no item discovery bonus here"); }) &&
-            w.said(0, L"Allow invaders for +50"), "closed to invaders: both read why there is none");
+            w.said(0, L"Allow them for +50"), "closed to invaders: both read why there is none");
     w.check(w.seat[0].api->discovery() == 0 && w.seat[1].api->discovery() == 0 && w.seat[2].api->discovery() == 0, "and there is none");
     w.seat[0].api->open_to(true, true);
     w.check(has(0, 50) && has(1, 50), "open again, and back it is");
@@ -4454,7 +4487,7 @@ int main(int argc, char** argv) {
         {"memory", memory_ends_invasion},
         {"boss", boss_ends_invasion}, {"carried", carried_away},     {"lostinvader", invasion_lost_links},
         {"free", free_first}, {"freewords", free_words}, {"freerefused", free_refused}, {"freehost", free_next_host}, {"freetwo", free_two_worlds}, {"freefull", free_full},
-        {"freecancel", free_cancelled}, {"freetitle", free_title_late}, {"freeapart", free_apart}, {"freeinvaders", free_invaders}, {"freeduels", free_duels},
+        {"worldsasked", worlds_asked}, {"freecancel", free_cancelled}, {"freetitle", free_title_late}, {"freeapart", free_apart}, {"freeinvaders", free_invaders}, {"freeduels", free_duels},
         {"freedebts", free_keeps_debts}, {"freeblocked", free_blocked},
         {"openlines", open_lines}, {"entering", worlds_on_entering}, {"elsewhere", worlds_elsewhere}, {"asideonly", asides_give_way},
         {"meet", met_before_the_join}, {"near", who_is_near}, {"hunted", whoever_is_hunted}, {"tome", pages_and_taunt}, {"group", group_invades}, {"grouprefused", group_refused}, {"groupwaits", group_waits}, {"groupalone", group_alone}, {"signalone", sign_alone}, {"rewards", rewards_off}, {"joinlines", join_lines}, {"discovery", discovery_bonus}, {"blocks", blocks_of_an_invader}};

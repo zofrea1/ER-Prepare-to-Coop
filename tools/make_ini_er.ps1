@@ -234,7 +234,8 @@ DistantAnimations = game
 GoldenEyesRuneArc = true
 
 [Settings]
-# The settings page in the game: this key, or Y on a controller in the pause menu.
+# The settings page in the game: this key, or Y on a controller in the pause menu and on
+# the title menu.
 # SettingsMenu = false turns the page off. SettingsMenuKey: F1 to F12, or none.
 SettingsMenu = true
 SettingsMenuKey = F1

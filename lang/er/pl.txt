@@ -75,9 +75,6 @@
 > A guest returns to their own world. A host closes theirs, and everybody in it returns home.
 = Gość wraca do własnego świata. Gospodarz zamyka swój, a wszyscy, którzy w nim są, wracają do domu.
 
-> Y: Co-op settings
-= Y: Ustawienia współpracy
-
 > Prepare to Co-op Settings
 = Ustawienia Prepare to Co-op
 
@@ -497,12 +494,6 @@
 > While your world is open to invaders, you and your co-op players have +50 item discovery.
 = Dopóki twój świat jest otwarty dla najeźdźców, ty i twoi gracze współpracy macie +50 do odkrywania przedmiotów.
 
-> Your world is open to co-operators and invaders: +50 item discovery for you and your party
-= Twój świat jest otwarty dla towarzyszy i najeźdźców: +50 do odkrywania przedmiotów dla ciebie i twojej drużyny
-
-> Your world is open to co-operators only. Allow invaders for +50 item discovery for you and your party
-= Twój świat jest otwarty tylko dla towarzyszy. Wpuść najeźdźców: +50 do odkrywania przedmiotów dla ciebie i drużyny
-
 > This world is open to invaders: you have +50 item discovery here
 = Ten świat jest otwarty dla najeźdźców: masz tu +50 do odkrywania przedmiotów
 
@@ -637,3 +628,57 @@
 
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = WŁ.: inni gracze są animowani w każdej klatce. WYŁ.: gdy gra działa wolno lub w pobliżu jest tłum, są animowani rzadziej i wydają się ślizgać, tak jak w samej grze. Oszczędza to trochę wydajności.
+
+> You opened an open world: anyone may join. Your progress is saved
+= Otwarty świat został utworzony: każdy może dołączyć. Twoje postępy są zapisywane
+
+> You opened the free play world: anyone may join. Nothing done here is saved
+= Świat wolnej gry został otwarty: każdy może dołączyć. Nic, co się tu wydarzy, nie jest zapisywane
+
+> You opened a friends only world: your Steam friends may join
+= Świat tylko dla znajomych został otwarty: mogą dołączyć twoi znajomi ze Steam
+
+> You opened a password world: players with the password may join
+= Świat z hasłem został otwarty: mogą dołączyć gracze, którzy znają hasło
+
+> You opened a password world: your Steam friends and players with the password may join
+= Świat z hasłem został otwarty: mogą dołączyć twoi znajomi ze Steam i gracze, którzy znają hasło
+
+> Create an open world?\nAnyone may join, and your progress is saved.
+= Utworzyć otwarty świat?\nKażdy może dołączyć, a twoje postępy są zapisywane.
+
+> No other open world is up right now.
+= W tej chwili nie ma innego otwartego świata.
+
+> Create an open world? Anyone may join.
+= Utworzyć otwarty świat? Każdy może dołączyć.
+
+> To join one instead, use the Pilgrim's Lantern.
+= Aby dołączyć do jednego z nich, użyj Latarni pielgrzyma.
+
+> Create the free play world?\nAnyone may join, and nothing done there is saved.
+= Utworzyć świat wolnej gry?\nKażdy może dołączyć, nic nie jest zapisywane.
+
+> The free play world is full right now.
+= Świat wolnej gry jest teraz pełny.
+
+> No free play world is open right now.
+= Żaden świat wolnej gry nie jest teraz otwarty.
+
+> Open worlds now: {}. Players in them: {}.
+= Otwarte światy teraz: {}. Gracze w nich: {}.
+
+> Invaders may come too: +50 item discovery for you and your party
+= Mogą przybyć także najeźdźcy: +50 do odkrywania przedmiotów dla ciebie i twojej drużyny
+
+> Invaders may come too
+= Mogą przybyć także najeźdźcy
+
+> Invaders are kept out. Allow them for +50 item discovery for you and your party
+= Najeźdźcy nie mają wstępu. Wpuść ich: +50 do odkrywania przedmiotów dla ciebie i twojej drużyny
+
+> Invaders are kept out
+= Najeźdźcy nie mają wstępu
+
+> anyone may join: press again to open it
+= każdy może dołączyć: naciśnij ponownie, by otworzyć

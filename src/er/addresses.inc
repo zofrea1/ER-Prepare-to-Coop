@@ -25,6 +25,9 @@
     X(kMouseRead) \
     X(kPauseMenuVtable) \
     X(kPauseMenuFrame) \
+    X(kTitleVtable) \
+    X(kTitleFrame) \
+    X(kCommandListVtable) \
     X(kListCursor) \
     X(kListCell) \
     X(kWindowInFront) \
@@ -1333,6 +1336,9 @@ static const Entry kEntries0[] = {
     {0x1F71280, 0, false},  // kMouseRead
     {0x2B02710, 0, false},  // kPauseMenuVtable
     {0x911370, 0, false},  // kPauseMenuFrame
+    {0x2B2B5D8, 0, false},  // kTitleVtable
+    {0x9AC260, 0, false},  // kTitleFrame
+    {0x2AA7110, 0, false},  // kCommandListVtable
     {0x738290, 10, false},  // kListCursor
     {0x73B210, 10, false},  // kListCell
     {0x2671EB0, 9, false},  // kWindowInFront
