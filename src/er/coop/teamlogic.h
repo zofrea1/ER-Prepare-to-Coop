@@ -268,6 +268,7 @@ private:
         bool repelled = false, won = false;  // the outcome; `won`: by the invaders
         bool ours = false;       // it is not decided, and we are in the fight
         bool fell = false;       // ... but have fallen in it
+        uint32_t fall = 0;       // ... with which of our deaths (Status::falls)
         Id teammate = 0;         // ... a teammate who still stands in it
     } invasion_;
     uint32_t sign_ = 0;         // the fight at a sign that we are in
@@ -306,6 +307,7 @@ private:
 
     void state_changed() { dirty_ = true; }
     void fight_changed();
+    bool in_invasion(uint32_t fall) const { return invasion_.ours && (!invasion_.fell || invasion_.fall == fall); }  // ... up to that death
     bool someone_waits(const Fight& f) const;
     void send_state(Id to);
     void set_phase(Phase p);

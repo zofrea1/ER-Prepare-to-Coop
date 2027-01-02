@@ -662,6 +662,9 @@
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = 开启：其他玩家每帧都有动画。关闭：当游戏运行缓慢或附近角色很多时，他们的动画会减少，看起来像在滑行，与游戏本身一样。这样可节省少许性能。
 
+> No other open world can take you right now: back to the one you left
+= 目前没有其他公开世界能让您加入：返回您刚离开的世界
+
 > You opened an open world: anyone may join. Your progress is saved
 = 您开放了公开世界：任何人都能加入。您的进度会保存
 

@@ -846,6 +846,10 @@
 = You opened a password world: your Steam friends and players with the password may join
 
 # src/er/coop/worldwords.h
+> No other open world can take you right now: back to the one you left
+= No other open world can take you right now: back to the one you left
+
+# src/er/coop/worldwords.h
 > Open worlds now: {}. Players in them: {}.
 = Open worlds now: {}. Players in them: {}.
 

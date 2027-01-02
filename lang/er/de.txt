@@ -632,6 +632,9 @@
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = Ein: Die anderen Spieler werden in jedem Bild animiert. Aus: Wenn dein Spiel langsam läuft oder viele Figuren in der Nähe sind, werden sie seltener animiert und scheinen zu rutschen, wie im Spiel selbst. Das spart etwas Leistung.
 
+> No other open world can take you right now: back to the one you left
+= Derzeit kann dich keine andere Offene Welt aufnehmen: zurück in die, die du verlassen hast
+
 > You opened an open world: anyone may join. Your progress is saved
 = Du hast eine Offene Welt geöffnet: Jeder darf beitreten. Dein Fortschritt wird gespeichert
 

@@ -300,7 +300,7 @@ void Team::fight_changed() {
     if (down(own_.phase)) return;
     Fight f = own_.phase == Phase::Loading ? own_.fight : sign_ ? Fight{} : bars_;
     f.sign = sign_;
-    if (!f.on() && own_.phase == Phase::Standing && invasion_.ours && !invasion_.fell) f.invasion = invasion_.number;
+    if (!f.on() && own_.phase == Phase::Standing && in_invasion(own_.falls + 1)) f.invasion = invasion_.number;
     if (own_.fight.equal(f)) return;
     own_.fight = f;
     state_changed();
@@ -325,6 +325,9 @@ void Team::set_invasion(const invasion::View& v) {
     i.won = v.outcome == invasion::Outcome::Won;
     i.ours = active_ && v.undecided() && us && us->fights;
     i.fell = us && us->fell;
+    // The game asks about our death only when we have sunk to the ground, near three seconds after our health is out, and by
+    // then the host has counted it: it is the death to come. Who has risen since is out of the fight for good.
+    if (i.fell) i.fall = invasion_.fell && invasion_.number == i.number ? invasion_.fall : own_.falls + (own_.phase == Phase::Standing);
     for (const invasion::Fighter& f : v.who) {
         if (f.id != self_ && !f.invader && f.fights && !f.fell && !i.teammate) i.teammate = f.id;
     }
@@ -443,7 +446,7 @@ bool Team::fell() {
     own_.went = Reload::None;
     own_.seated = false;
     own_.fight = g_.now() - fight_at_ <= kFightOff ? last_bars_ : Fight{};
-    if (!own_.fight.on() && invasion_.ours && !invasion_.fell) own_.fight.invasion = invasion_.number;
+    if (!own_.fight.on() && in_invasion(own_.falls)) own_.fight.invasion = invasion_.number;
     if (sign_) own_.fight = Fight{}, own_.fight.sign = sign_;
     boss_down_ = others_went_over_ = lost_told_ = with_all_ = all_fell_ = false;
     fighters_.clear();

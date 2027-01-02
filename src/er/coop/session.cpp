@@ -25,6 +25,7 @@
 #include "steam.h"
 #include "summoned.h"
 #include "text.h"
+#include "lanternorder.h"
 
 #include <algorithm>
 #include <atomic>
@@ -222,6 +223,7 @@ constexpr double kBeenThere = 60.0;       // a travel to where we have just trav
 constexpr double kInvadeBusy = 7.5;       // a host that says "wait" to an invader is asked for so long ...
 constexpr double kInvadeBusyMore = 3.0;   // ... or so long, while another world is left to try
 constexpr int kMostWorlds = 5;            // tried for one invasion
+constexpr int kMostJoins = 10;            // ... and for one join
 constexpr double kPlaceWait = 3.0;        // the hunted player's game says where, else we do
 constexpr double kMeetFor = 30.0;         // a link that was opened for a join waits for it this long
 constexpr double kAheadFor = 5.0;         // the item acts 1.2 s after its motion's start; no join() by then: it was broken off
@@ -2156,6 +2158,43 @@ bool our_protocol(uint64_t lobby) {
     return steam::lobby_data(lobby, kLobbyKeyProtocol) == std::to_string(g_cfg.test_protocol ? static_cast<uint32_t>(g_cfg.test_protocol) : kProtocol);
 }
 
+// key_of(""): what the lobby of a world without a password says (each key costs a tenth of a second, a game that has a password
+// would work it out for this alone; session_test finds open worlds by it).
+constexpr const char* kOpenKey = "ccac58d67fca35e8f8a27ff97db9f54d";
+
+// The worlds that a join's search has found, in the order they are tried (lanternorder.h).
+lanternorder::Left g_left;
+std::vector<uint64_t> worlds_to_join(const std::vector<uint64_t>& found) {
+    std::vector<lanternorder::World> worlds;
+    for (uint64_t l : found) {
+        lanternorder::World w;
+        w.lobby = w.name = l;
+        w.other = !our_protocol(l);
+        w.levels = invasion::read_levels(steam::lobby_data(l, kLobbyKeyLevels));
+        int players = 0, room = 0;
+        if (openworlds::read_fill(steam::lobby_data(l, kLobbyKeyPlayers), &players, &room)) w.players = players, w.room = room;
+        worlds.push_back(w);
+    }
+    const int level = game::own_level();
+    if (worlds.size() > 1) LOG_INFO("[coop] Session: worlds to join: %s", lanternorder::summary(worlds, level, g_left, now()).c_str());
+    std::vector<uint64_t> out;
+    for (const lanternorder::World& w : lanternorder::in_order(worlds, level, g_left, now())) {
+        if (out.size() < static_cast<size_t>(kMostJoins)) out.push_back(w.lobby);
+    }
+    return out;
+}
+// The player leaves an open world as a co-op player: the Lantern looks for another one for a while.
+uint64_t g_open_world = 0;  // the open world that we are in, by its lobby, which we have left on arriving
+void open_world_left() {
+    if (g_lobby) g_open_world = steam::lobby_data(g_lobby, kLobbyKeyPassword) == kOpenKey ? g_lobby : 0;  // (not there yet)
+    if (g_role != Role::Guest || !g_open_world) return;
+    g_left.note(g_open_world, now());
+    LOG_INFO("[coop] Session: an open world is left: for %.0f minutes the Lantern tries every other one first", lanternorder::kLeftFor / 60);
+}
+void tell_back_to_left(uint64_t lobby) {
+    if (g_role == Role::Guest && !g_knock.by_friendship && g_left.at(lobby, now()) >= 0) say(worldwords::kBackToLeft);
+}
+
 // This world is done with; the next of those found, or the end of the search with `why`, else the last reason.
 void next_world(const std::wstring& why = {}) {
     if (!why.empty()) g_knock.why = why;
@@ -2187,6 +2226,7 @@ void next_world(const std::wstring& why = {}) {
     }
     if (g_role == Role::Invader && g_step != Step::Searching) say(kMsgTryAnother);
     if (g_free.world) g_free.lobby = lobby;
+    tell_back_to_left(lobby);
     set_step(Step::Entering);
     const uint32_t ticket = ++g_ticket;
     steam::join_lobby(lobby, [ticket](bool ok, uint64_t entered) {
@@ -2270,6 +2310,7 @@ void go_on_from_ahead() {
     g_lobby = a.lobby;
     LOG_INFO("[coop] Session: in the lobby of %s since before the item acted (looked for %.2f s ago); knocking", steam::tag(a.host).c_str(),
              now() - a.since);
+    tell_back_to_left(a.lobby);
     knock_at(a.host);
 }
 void watch_ahead() {
@@ -2291,7 +2332,7 @@ void search() {
     }
     const std::pair<std::string, std::string> which = invade ? std::make_pair(std::string(kLobbyKeyInvade), invaders_word())
                                                              : std::make_pair(std::string(kLobbyKeyPassword), g_free.world ? g_free.key : g_key);
-    steam::find_lobbies({{kLobbyKeyWorld, "1"}, which}, invade || g_free.world ? 50 : 20, [ticket, invade](bool answered, std::vector<uint64_t> found) {
+    steam::find_lobbies({{kLobbyKeyWorld, "1"}, which}, 50, [ticket, invade](bool answered, std::vector<uint64_t> found) {
         if (ticket != g_ticket) return;
         if (answered) {
             LOG_INFO("[coop] Session: %zu world(s) found", found.size());
@@ -2311,7 +2352,7 @@ void search() {
             if (invade) {
                 worlds_to_invade(found);
             } else {
-                g_knock.worlds = std::move(found);
+                g_knock.worlds = worlds_to_join(found);
             }
             return next_world();
         }
@@ -2580,6 +2621,7 @@ void arrive() {
     for (const Peer& p : g_peers) LOG_INFO("[coop] Session: our link to %s: %s", who(p.id).c_str(), steam::link_kind(p.id));
     // The lobby has done its part. Whoever stays in it becomes its owner when the host's game crashes, and searches would
     // then find a world that nobody opens.
+    g_open_world = steam::lobby_data(g_lobby, kLobbyKeyPassword) == kOpenKey ? g_lobby : 0;
     if (g_lobby) steam::leave_lobby(g_lobby);
     g_lobby = 0;
     if (g_role == Role::Invader) {
@@ -3280,9 +3322,6 @@ struct WorldNotice {
 } g_world_notice;
 uint32_t g_elsewhere = 0;
 
-// key_of(""): what the lobby of a world without a password says (each key costs a tenth of a second, a game that has a password
-// would work it out for this alone; session_test finds open worlds by it).
-constexpr const char* kOpenKey = "ccac58d67fca35e8f8a27ff97db9f54d";
 
 openworlds::Mode who_can_join() {
     return free_play_on()              ? openworlds::Mode::Free
@@ -3613,8 +3652,9 @@ void look_ahead() {
         ahead_ends();
         if (used) search();
     };
-    steam::find_lobbies({{kLobbyKeyWorld, "1"}, {kLobbyKeyPassword, g_key}}, 20, [ticket, nothing](bool answered, std::vector<uint64_t> found) {
+    steam::find_lobbies({{kLobbyKeyWorld, "1"}, {kLobbyKeyPassword, g_key}}, 50, [ticket, nothing](bool answered, std::vector<uint64_t> found) {
         if (ticket != g_ahead_ticket) return;
+        if (answered && !found.empty()) found = worlds_to_join(found);
         if (!answered || found.empty() || !our_protocol(found.front())) return nothing();
         g_ahead.worlds.assign(found.begin() + 1, found.end());
         steam::join_lobby(found.front(), [ticket, nothing](bool ok, uint64_t entered) {
@@ -3740,6 +3780,7 @@ static void leave_as(ByeReason why) {
         return set_step(Step::Closing);
     }
     if (g_step >= Step::Loading) {
+        open_world_left();
         if (g_role == Role::Invader && !g_home_at) say(kMsgReturnHome);
         return set_step(Step::Leaving);
     }

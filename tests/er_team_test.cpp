@@ -237,6 +237,7 @@ struct World {
     bool nagging = false;                         // the game calls the reload's step again and again, too
     bool same_place = false;                      // the next character is made where the last one was
     double lag_min = 0.01, lag_max = 0.12;
+    double dying = 0;                             // from health 0, which everybody hears of, to the game's question about the death (not at a sign)
     double turns = -1;                            // a boss of the open world turns to the next one after so long; below 0: any time
     double turns_after() { return turns >= 0 ? turns : rnd(0, 16); }
     int stale_dropped = 0, checked = 0;
@@ -588,7 +589,7 @@ struct World {
             left_alone.erase(n->fight);
         }
         for (auto& l : left_alone) {
-            if (t - std::max(l.second, fought) < Team::kFightOff + 3 * lag_max + 1) continue;
+            if (t - std::max(l.second, fought) < Team::kFightOff + 3 * lag_max + 1 + dying) continue;
             for (auto& n : nodes) {
                 // (who is at a sign's fight puts the world back when they are in it again)
                 if (!n->here || !n->loaded || !n->alive || n->asked || n->sign || n->resetting() || !n->runs.count(l.first)) continue;
@@ -654,7 +655,7 @@ struct World {
                 });
                 if (stands) n->alone_from = -1;
                 else if (n->alone_from < 0) n->alone_from = t;
-                if (n->alone_from >= 0 && t - n->alone_from > (n->won ? Team::kPaidWait : Team::kFightOff) + 2 * lag_max + 0.2) {
+                if (n->alone_from >= 0 && t - n->alone_from > (n->won ? Team::kPaidWait : Team::kFightOff) + 2 * lag_max + 0.2 + dying) {
                     fail(n->name(n->id) + " still watches, and nobody stands in the fight");
                     n->alone_from = 1e9;
                 }
@@ -668,7 +669,7 @@ struct World {
                 if (!s || s->phase != Phase::Standing || !n->can_show(n->camera)) {
                     fail("the camera of " + n->name(n->id) + " shows somebody who does not stand here");
                 }
-            } else if (p == Phase::Watching && n->loaded && t - n->fell_at > Team::kShowAfter + 0.1) {
+            } else if (p == Phase::Watching && n->loaded && t - n->fell_at - dying > Team::kShowAfter + 0.1) {
                 for (auto& o : nodes) {
                     const Status* s = o.get() != n.get() && o->here ? n->team.status(o->id) : nullptr;
                     if (s && s->phase == Phase::Standing && s->fight.shares(n->team.own().fight) && n->can_show(o->id)) {
@@ -798,6 +799,10 @@ void Node::die() {
 void Node::game_death() {
     using Start = coop::deaths::Doors::Start;
     if (alive || !loaded || started) return;
+    if (!in_there && w->t < fell_at + w->dying) {
+        recovers = recovers || (asked && !title);  // (deaths.cpp, see_the_end: dead as a load begins)
+        return;
+    }
     if (ours() && !asked && !counted) {
         counted = true;
         ++died;
@@ -1053,7 +1058,7 @@ const Scene kScenes[] = {
          w.run(10);
          w.dead[1] = true;  // its first form: dead, no bar, a cutscene
          a.fight = 0;
-         w.run(25);
+         w.run(30);
          CHECK(b.team.own().phase == Phase::Watching && !c.team.may_rest());
          a.fight = 2;
          w.run(10);
@@ -1342,6 +1347,47 @@ const Scene kScenes[] = {
          w.run(12);
          CHECK(b.keeps == 1 && a.keeps + a.overs + c.keeps + c.overs == 0 && a.resets + b.resets + c.resets == 0);
          CHECK(a.lost_heard + b.lost_heard + c.lost_heard == 0);
+     }},
+    {"an invader, and the host counts a death before the game asks about it", [](World& w, Node& a, Node& b, Node& c) {
+         w.dying = 2.7;
+         Raider& r = w.raid({a.id, b.id});
+         w.run(5);
+         b.die();
+         w.run(2);
+         CHECK(b.view.find(b.id)->fell && b.watched == 0 && b.team.own().fight.invasion == 1);
+         w.run(18);
+         CHECK(b.watched == 1 && b.camera == a.id && b.releases.empty());
+         w.raider_dies(r);
+         w.run(0.5);
+         CHECK(b.releases.size() == 1 && b.releases[0] == Release::Won);
+         w.run(30);
+         CHECK(b.keeps == 1 && a.keeps + a.overs + c.keeps + c.overs == 0);
+         w.raid({a.id, b.id});
+         w.run(5);
+         a.die();  // the host's own count is the quickest
+         w.run(12);
+         CHECK(a.watched == 1 && a.camera == b.id);
+         b.die();
+         w.run(1);
+         CHECK(a.releases.size() == 1 && a.releases[0] == Release::Lost);  // (all have fallen: nobody waits for the second body)
+         w.run(14);
+         CHECK(a.keeps == 1 && b.keeps == 2 && b.watched == 1 && c.keeps + c.overs == 0);
+     }},
+    {"an invader, and who has risen in the middle of it is out of it", [](World& w, Node& a, Node& b, Node& c) {
+         w.dying = 2.7;
+         w.raid({a.id, b.id});
+         w.run(5);
+         b.die();
+         w.run(6);
+         CHECK(b.watched == 1);
+         b.ask_load();
+         w.run(30);
+         CHECK(b.alive && b.loaded && w.count.view().undecided() && !b.team.own().fight.on() && !b.view.holds(b.id));
+         b.die();
+         w.run(4);
+         CHECK(b.watched == 1 && b.team.own().phase != Phase::Watching);
+         w.run(12);
+         CHECK(b.keeps == 1 && b.watched == 1 && a.keeps + c.keeps == 0);
      }},
     {"an invader wins, and a third player stands elsewhere", [](World& w, Node& a, Node& b, Node& c) {
          w.raid({a.id, b.id});
@@ -2302,6 +2348,7 @@ void random_run(unsigned seed, long* deaths, long* resets, long* watched, long* 
     w.lag_max = w.rnd(0.03, 0.2);
     w.nagging = seed % 2 == 0;
     w.same_place = seed % 4 < 2;
+    if (seed % 8 > 3) w.dying = w.rnd(0.5, 3.5);
     w.add(true);
     const int guests = 1 + static_cast<int>(w.rnd(0, 4));
     for (int i = 0; i < guests; ++i) w.join(w.add(false));

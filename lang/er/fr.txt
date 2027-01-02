@@ -615,6 +615,9 @@
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = Activé : les autres joueurs sont animés à chaque image. Désactivé : quand votre jeu est lent, ou qu'une foule est proche, ils sont animés moins souvent et semblent glisser, comme dans le jeu lui-même. Cela économise un peu de performances.
 
+> No other open world can take you right now: back to the one you left
+= Aucun autre monde ouvert ne peut vous accueillir pour l'instant : retour à celui que vous avez quitté
+
 > You opened an open world: anyone may join. Your progress is saved
 = Vous avez ouvert un monde ouvert : tout le monde peut rejoindre. Votre progression est sauvegardée
 

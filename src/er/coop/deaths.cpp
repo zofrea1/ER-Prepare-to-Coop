@@ -369,6 +369,21 @@ uint64_t __fastcall hk_show_stain(uintptr_t proxy) {
     return 1;
 }
 
+// For the log: the game keeps one place of lost runes, with the character, and takes it from world to world and into the save. A
+// second death replaces it (a player's question, 2027-01-01: two deaths, and nothing to pick up).
+void note_runes() {
+    static int32_t said = -1;  // (-1: nothing lies anywhere; 0: a place without runes, which the game shows too)
+    static uint32_t said_map = 0;
+    coop::fallensave::Stain now;
+    const uintptr_t stain = peek::ptr_at(peek::global(addr::kGameDataMan) + 0x48);
+    if (!stain || !coop::game::in_game() || !coop::read(stain, &now, sizeof(now))) return;
+    if (now.runes == said && (now.map == said_map || now.runes < 0)) return;
+    said = now.runes, said_map = now.map;
+    if (now.runes < 0) return LOG_INFO("[coop] Deaths: no lost runes of ours lie anywhere now");
+    LOG_INFO("[coop] Deaths: %d lost runes of ours lie in %s at %.0f, %.0f, %.0f; what lay elsewhere before is gone", now.runes,
+             coop::game::map_name(now.map).c_str(), now.pos[0], now.pos[1], now.pos[2]);
+}
+
 // ---------------------------------------------------------------- where a player rises
 // GameMan: +B60h the last grace, +B5Fh its flag, +B6Ch the grace of the last rest or travel. A guest takes the host's
 // at its arrival; from then on its own rests decide. Its own are put back for the way home (owngraces.h).
@@ -683,6 +698,7 @@ void tick() {
     }
     const uintptr_t player = peek::player();
     if (peek::health(player, 1) > 0) g_lies = Lies::No, g_lies_said = g_dying = false;
+    note_runes();
     switch (g_doors.next_death(player)) {
         case Doors::Next::Nothing: break;
         case Doors::Next::Gone: LOG_INFO("[coop] Deaths: our character is gone: the death that waited is over"); break;

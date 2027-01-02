@@ -617,6 +617,9 @@
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = Вкл.: другие игроки анимируются в каждом кадре. Выкл.: когда игра идёт медленно или рядом толпа, они анимируются реже и будто скользят, как и в самой игре. Это немного экономит производительность.
 
+> No other open world can take you right now: back to the one you left
+= Другие открытые миры сейчас не могут вас принять: возвращение в тот, который вы покинули
+
 > You opened an open world: anyone may join. Your progress is saved
 = Вы создали открытый мир: войти может любой. Ваш прогресс сохраняется
 

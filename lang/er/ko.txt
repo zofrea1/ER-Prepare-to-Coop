@@ -620,6 +620,9 @@
 > On: the other players are animated in every frame. Off: when your game is slow, or a crowd is near, they are animated less often and seem to slide, as in the game itself. That saves a little performance.
 = 켜짐: 다른 플레이어가 매 프레임 움직입니다. 꺼짐: 게임이 느리거나 주변이 붐빌 때 덜 자주 움직여, 원래 게임처럼 미끄러지는 듯 보입니다. 성능을 조금 아낍니다.
 
+> No other open world can take you right now: back to the one you left
+= 지금 들어갈 수 있는 다른 열린 세계가 없습니다. 방금 떠난 세계로 돌아갑니다
+
 > You opened an open world: anyone may join. Your progress is saved
 = 열린 세계를 열었습니다. 누구나 참가할 수 있습니다. 진행 상황은 저장됩니다
 
